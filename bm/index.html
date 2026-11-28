@@ -83,7 +83,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 <!-- ══ Title Bar ══════════════════════════════════════════════ -->
 <div class="tb">
   <span class="tb-icon">📋</span>
-  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.25</span>
+  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.26</span>
   <span class="tb-conn" id="conn">● 연결 중...</span>
 </div>
 
@@ -144,7 +144,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
       </table>
 
       <!-- ② 색상 라디오 2열 + 저장/취소 (120px) -->
-      <div style="border:1px solid #808080;padding:5px 6px">
+      <div style="border:1px solid #808080;padding:5px 6px;flex-shrink:0;white-space:nowrap">
         <div id="clr-radios" style="display:grid;grid-template-columns:auto auto;gap:2px 6px"></div>
         <div style="display:flex;gap:4px;margin-top:6px;justify-content:center">
           <button class="btn" onclick="saveRec()" style="padding:0 6px;min-width:44px">저 장</button>
@@ -352,10 +352,11 @@ const SWATCH = {
   const sel    = document.getElementById('clr-filter');
   sel.innerHTML = '<option value="">전체</option>';
   COLORS.forEach((c, i) => {
-    radios.innerHTML += `<label style="cursor:pointer;display:flex;align-items:center;gap:3px">
+    // 순서 번호 칸 (v1.26): 목록을 색상별로 이 번호 순서대로 — 검정(신규)은 항상 1번
+    radios.innerHTML += `<div style="display:flex;align-items:center;gap:2px"><label style="cursor:pointer;display:flex;align-items:center;gap:3px;white-space:nowrap">
       <input type="radio" name="clr" value="${c}" ${i===0?'checked':''}>
       <span style="display:inline-block;width:13px;height:13px;background:${SWATCH[c]};border:1px solid #666;vertical-align:middle;flex-shrink:0"></span>
-      <span>${c}</span></label>`;
+      <span>${c}</span></label><input class="clr-ord" data-c="${c}" value="${i+1}" maxlength="2" ${i===0?'disabled title="검정(신규)은 항상 맨 위"':'title="목록 순서 번호 (작은 번호가 위)"'} oninput="ordChange()" onfocus="this.select()" style="width:18px;height:15px;padding:0;font-size:11px;text-align:center;border:1px solid #888"></div>`;
     sel.innerHTML += `<option value="${c}">${c}</option>`;
   });
 })();
@@ -365,7 +366,14 @@ const getClr = () => document.querySelector('input[name=clr]:checked')?.value ||
 // 색상 우선 (v1.25): [고른 색상 먼저 보이기] 체크 → 검정(신규) 다음에 고른 색, 그 뒤 나머지 색 순서
 //   관리자마다 맡은 색이 달라서 PC별로 기억 (localStorage)
 const priColor = () => document.getElementById('clr-pri')?.checked ? document.getElementById('clr-filter').value : '';
-const clrRank = c => { c = c || '검정'; const p = priColor(); return c === '검정' ? -2 : (p && c === p ? -1 : COLORS.indexOf(c)); };
+// 색상 순서 번호 (v1.26): 색상 옆 번호 칸 → 작은 번호가 위, 같은 번호·빈칸은 원래 색 순서
+const clrOrd = c => { const v = parseInt(document.querySelector(`.clr-ord[data-c="${c}"]`)?.value, 10); return isNaN(v) ? 99 : v; };
+const clrRank = c => { c = c || '검정'; const p = priColor(); return c === '검정' ? -1e4 : (p && c === p ? -1e3 : clrOrd(c) * 100 + COLORS.indexOf(c)); };
+function ordChange() {
+  const o = {}; document.querySelectorAll('.clr-ord').forEach(el => { el.value = el.value.replace(/\D/g, ''); o[el.dataset.c] = el.value; });
+  try { localStorage.setItem('bm_clr_ord', JSON.stringify(o)); } catch (e) {}
+  priChange();
+}
 const sortByColor = list =>
   [...list].sort((a, b) => clrRank(a.color) - clrRank(b.color));
 function priChange() {
@@ -376,6 +384,10 @@ function priChange() {
   const tr = selId && document.querySelector(`#tbody tr[data-id="${selId}"]`);
   if (tr) tr.classList.add('sel');
 }
+try {
+  const o = JSON.parse(localStorage.getItem('bm_clr_ord') || 'null');
+  if (o) document.querySelectorAll('.clr-ord').forEach(el => { if (el.dataset.c !== '검정' && o[el.dataset.c] != null) el.value = o[el.dataset.c]; });
+} catch (e) {}
 try {
   const p = JSON.parse(localStorage.getItem('bm_clr_pri') || 'null');
   if (p) { document.getElementById('clr-filter').value = p.c || ''; document.getElementById('clr-pri').checked = !!p.on; }
