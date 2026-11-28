@@ -83,7 +83,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 <!-- ══ Title Bar ══════════════════════════════════════════════ -->
 <div class="tb">
   <span class="tb-icon">📋</span>
-  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.24</span>
+  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.25</span>
   <span class="tb-conn" id="conn">● 연결 중...</span>
 </div>
 
@@ -185,10 +185,11 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
       <div style="display:flex;flex-direction:column;gap:4px">
         <div style="display:flex;align-items:center;gap:4px">
           <span style="font-size:11px;white-space:nowrap">색상선택</span>
-          <select id="clr-filter" style="flex:1;font-size:11px;height:20px;min-width:0"></select>
+          <select id="clr-filter" style="flex:1;font-size:11px;height:20px;min-width:0" onchange="priChange()"></select>
         </div>
+        <label style="font-size:11px;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:3px" title="체크하면 고른 색상 업체를 신규(검정) 바로 다음, 맨 위에 보여 줍니다 (이 PC에 기억)">
+          <input type="checkbox" id="clr-pri" onchange="priChange()" style="margin:0">고른 색상 먼저 보이기</label>
         <button class="btn" onclick="filterColor()" style="width:100%">색상 체크</button>
-        <div style="height:6px"></div>
         <button class="btn" onclick="newRec()" style="height:28px;width:100%">신 &nbsp; 규</button>
         <button class="btn" onclick="saveRec(true)" style="height:28px;width:100%">수 &nbsp; 정</button>
         <button class="btn" onclick="delRec()" style="height:28px;width:100%">삭 &nbsp; 제</button>
@@ -361,12 +362,24 @@ const SWATCH = {
 
 const getClr = () => document.querySelector('input[name=clr]:checked')?.value || '검정';
 
+// 색상 우선 (v1.25): [고른 색상 먼저 보이기] 체크 → 검정(신규) 다음에 고른 색, 그 뒤 나머지 색 순서
+//   관리자마다 맡은 색이 달라서 PC별로 기억 (localStorage)
+const priColor = () => document.getElementById('clr-pri')?.checked ? document.getElementById('clr-filter').value : '';
+const clrRank = c => { c = c || '검정'; const p = priColor(); return c === '검정' ? -2 : (p && c === p ? -1 : COLORS.indexOf(c)); };
 const sortByColor = list =>
-  [...list].sort((a, b) => {
-    const ai = COLORS.indexOf(a.color || '검정');
-    const bi = COLORS.indexOf(b.color || '검정');
-    return ai - bi;
-  });
+  [...list].sort((a, b) => clrRank(a.color) - clrRank(b.color));
+function priChange() {
+  try { localStorage.setItem('bm_clr_pri', JSON.stringify({ on: document.getElementById('clr-pri').checked, c: document.getElementById('clr-filter').value })); } catch (e) {}
+  if (delMode) return;
+  rows = sortByColor([...rows].sort((a, b) => a.id - b.id));
+  render(rows);
+  const tr = selId && document.querySelector(`#tbody tr[data-id="${selId}"]`);
+  if (tr) tr.classList.add('sel');
+}
+try {
+  const p = JSON.parse(localStorage.getItem('bm_clr_pri') || 'null');
+  if (p) { document.getElementById('clr-filter').value = p.c || ''; document.getElementById('clr-pri').checked = !!p.on; }
+} catch (e) {}
 
 // ════════════════════════════════════════════════════════════
 // 데이터 로드
