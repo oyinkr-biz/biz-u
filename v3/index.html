@@ -12983,7 +12983,7 @@ function doSaveHtml(){
             const dataRows = cached.map((r, i) => {
                 const d = r.d || r;
                 if (d.length !== 14) return d;
-                return [...d.slice(0, 9), types[i] === 'p' ? '' : d[6], d[9], d[10], d[12], d[11], d[13]];
+                return [...d.slice(0, 9), (types[i] === 'p' || d[6] === '') ? '' : (Number(d[6]) || 0) - (Number(d[8]) || 0), d[9], d[10], d[12], d[11], d[13]];   // 요청 147: 두 번째 총금액 = 총금액 - 할인
             });
 
             const aoa = [hdrs, ...dataRows];
