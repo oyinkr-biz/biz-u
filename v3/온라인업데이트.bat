@@ -2,6 +2,11 @@
 setlocal enabledelayedexpansion
 
 set "BASE=https://raw.githubusercontent.com/oyinkr-biz/biz-u/main/v3"
+:: Pin the latest commit (raw main address can serve old files for ~5 minutes after upload)
+powershell -NoProfile -Command "try { $s=(Invoke-RestMethod 'https://api.github.com/repos/oyinkr-biz/biz-u/commits/main').sha; if ($s -match '^[0-9a-f]{40}$') { Write-Host $s } } catch {}" > "%TEMP%\biz_sha.txt"
+set "SHA="
+set /p SHA=<"%TEMP%\biz_sha.txt"
+if defined SHA set "BASE=https://raw.githubusercontent.com/oyinkr-biz/biz-u/!SHA!/v3"
 set "ROOT=%~dp0"
 set "DEST=%~dp0resources\"
 
@@ -37,6 +42,9 @@ if not exist "%DEST%server_bg.json" set "CURVER=old-app"
 :: app.asar differs from the latest (in-program update does not change it, server_bg.json alone is not reliable)
 powershell -NoProfile -ExecutionPolicy Bypass -Command "try { $r=(Invoke-RestMethod 'https://api.github.com/repos/oyinkr-biz/biz-u/contents/v3/app.asar').size; $l=(Get-Item '%DEST%app.asar').Length; if ($r -and $r -ne $l) { exit 1 } } catch {}; exit 0"
 if !errorlevel! equ 1 set "CURVER=old-app"
+:: server.exe differs from the latest (update while the server was running, etc.) - download again even if version is the same
+powershell -NoProfile -ExecutionPolicy Bypass -Command "try { $r=(Invoke-RestMethod 'https://api.github.com/repos/oyinkr-biz/biz-u/contents/v3/server.exe').size; $l=(Get-Item '%DEST%server.exe').Length; if ($r -and $r -ne $l) { exit 1 } } catch {}; exit 0"
+if !errorlevel! equ 1 set "CURVER=old-server"
 
 if "!CURVER!"=="!NEWVER!" (
     echo Already up to date.
