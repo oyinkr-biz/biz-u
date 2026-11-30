@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.31 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.32 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2358,7 +2358,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.31 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.32 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2951,7 +2951,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.31</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.32</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -3780,8 +3780,8 @@
                                 oninput="window.showGlobalItemSearch(this,'name')"
                                 onfocus="window.showGlobalItemSearch(this,'name')">
                             <span class="l-label" style="min-width:46px">정렬조건</span>
-                            <select class="l-input" style="width:130px"><option>거래처 코드로 정렬</option><option>거래처명으로 정렬</option></select>
-                            <select class="l-input" style="width:60px"><option>오름차순</option><option>내림차순</option></select>
+                            <select id="cps-sort" class="l-input" style="width:130px"><option value="code">거래처 코드로 정렬</option><option value="name">거래처명으로 정렬</option></select>
+                            <select id="cps-order" class="l-input" style="width:60px"><option value="asc">오름차순</option><option value="desc">내림차순</option></select>
                         </div>
                         <div style="display:flex;align-items:center;gap:3px">
                             <span class="l-label" style="min-width:52px">할인금액</span>
@@ -8534,6 +8534,15 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 // 기간 이전 기초잔액 → balMap 초기값
                 const balMap = {};
                 Object.keys(initBalMap).forEach(cid => { balMap[cid] = initBalMap[cid]; });
+                // 요청 148: 시작일 전 잔액 = 매출등록 전일잔액과 같은 계산(예전 장부·기초잔액 포함)
+                if (dateFrom) {
+                    try {
+                        const _ids = [...new Set(rows.map(r => String(r.Ivn_Client || '')).filter(Boolean))];
+                        const _pj = await fetch(`${window.location.origin}/api/amt/prev-bals`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ before: dateFrom, clients: _ids }) }).then(r => r.json());
+                        if (_pj && _pj.data) Object.entries(_pj.data).forEach(([k, v]) => { balMap[k] = Number(v) || 0; });
+                    } catch (e) { console.warn('[cps] 전잔액 못 받음', e); }
+                }
 
                 // 기간 내 기초잔액 → 가상 행으로 rows에 삽입
                 rows.sort((a, b) => String(a.Ivn_Date).localeCompare(String(b.Ivn_Date)));
@@ -8584,9 +8593,9 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 });
                 // 맨 밑 총합계 (파란색): 총 수량·총금액
                 // 총잔액 = 거래처마다 마지막 잔액의 합 (매입 조회=줄 돈, 매출 조회=받을 돈, 전체=받을 돈-줄 돈)
-                const _lastBal = {};
-                _proc.forEach(p => { _lastBal[String(p.r.Ivn_Client || '')] = p.curBal; });
-                const _gt = { qty: 0, total: 0, dc: 0, received: 0, cash: 0, bank: 0, card: 0,
+                const _lastBal = {}, _firstPrev = {};
+                _proc.forEach(p => { const k = String(p.r.Ivn_Client || ''); _lastBal[k] = p.curBal; if (!(k in _firstPrev)) _firstPrev[k] = p.prevBal; });
+                const _gt = { prev: Object.values(_firstPrev).reduce((a, b) => a + b, 0), qty: 0, total: 0, dc: 0, received: 0, cash: 0, bank: 0, card: 0,
                               bal: gubun ? Object.values(_lastBal).reduce((a, b) => a + b, 0)
                                          : Object.keys(_lastBal).reduce((a, k) => a + (balMap[k] || 0), 0) };
                 _proc.forEach(p => { _gt.qty += p.qty; _gt.total += _cpsAmt(p.amtSign, p.total); _gt.dc += _cpsAmt(p.amtSign, p.dc);   // 요청 147: 총합계 할인
@@ -8625,6 +8634,13 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                         g.sumReceived += p.received;
                         g.dirCount[p.effDir] = (g.dirCount[p.effDir] || 0) + 1;
                         g.curBal = p.curBal; // 마지막 거래 값으로 계속 갱신 → 결국 월말 잔액이 남음
+                    });
+                    const _sb = document.getElementById('cps-sort')?.value || 'code', _desc = document.getElementById('cps-order')?.value === 'desc';
+                    const _cn = v => { const n = parseFloat(v); return isNaN(n) ? Infinity : n; };
+                    order.sort((a, b) => {
+                        const r = _sb === 'name' ? (groups.get(a).cName || '').localeCompare(groups.get(b).cName || '', 'ko')
+                                                 : ((_cn(a) - _cn(b)) || a.localeCompare(b));
+                        return _desc ? -r : r;
                     });
                     finalProc = order.map((k, i) => {
                         const g = groups.get(k);
@@ -8714,7 +8730,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 }
 
                 // 엑셀: 맨 밑 총합계 줄 추가
-                finalExcelRows = [...finalExcelRows, {t:'s', d:['', '', '총합계', '', _gt.qty || '', '', _gt.total, '', _gt.dc || '', _gt.received, _gt.cash, _gt.card, _gt.bank, _gt.bal]}];
+                finalExcelRows = [...finalExcelRows, {t:'s', d:['', '', '총합계', _gt.prev || '', _gt.qty || '', '', _gt.total, '', _gt.dc || '', _gt.received, _gt.cash, _gt.card, _gt.bank, _gt.bal]}];
                 window._cpsExcelRows = finalExcelRows;
                 window._cpsAllProc   = finalProc;
                 window._cpsLevel3    = level;
@@ -8921,7 +8937,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                         rowParts.push(
                             `<tr class="cps-grand-row">` +
                             `<td style="border:1px solid #e8e8e8;background:#eef3ff"></td>` +
-                            cell('', false, B) + cell('총합계', false, B + ';text-align:center') + cell('', true, B) +
+                            cell('', false, B) + cell('총합계', false, B + ';text-align:center') + cell(fmt(G.prev), true, B) +
                             cell(fq(G.qty), true, B) + cell('', true, B) +
                             cell(fmt(G.total), true, B) + cell('', true, B) + cell(G.dc ? fmt(G.dc) : '', true, B) +
                             cell(fmt(G.total - G.dc), true, B) +   // 요청 147: 두 번째 총금액 = 총금액 - 할인
