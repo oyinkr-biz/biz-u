@@ -840,7 +840,10 @@ body {
 
 /* 매출등록 품목표: ⚙ 설정으로 비고(10번째)·이력번호(11번째) 칸 숨기기 */
 .legacy-table.hide-memo  tr > :nth-child(10),
-.legacy-table.hide-trace tr > :nth-child(11) { display: none; }
+.legacy-table.hide-trace tr > :nth-child(11),
+.legacy-table.hide-weight tr > :nth-child(4) { display: none; }
+/* 요청 155: 중량(4번째)을 숨기면 그 너비(50)만큼 제품명(3번째) 칸을 넓힘 */
+.legacy-table.hide-weight tr > th:nth-child(3) { width: 180px; }
 
 .excel-bottom-summary {
     display: flex;
