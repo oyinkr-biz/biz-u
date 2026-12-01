@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.36 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.37 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2358,7 +2358,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.36 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.37 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2951,7 +2951,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.36</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.37</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -21078,16 +21078,28 @@ body{font-family:'맑은 고딕','Malgun Gothic','굴림','Gulim',sans-serif;fon
 
             canvas.toBlob(async (blob) => {
                 const btn = document.getElementById('receipt-copy-img-btn');
-                const isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-                if (!isSecure) {
-                    if (btn) { const orig=btn.textContent; btn.textContent='HTTP 접속에선 복사 불가 (HTTPS 필요)'; btn.style.background='#888'; setTimeout(()=>{btn.textContent=orig;btn.style.background='#2563eb';},3000); }
-                    return;
-                }
+                // 요청 153: 다른 PC에서 http://주소 로 접속하면 브라우저가 클립보드에 그림 넣기를 막음
+                //   → 그림을 띄워 [마우스 오른쪽 → 이미지 복사] (브라우저 메뉴는 http에서도 됨) + 그림 파일 저장
+                const _showImgCopy = () => {
+                    const url = URL.createObjectURL(blob);
+                    const ov = document.createElement('div');
+                    ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999999;display:flex;align-items:center;justify-content:center';
+                    ov.innerHTML = `<div style="background:#fff;padding:14px 16px;border-radius:6px;max-height:94vh;display:flex;flex-direction:column;align-items:center;gap:8px">
+                        <div style="font-size:15px;font-weight:bold;color:#c00000;text-align:center;line-height:1.5">아래 그림에서 <u>마우스 오른쪽 버튼</u> → <u>이미지 복사</u><br>그다음 카카오톡에서 Ctrl+V</div>
+                        <div style="overflow:auto;border:1px solid #ccc;max-height:72vh"><img src="${url}" style="display:block"></div>
+                        <div style="display:flex;gap:8px"><a href="${url}" download="거래명세표_${Date.now()}.png" style="padding:6px 14px;background:#2563eb;color:#fff;border-radius:4px;text-decoration:none;font-size:13px">그림 파일로 저장</a>
+                        <button type="button" class="_ic-close" style="padding:6px 14px;font-size:13px">닫기</button></div></div>`;
+                    const close = () => { ov.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
+                    ov.querySelector('._ic-close').onclick = close;
+                    ov.addEventListener('click', ev => { if (ev.target === ov) close(); });
+                    document.body.appendChild(ov);
+                };
+                if (!window.isSecureContext || !navigator.clipboard?.write || typeof ClipboardItem === 'undefined') { _showImgCopy(); return; }
                 try {
                     await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
                     if (btn) { const orig=btn.textContent; btn.textContent='✓ 복사됨! 카카오톡에서 Ctrl+V'; btn.style.background='#059669'; setTimeout(()=>{btn.textContent=orig;btn.style.background='#2563eb';},3000); }
                 } catch(e2) {
-                    if (btn) { const orig=btn.textContent; btn.textContent='복사 실패 (권한 오류)'; btn.style.background='#c00'; setTimeout(()=>{btn.textContent=orig;btn.style.background='#2563eb';},3000); }
+                    _showImgCopy();   // 권한 오류 등 — 직접 복사하게
                 }
             }, 'image/png');
         }
