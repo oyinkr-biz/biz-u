@@ -83,7 +83,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 <!-- ══ Title Bar ══════════════════════════════════════════════ -->
 <div class="tb">
   <span class="tb-icon">📋</span>
-  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.27</span>
+  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.28</span>
   <span class="tb-conn" id="conn">● 연결 중...</span>
 </div>
 
@@ -165,7 +165,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
           <tr>
             <td class="lbl" style="white-space:nowrap">업데이트</td>
             <td style="font-size:11px;white-space:nowrap" title="체크한 업체의 BizTech가 다음 로그인 때 최신 버전으로 자동 업데이트 후 다시 시작합니다">
-              <label><input type="checkbox" id="b-upd" style="margin:0 2px 0 0;vertical-align:middle" onchange="if(this.checked)loadLatestVer()">최신 버전<b id="b-upd-ver" style="color:#c00000"></b>으로 업데이트</label>
+              <label><input type="checkbox" id="b-upd" style="margin:0 2px 0 0;vertical-align:middle" onchange="if(this.checked)loadLatestVer()"><span id="b-upd-ver">최신 버전으로 업데이트</span></label>
             </td>
           </tr>
           <tr>
@@ -417,14 +417,14 @@ function showDel(on) {
 }
 const NEED_COL_MSG = '삭제한 업체를 보관하려면 Supabase에 칸을 하나 만들어야 합니다.\n\nSupabase 홈페이지 → SQL Editor에서 아래 한 줄 실행:\n\nalter table biz_clients add column deleted_at timestamptz;\n\n(실행 후 매니저를 다시 여세요)';
 
-// 최신 버전 번호 (v1.27): GitHub에 올린 BizTech version.json → [최신 버전(v3.4.35)으로 업데이트]
+// 최신 버전 번호 (v1.27~28): GitHub에 올린 BizTech version.json → [v3.4.35 업데이트] (못 읽으면 "최신 버전으로 업데이트")
 async function loadLatestVer() {
   const el = document.getElementById('b-upd-ver');
   if (!el) return;
   try {
     const j = await fetch('https://raw.githubusercontent.com/oyinkr-biz/biz-u/main/v3/version.json?t=' + Date.now(),
                           { cache: 'no-store', signal: AbortSignal.timeout(8000) }).then(r => r.json());
-    if (j && /^[\d.]+$/.test(j.version || '')) el.textContent = `(v${j.version})`;
+    if (j && /^[\d.]+$/.test(j.version || '')) el.innerHTML = `<b style="color:#c00000">v${j.version}</b> 업데이트`;
   } catch (e) { /* 인터넷 안 되면 번호 없이 */ }
 }
 loadLatestVer();
