@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.46 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.47 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2370,7 +2370,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.46 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.47 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2963,7 +2963,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.46</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.47</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -11005,6 +11005,7 @@ function doSaveHtml(){
             let _taxCurrentTicket = null;
             let _taxClients = [];
             let _taxTypeFilter = 'bill'; // 'tax'=세금계산서, 'bill'=계산서 — 계산서가 기본 (요청 105)
+            window._taxTypeNow = () => _taxTypeFilter;   // 요청 163: 목록 출력·엑셀 제목(세금계산서/계산서 내역조회)
 
             function _taxFmt(v) { const n=parseFloat(v)||0; return n ? n.toLocaleString('ko-KR') : ''; }
             function _taxNum(s) { return parseFloat((s||'').replace(/,/g,'')) || 0; }
@@ -22765,106 +22766,118 @@ body{font-family:'맑은 고딕','Malgun Gothic','굴림','Gulim',sans-serif;fon
             return fv && fv.style.display !== 'none';
         }
 
-        /* ── 목록 뷰 인쇄 ── */
-        function _taxPrintList() {
+        /* ── 목록 뷰: 화면 목록(조회·정렬 그대로)을 줄 자료로 ── */
+        function _taxListRows() {
             const tbody = document.getElementById('tax-invoice-grid-body');
-            if (!tbody) return;
-            const from  = document.getElementById('tax-date-from')?.value || '';
-            const to    = document.getElementById('tax-date-to')?.value   || '';
-            const kw    = document.getElementById('tax-client-kw')?.value || '';
-
+            const out = [];
+            if (!tbody) return out;
             const parseN = s => parseFloat((s||'').replace(/,/g,'')) || 0;
-            let rows = '', cnt = 0, totAmt = 0, totTax = 0, totTotal = 0;
             tbody.querySelectorAll('tr').forEach(tr => {
                 const tds = tr.querySelectorAll('td');
-                if (tds.length < 8) return;
-                // 목록 칸: 번호 | 체크 | 작성일자 | 세금계산서명 | 거래처명 | 사업자번호 | 공급가액 | 세액 | 합계금액 (엑셀과 같게)
-                const date  = tds[2]?.textContent.trim();
-                const name2 = tds[3]?.textContent.trim();
-                const name  = tds[4]?.textContent.trim();
-                const bizno = tds[5]?.textContent.trim();
-                const amt   = tds[6]?.textContent.trim();
-                const tax   = tds[7]?.textContent.trim();
-                const total = tds[8]?.textContent.trim();
+                if (tds.length < 9) return;
+                // 목록 칸: 체크 | 구분 | 작성일자 | 세금계산서명 | 거래처명 | 사업자번호 | 공급가액 | 세액 | 합계금액 | 이메일
+                const date = tds[2]?.textContent.trim(), name2 = tds[3]?.textContent.trim(), name = tds[4]?.textContent.trim();
                 if (!date && !name && !name2) return;
-                cnt++;
-                totAmt   += parseN(amt);
-                totTax   += parseN(tax);
-                totTotal += parseN(total);
-                rows += `<tr>
-                    <td style="border:1px solid #e8e8e8;padding:3px;text-align:center">${cnt}</td>
-                    <td style="border:1px solid #e8e8e8;padding:3px;text-align:center">${date}</td>
-                    <td style="border:1px solid #e8e8e8;padding:3px">${name2}</td>
-                    <td style="border:1px solid #e8e8e8;padding:3px">${name}</td>
-                    <td style="border:1px solid #e8e8e8;padding:3px;text-align:center">${bizno}</td>
-                    <td style="border:1px solid #e8e8e8;padding:3px;text-align:right">${amt}</td>
-                    <td style="border:1px solid #e8e8e8;padding:3px;text-align:right">${tax}</td>
-                    <td style="border:1px solid #e8e8e8;padding:3px;text-align:right">${total}</td>
-                </tr>`;
+                out.push({ gubun: parseN(tds[7]?.textContent) ? '세금계산서' : '계산서', date, name2, name,
+                    bizno: tds[5]?.textContent.trim(), amt: parseN(tds[6]?.textContent),
+                    tax: parseN(tds[7]?.textContent), total: parseN(tds[8]?.textContent) });
             });
-            const fmt = n => Math.round(n).toLocaleString('ko-KR');
-            rows += `<tr style="background:#f0f0f0;font-weight:bold">
-                <td colspan="5" style="border:1px solid #999;padding:3px;text-align:center">합 계 (${cnt}건)</td>
-                <td style="border:1px solid #999;padding:3px;text-align:right">${fmt(totAmt)}</td>
-                <td style="border:1px solid #999;padding:3px;text-align:right">${fmt(totTax)}</td>
-                <td style="border:1px solid #999;padding:3px;text-align:right">${fmt(totTotal)}</td>
-            </tr>`;
-            const period = (from || to) ? `기간: ${from}${to ? ' ~ ' + to : ''}` : '';
-            const kwStr  = kw ? ` &nbsp; 거래처: ${kw}` : '';
-            document.getElementById('tax-print-area').innerHTML = `
-                <div style="padding:4mm 0;font-family:'맑은 고딕','Malgun Gothic',sans-serif">
-                    <h2 style="text-align:center;font-size:13pt;margin:0 0 3mm">세금계산서 목록</h2>
-                    <div style="font-size:9pt;margin-bottom:3mm;color:#444">${period}${kwStr}</div>
-                    <table style="width:100%;border-collapse:collapse;font-size:9pt">
-                        <thead><tr style="background:#d4d0c8">
-                            <th style="border:1px solid #555;padding:3px;text-align:center">No.</th>
-                            <th style="border:1px solid #555;padding:3px">작성일자</th>
-                            <th style="border:1px solid #555;padding:3px">세금계산서명(거래처)</th>
-                            <th style="border:1px solid #555;padding:3px">거래처명</th>
-                            <th style="border:1px solid #555;padding:3px">사업자번호</th>
-                            <th style="border:1px solid #555;padding:3px;text-align:right">공급가액</th>
-                            <th style="border:1px solid #555;padding:3px;text-align:right">세액</th>
-                            <th style="border:1px solid #555;padding:3px;text-align:right">합계금액</th>
-                        </tr></thead>
-                        <tbody>${rows}</tbody>
-                    </table>
-                </div>`;
-            window.print();
+            return out;
+        }
+        function _taxListTitle() {
+            return (window._taxTypeNow?.() === 'tax' ? '세금계산서' : '계산서') + ' 내역조회';
         }
 
-        /* ── 목록 뷰 엑셀(CSV) ── */
-        function _taxExcelList() {
-            const tbody = document.getElementById('tax-invoice-grid-body');
-            if (!tbody) return;
-            const BOM = '﻿';
-            const rows = [['작성일자','세금계산서명(거래처)','거래처명','사업자번호','공급가액','세액','합계금액']];
-            let totAmt=0, totTax=0, totTotal=0, cnt=0;
-            const parseN = s => parseFloat((s||'').replace(/,/g,'')) || 0;
-            tbody.querySelectorAll('tr').forEach(tr => {
-                const tds = tr.querySelectorAll('td');
-                if (tds.length < 8) return;
-                const date  = tds[2]?.textContent.trim();
-                const name2 = tds[3]?.textContent.trim();
-                const name  = tds[4]?.textContent.trim();
-                const bizno = tds[5]?.textContent.trim();
-                const amt   = tds[6]?.textContent.trim();
-                const tax   = tds[7]?.textContent.trim();
-                const total = tds[8]?.textContent.trim();
-                if (!date && !name && !name2) return;
-                cnt++;
-                totAmt   += parseN(amt);
-                totTax   += parseN(tax);
-                totTotal += parseN(total);
-                rows.push([date, name2, name, bizno, parseN(amt), parseN(tax), parseN(total)]);
-            });
-            rows.push(['합계('+cnt+'건)', '', '', '', Math.round(totAmt), Math.round(totTax), Math.round(totTotal)]);
-            const csv = BOM + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+        /* ── 목록 뷰 인쇄 (요청 163: 예전 프로그램 '세금계산서/계산서 내역조회' 양식, 미리보기 창 바로) ── */
+        async function _taxPrintList() {
+            const list = _taxListRows();
+            if (!list.length) { await window._bizAlert?.('출력할 내역이 없습니다. 먼저 조회(F2) 하세요.'); return; }
             const from = document.getElementById('tax-date-from')?.value || '';
             const to   = document.getElementById('tax-date-to')?.value   || '';
-            const fname = `세금계산서목록_${(from||to||'').replace(/-/g,'')}.csv`;
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
-            a.download = fname; a.click();
+            let coName = '';
+            try { const cj = await fetch('/api/company').then(r => r.json()); coName = cj.data?.Co_Name || ''; } catch(_) {}
+            const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+            const fm  = n => Math.round(n || 0).toLocaleString('ko-KR');
+            const title = _taxListTitle();
+            const T = { amt: 0, tax: 0, total: 0 };
+            const body = list.map(r => {
+                T.amt += r.amt; T.tax += r.tax; T.total += r.total;
+                return `<tr><td class="c">${esc(r.gubun)}</td><td class="c">${esc(r.date)}</td><td>${esc(r.name2)}</td><td>${esc(r.name)}</td>
+                    <td class="c">${esc(r.bizno)}</td><td class="r">${fm(r.total)}</td><td class="r">${fm(r.amt)}</td><td class="r">${fm(r.tax)}</td></tr>`;
+            }).join('');
+            const today = (typeof _todayLocal === 'function') ? _todayLocal() : new Date().toISOString().slice(0, 10);
+            const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
+<style>
+  @page{size:A4 portrait;margin:12mm 10mm 14mm;@bottom-center{content:counter(page) " Page";font-size:9pt}}
+  *{box-sizing:border-box;font-family:'맑은 고딕','Malgun Gothic',Arial,sans-serif}
+  body{margin:0;background:#d0d0d0}
+  .tb{background:#e8e0d8;border-bottom:2px solid #c0b0a0;padding:7px 12px;display:flex;gap:6px;align-items:center;position:sticky;top:0;z-index:9}
+  .tb button{padding:5px 14px;font-size:12px;cursor:pointer;border:2px outset #aaa;font-family:inherit}
+  .pg{background:#fff;width:794px;margin:8px auto;padding:16px 20px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6px}
+  .ttl{font-size:17px;font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+  .sub{font-size:10px;margin-top:4px}
+  .co{text-align:right;font-size:12px;font-weight:bold}
+  .co div{font-size:10px;font-weight:normal;margin-top:4px}
+  table{border-collapse:collapse;width:100%}
+  thead th{font-size:10px;font-weight:normal;border-top:1.5px solid #000;border-bottom:1px solid #000;padding:3px 3px;white-space:nowrap}
+  td{font-size:10px;padding:2px 3px;border-bottom:1px dashed #bbb;white-space:nowrap;overflow:hidden;max-width:150px}
+  td.c{text-align:center} td.r{text-align:right}
+  tr.tot td{border-top:1px solid #000;border-bottom:1.5px solid #000;font-weight:bold}
+  @media print{body{background:#fff}.tb{display:none}.pg{width:auto;margin:0;padding:0;box-shadow:none}}
+</style></head><body>
+<div class="tb">
+  <button onclick="window.print()" style="background:#e0e8f0;font-weight:bold">🖨 인쇄 / PDF 저장</button>
+  <button onclick="window.close()" style="background:#e8e8e8">✕ 닫기</button>
+  <span style="font-size:10px;color:#666">※ 인쇄 대화상자 → PDF로 저장 가능</span>
+</div>
+<div class="pg">
+  <div class="hd">
+    <div><div class="ttl">${esc(title)}</div><div class="sub">${esc(from)}${to ? ' ~ ' + esc(to) : ''}</div></div>
+    <div class="co">${esc(coName)}<div>출력일 : ${esc(today)}</div></div>
+  </div>
+  <table>
+    <thead><tr><th>구분</th><th>작성일자</th><th>세금계산서명</th><th>거래처명</th><th>사업자번호</th><th style="text-align:right">합계금액</th><th style="text-align:right">공급가액</th><th style="text-align:right">세액</th></tr></thead>
+    <tbody>${body}
+      <tr class="tot"><td class="c" colspan="5">합 계 (${list.length.toLocaleString('ko-KR')}건)</td><td class="r">${fm(T.total)}</td><td class="r">${fm(T.amt)}</td><td class="r">${fm(T.tax)}</td></tr>
+    </tbody>
+  </table>
+</div>
+</body></html>`;
+            if (window.electronAPI?.openPrintWindow) { window.electronAPI.openPrintWindow(html); return; }
+            const pw = window.open('', '_blank', 'width=900,height=760,menubar=no,toolbar=no');
+            if (pw) { pw.document.write(html); pw.document.close(); return; }
+            const ifr = document.createElement('iframe');   // 창을 못 열면 바로 인쇄
+            ifr.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:0;height:0;border:none';
+            ifr.src = URL.createObjectURL(new Blob([html], {type:'text/html;charset=utf-8'}));
+            ifr.onload = () => setTimeout(() => { try { ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch(_) {} }, 300);
+            document.body.appendChild(ifr);
+        }
+
+        /* ── 목록 뷰 엑셀 (요청 163: CSV → 진짜 엑셀 .xlsx, 조회한 날짜·정렬 그대로) ── */
+        async function _taxExcelList() {
+            const list = _taxListRows();
+            if (!list.length) { await window._bizAlert?.('변환할 내역이 없습니다. 먼저 조회(F2) 하세요.'); return; }
+            const from = document.getElementById('tax-date-from')?.value || '';
+            const to   = document.getElementById('tax-date-to')?.value   || '';
+            const title = _taxListTitle();
+            const rows = [['구분','작성일자','세금계산서명','거래처명','사업자번호','합계금액','공급가액','세액']];
+            const T = { amt: 0, tax: 0, total: 0 };
+            list.forEach(r => {
+                T.amt += r.amt; T.tax += r.tax; T.total += r.total;
+                rows.push([r.gubun, r.date, r.name2, r.name, r.bizno, r.total, r.amt, r.tax]);
+            });
+            rows.push([`합계 (${list.length}건)`, '', '', '', '', Math.round(T.total), Math.round(T.amt), Math.round(T.tax)]);
+            const fname = `${title.replace(/\s/g,'')}_${from.replace(/-/g,'')}${to ? '-' + to.replace(/-/g,'') : ''}.xlsx`;
+            const ws = XLSX.utils.aoa_to_sheet(rows);
+            for (let i = 1; i < rows.length; i++) for (let c = 5; c <= 7; c++) {   // 금액 칸 콤마 형식
+                const cell = ws[XLSX.utils.encode_cell({ r: i, c })];
+                if (cell && cell.t === 'n') cell.z = '#,##0';
+            }
+            ws['!cols'] = [{wch:10},{wch:11},{wch:26},{wch:22},{wch:14},{wch:14},{wch:14},{wch:12}];
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, title.replace(/\s/g,''));
+            XLSX.writeFile(wb, fname);
         }
 
         /* ── 폼 뷰 엑셀(CSV) ── */
