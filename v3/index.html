@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.60 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.61 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -1954,6 +1954,7 @@
                                             <div style="background:#e8e8e8;text-align:center;padding:2px;font-weight:bold;border-bottom:1px solid #aaa;display:flex;align-items:center;justify-content:center;gap:6px">
                                                 공급받는자
                                                 <button id="tf-client-pick" class="ex-btn-legacy" style="font-size:10px;padding:1px 4px">거래처선택</button>
+                                                <input id="tf-new-client" type="text" placeholder="신규거래처명 입력" title="거래처에 없는 곳: 이름을 넣고 Enter → 아래 등록번호·성명·주소 등을 채우고 저장하면 기타처(거래처코드 -)로 거래처등록도 같이 됨" style="width:110px;font-size:10px;padding:1px 3px;border:1px solid #c66;font-weight:normal">
                                             </div>
                                             <table style="width:100%;border-collapse:collapse;font-size:10px">
                                                 <tr><td style="width:50px;background:#f0f0f0;border:1px solid #e8e8e8;padding:2px;text-align:center">등록번호</td><td style="border:1px solid #e8e8e8;padding:2px"><input id="tf-cl-no" type="text" style="width:100%;border:none;font-size:10px"></td></tr>
@@ -2017,7 +2018,7 @@
                             </div>
                         </div>
                         <!-- 거래처 선택 팝업 -->
-                        <div id="tax-client-popup" style="display:none;position:absolute;background:#fff;border:2px solid #888;box-shadow:2px 2px 8px rgba(0,0,0,0.3);z-index:9999;width:300px;max-height:220px;overflow:auto;font-size:12px"></div>
+                        <div id="tax-client-popup" style="display:none;position:absolute;background:#fff;border:2px solid #888;box-shadow:2px 2px 8px rgba(0,0,0,0.3);z-index:9999;width:430px;max-height:300px;overflow:auto;font-size:12px"></div>
                     </section>
                 </div>
                 <!-- [NEW] 기본정보등록 Window -->
@@ -2377,7 +2378,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.60 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.61 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2970,7 +2971,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.60</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.61</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -11384,7 +11385,7 @@ function doSaveHtml(){
                 const today = _todayLocal();
                 document.getElementById('tf-date').value = today;
                 document.getElementById('tf-cl-id').value = '';
-                ['tf-cl-no','tf-cl-name','tf-cl-header','tf-cl-addr','tf-cl-biz','tf-cl-item2','tf-cl-taxname',
+                ['tf-cl-no','tf-cl-name','tf-cl-header','tf-cl-addr','tf-cl-biz','tf-cl-item2','tf-cl-taxname','tf-new-client',
                  'tf-num1','tf-num2','tf-bigo','tf-cash','tf-um'].forEach(id => {
                     const e=document.getElementById(id); if(e) e.value='';
                 });
@@ -11508,6 +11509,33 @@ function doSaveHtml(){
                 const clId = document.getElementById('tf-cl-id')?.value;
                 if (!date) { alert('작성일자를 입력하세요.'); return; }
                 if (!clId && !document.getElementById('tf-cl-taxname')?.value) { alert('공급받는자를 선택하세요.'); return; }
+                // 요청 175(문서 122): 거래처를 고르지 않고 상호를 직접 쓴 경우 → 예전 프로그램처럼 기타처(거래처코드 -1, -2 …)로 거래처등록
+                if (!clId && !_taxCurrentTicket) {
+                    const g = id => (document.getElementById(id)?.value || '').trim();
+                    const nm = g('tf-cl-taxname');
+                    try {
+                        const all = (await fetch('/api/clients').then(r => r.json())).data || [];
+                        const same = all.find(c => (c.Client_sName || '').trim() === nm || (c.Client_Name || '').trim() === nm);
+                        if (same) {
+                            if (await window._bizConfirm(`"${nm}"은(는) 이미 거래처에 있습니다 (코드 ${same.Client_ID}).\n그 거래처로 저장할까요?`)) {
+                                document.getElementById('tf-cl-id').value = same.Client_ID;
+                                document.getElementById('tf-cl-name').value = same.Client_Name || nm;
+                            }
+                        } else {
+                            const newId = Math.min(0, ...all.map(c => parseInt(c.Client_ID) || 0)) - 1;
+                            if (await window._bizConfirm(`신규 거래처 "${nm}"을(를) 기타처(거래처코드 ${newId})로 거래처등록도 할까요?\n(아니오: 계산서만 저장)`)) {
+                                await window.api.clients.add({ Client_ID: newId, Client_Name: nm, Client_sName: nm, Client_Gubun: '3',
+                                    Client_sNo: g('tf-cl-no'), Client_Header: g('tf-cl-header'), Client_Addr1: g('tf-cl-addr'),
+                                    Client_Business: g('tf-cl-biz'), Client_Item: g('tf-cl-item2'), Client_sDate: _todayLocal(),
+                                    Client_PriceType: '이전단가', Client_Conr: 0, Client_DC: 0, Client_DCGubun: 0, Client_AmtGubun: '', Client_Bir: '', Client_Dis: 0, Client_Str1: 0 });
+                                document.getElementById('tf-cl-id').value = newId;
+                                document.getElementById('tf-cl-name').value = nm;
+                                _taxClients = [];   // 다음 검색에 새 거래처 나오게
+                                if (window._bizRefreshClients) { try { await window._bizRefreshClients(); } catch (_) {} }
+                            }
+                        }
+                    } catch (e) { alert('거래처등록 오류: ' + (e.message || e)); return; }
+                }
                 const tbody = document.getElementById('tax-form-items');
                 const items = [];
                 tbody.querySelectorAll('tr').forEach(tr => {
@@ -11528,7 +11556,7 @@ function doSaveHtml(){
                 const payload = {
                     Tax_Gubun:         '1',
                     Tax_Date:          date,
-                    Tax_Client:        parseInt(clId)||0,
+                    Tax_Client:        parseInt(document.getElementById('tf-cl-id')?.value)||0,
                     Tax_ClientNo:      document.getElementById('tf-cl-no')?.value||'',
                     Tax_ClientName:    document.getElementById('tf-cl-name')?.value||document.getElementById('tf-cl-taxname')?.value||'',
                     Tax_ClientName2:   document.getElementById('tf-cl-taxname')?.value||'',
@@ -11569,24 +11597,29 @@ function doSaveHtml(){
             async function _taxLoadClients() {
                 if (_taxClients.length) return;
                 try {
-                    // v3 DB: 매출처='1' (예전 v2 기준 '2'로 찾아서 목록이 비었음), 사업자번호·상호 중 하나만 있어도 표시
-                    const j = await fetch('/api/clients?gubun=1').then(r=>r.json());
-                    _taxClients = (j.data||[]).filter(c=>c.Client_sNo||c.Client_sName);
+                    // v3 DB: 매출처='1' + 기타처='3' (요청 175: 거래처코드 -인 계산서 전용 거래처도 — 예전엔 매출처만이라 안 나왔음)
+                    const j = await fetch('/api/clients').then(r=>r.json());
+                    _taxClients = (j.data||[]).filter(c => ['1','3'].includes(String(c.Client_Gubun)) || (parseInt(c.Client_ID)||0) < 0)
+                        .sort((a, b) => String(a.Client_sName||a.Client_Name||'').localeCompare(String(b.Client_sName||b.Client_Name||''), 'ko'));
                 } catch(e) {}
             }
             function _taxShowClientPop(inputEl) {
                 _taxLoadClients().then(() => {
-                    const kw = inputEl.value.toLowerCase();
-                    const list = kw ? _taxClients.filter(c=>(c.Client_Name||'').toLowerCase().includes(kw)||(c.Client_sName||'').toLowerCase().includes(kw)) : _taxClients;
+                    const kw = inputEl.value.trim().toLowerCase();
+                    const list = kw ? _taxClients.filter(c=>(c.Client_Name||'').toLowerCase().includes(kw)||(c.Client_sName||'').toLowerCase().includes(kw)||String(c.Client_ID)===kw) : _taxClients;
+                    const _e = v => String(v ?? '').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
                     const pop = document.getElementById('tax-client-popup');
                     const rect = document.getElementById('tf-cl-taxname').getBoundingClientRect();
                     const winRect = document.getElementById('tax-invoice-window').getBoundingClientRect();
                     pop.style.left = (rect.left - winRect.left) + 'px';
                     pop.style.top  = (rect.bottom - winRect.top) + 'px';
-                    pop.innerHTML  = list.slice(0,30).map(c=>
-                        `<div style="padding:4px 8px;cursor:pointer;border-bottom:1px solid #eee;font-size:12px" data-id="${c.Client_ID}">
-                            ${c.Client_Name} <span style="color:#888;font-size:10px">${c.Client_sNo||''}</span>
-                        </div>`).join('') || '<div style="padding:8px;color:#999">없음</div>';
+                    // 예전 프로그램처럼: 순번 | 계산서명 | 거래처코드 | 거래처명 | 사업자번호
+                    pop.innerHTML  = list.length ? '<div style="display:flex;background:#eadbd1;font-weight:bold;border-bottom:1px solid #999;position:sticky;top:0;font-size:11px">'
+                        + '<span style="width:28px;text-align:center">순번</span><span style="flex:1.2;padding-left:4px">계산서명</span><span style="width:58px;text-align:right;padding-right:6px">거래처코드</span><span style="flex:1;padding-left:4px">거래처명</span><span style="width:86px">사업자번호</span></div>'
+                        + list.slice(0,200).map((c, i)=>
+                        `<div style="display:flex;padding:3px 0;cursor:pointer;border-bottom:1px solid #eee;font-size:12px${(parseInt(c.Client_ID)||0) < 0 ? ';color:#555' : ''}" data-id="${_e(c.Client_ID)}" onmouseover="this.style.background='#e8f0ff'" onmouseout="this.style.background=''">
+                            <span style="width:28px;text-align:center;color:#888;font-size:10px">${i+1}</span><span style="flex:1.2;padding-left:4px;white-space:nowrap;overflow:hidden">${_e(c.Client_sName||c.Client_Name)}</span><span style="width:58px;text-align:right;padding-right:6px">${_e(c.Client_ID)}</span><span style="flex:1;padding-left:4px;white-space:nowrap;overflow:hidden">${_e(c.Client_Name)}</span><span style="width:86px;color:#888;font-size:10px">${_e(c.Client_sNo)}</span>
+                        </div>`).join('') : '<div style="padding:8px;color:#999">없음 — 처음 쓰는 곳이면 그대로 쓰고 저장하면 기타처(- 코드)로 등록할 수 있습니다</div>';
                     pop.style.display = 'block';
                     pop.querySelectorAll('[data-id]').forEach(el => {
                         el.addEventListener('mousedown', (e) => {
@@ -11667,6 +11700,16 @@ function doSaveHtml(){
                 btn('tax-form-reset')?.addEventListener('click', () => _taxOpenNew());
                 btn('tax-form-close')?.addEventListener('click', () => { _taxShowList(); window._taxSearch?.(); });
                 btn('tf-client-pick')?.addEventListener('click', () => _taxShowClientPop(document.getElementById('tf-cl-taxname')));
+                // 요청 175: [신규거래처명 입력] → 고른 거래처 비우고 상호에 넣음 (저장할 때 기타처 - 코드로 거래처등록)
+                btn('tf-new-client')?.addEventListener('keydown', e => {
+                    if (e.key !== 'Enter' || e.isComposing) return;
+                    e.preventDefault(); e.stopPropagation();
+                    const nm = e.target.value.trim(); if (!nm) return;
+                    ['tf-cl-id','tf-cl-no','tf-cl-header','tf-cl-addr','tf-cl-biz','tf-cl-item2'].forEach(id => { const x = document.getElementById(id); if (x) x.value = ''; });
+                    document.getElementById('tf-cl-name').value = nm;
+                    document.getElementById('tf-cl-taxname').value = nm;
+                    document.getElementById('tf-cl-no')?.focus();
+                });
                 // 거래처명 입력 시 팝업
                 document.getElementById('tf-cl-taxname')?.addEventListener('input', function() {
                     _taxShowClientPop(this);
