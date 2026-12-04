@@ -1787,7 +1787,7 @@ body.biz-big-font .excel-replica-window [id^="sales-item-grid-table"] th:nth-chi
 body.biz-big-font .excel-replica-window .legacy-table.hide-weight tr > th:nth-child(3) { width: 260px; }
 /* 메모·납품금액 */
 body.biz-big-font .excel-replica-window .memo-hdr { background: #e9e9e9; font-weight: normal; font-size: 16px; width: 40px; }
-body.biz-big-font .excel-replica-window .memo-txt { font-size: 16px; height: 86px; }
+body.biz-big-font .excel-replica-window .memo-txt { font-size: 16px; height: auto; min-height: 86px; align-self: stretch; line-height: 1.3; padding: 3px 5px; }   /* 3.4.64: 메모 칸이 오른쪽 납품금액 3줄 높이만큼 다 써서 4줄 (전엔 62px로 3줄째가 잘림) */
 body.biz-big-font .excel-replica-window .v-row { gap: 6px; }
 body.biz-big-font .excel-replica-window .v-row label { font-size: 16px; width: 84px; background: #e9e9e9; border-color: #bdbdbd; padding: 3px 5px; }
 body.biz-big-font .excel-replica-window .v-row label.v-lbl-sm { width: 60px; }
@@ -1807,7 +1807,7 @@ body.biz-big-font .excel-replica-window .st-box.bg-yellow { background: #fff3b0 
 body.biz-big-font .excel-replica-window .st-box.bg-green { background: #d4f0d4 !important; }
 /* 15인치 노트북(화면 높이 900 이하): 메모 칸을 줄여 품목 줄을 하나 더 */
 @media screen and (max-height: 900px) {
-    body.biz-big-font .excel-replica-window .memo-txt { height: 62px; }
+    body.biz-big-font .excel-replica-window .memo-txt { min-height: 62px; }
     body.biz-big-font .excel-replica-window .excel-form-top-legacy { padding: 3px 5px; }
 }
 /* ── 진하게 (옛 프로그램처럼 글씨·숫자·선을 또렷하게) ── */
