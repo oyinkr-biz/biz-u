@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.68 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.69 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2380,7 +2380,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.68 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.69 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2973,7 +2973,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.68</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.69</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -3334,12 +3334,26 @@
                     const scaleSelect = selectContainer.querySelector('.win-scale-select');
                     const lsKey = `biztech-scale-${winId}`;
                     const applyScale = (pct) => {
+                        win.dataset.userPct = pct;
+                        // 3.4.69: 큰 글씨 매출등록은 BizTech 창이 작으면(32인치에서 창을 줄인 경우 등) 창 전체를 같은 비율로 줄임
+                        //   (전엔 글씨·칸 크기는 그대로라 오른쪽 총금액·비고·결제사항이 잘렸음) — 설계 크기 1240 x 650
+                        let fit = 1;
+                        if (win.classList.contains('excel-replica-window') && document.body.classList.contains('biz-big-font')) {
+                            fit = Math.min(1, (window.innerWidth - 24) / 1240, (window.innerHeight - 96) / 650);
+                            fit = Math.max(0.5, Math.floor(fit * 100) / 100);
+                        }
+                        const z = (pct / 100) * fit;
                         // CSS zoom: 레이아웃 크기 자체가 변해 MDI 스크롤 올바르게 동작
-                        win.style.zoom = pct / 100;
-                        win.style.setProperty('--win-zoom', pct / 100);   // 3.4.62: 큰 글씨 매출등록이 키운 만큼 창 크기를 줄여 화면 안에 (style.css)
+                        win.style.zoom = z;
+                        win.style.setProperty('--win-zoom', z);   // 3.4.62: 큰 글씨 매출등록이 키운 만큼 창 크기를 줄여 화면 안에 (style.css)
+                        // 3.4.69: 창 폭·높이를 px로 직접 (배율 걸린 창 안에서 100vw 계산이 어긋나 창이 좁게 잡혔음)
+                        win.style.setProperty('--win-w',  Math.min(1240, Math.floor((window.innerWidth - 24) / z)) + 'px');
+                        win.style.setProperty('--win-h',  Math.floor((window.innerHeight - 96) / z) + 'px');
+                        win.style.setProperty('--win-mh', Math.floor((window.innerHeight - 44) / z) + 'px');
                         win.style.transform = '';
-                        win.dataset.scale = pct / 100;
+                        win.dataset.scale = z;
                     };
+                    win._applyScale = applyScale;
                     scaleSelect.addEventListener('change', (e) => {
                         e.stopPropagation();
                         applyScale(parseInt(e.target.value));
@@ -21542,9 +21556,17 @@ body{font-family:'맑은 고딕','Malgun Gothic','굴림','Gulim',sans-serif;fon
         document.getElementById('open-product-reg')?.click();
     });
     // ── 요청 172: 환경설정 [매출등록 글자 크기] 보통/크게 → body.biz-big-font (style.css), 고르면 바로 저장 ──
+    // 3.4.69: 창 크기를 바꾸면 큰 글씨 매출등록 창을 다시 맞춤 (applyScale의 fit)
+    window._refitWins = function() {
+        document.querySelectorAll('.child-window.excel-replica-window').forEach(w => {
+            if (w._applyScale) w._applyScale(parseInt(w.dataset.userPct) || 100);
+        });
+    };
+    { let _rt = null; window.addEventListener('resize', () => { clearTimeout(_rt); _rt = setTimeout(window._refitWins, 150); }); }
     window._bigFontShow = function(v) {
         const big = v !== 'normal';   // 3.4.58: 기본 = 크게 (보통을 고른 매장만 보통)
         document.body.classList.toggle('biz-big-font', big);
+        setTimeout(() => window._refitWins?.(), 0);
         try { localStorage.setItem('biz_font_size', big ? 'big' : 'normal'); } catch (_) {}
         document.querySelectorAll('input[name="env-font"]').forEach(r => { r.checked = r.value === (big ? 'big' : 'normal'); });
     };
