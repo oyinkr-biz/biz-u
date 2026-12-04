@@ -1717,10 +1717,11 @@ tr.grid-row-selected td { background-color: #1a4880 !important; color: #fff !imp
 
 /* ── 요청 172(3.4.56): 매출등록 큰 글씨·진한 글씨 (환경설정 [글자 크기: 크게]일 때 body.biz-big-font) ── */
 body.biz-big-font .child-window.excel-replica-window {
-    width: min(1240px, calc(100vw - 24px));
-    min-width: min(1023px, calc(100vw - 24px));
-    height: calc(100vh - 96px);
-    max-height: calc(100vh - 44px);
+    /* 3.4.62: 창 위 [크기] 120% 등으로 키워도 화면 안에 들어오게 (--win-zoom = 크기/100, 창 크기를 그만큼 나눔) */
+    width: min(1240px, calc((100vw - 24px) / var(--win-zoom, 1)));
+    min-width: min(1023px, calc((100vw - 24px) / var(--win-zoom, 1)));
+    height: calc((100vh - 96px) / var(--win-zoom, 1));
+    max-height: calc((100vh - 44px) / var(--win-zoom, 1));
 }
 body.biz-big-font .excel-replica-window .child-title-legacy { font-size: 16px; }
 /* 위 버튼줄 */
