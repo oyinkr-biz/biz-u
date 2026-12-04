@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.66 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.67 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -1970,14 +1970,16 @@
                                     </div>
                                     <!-- 작성일자 + 공급가액 -->
                                     <div style="display:flex;border-bottom:1px solid #aaa;align-items:center;padding:3px 6px;gap:8px;font-size:10px">
-                                        <span style="font-weight:bold">작 성</span>
+                                        <span style="white-space:nowrap;flex:none;font-weight:bold">작 성</span>
                                         <input id="tf-date" type="date" style="border:1px solid #aaa;font-size:10px;padding:1px">
-                                        <span style="font-weight:bold;margin-left:8px">공급가액</span>
+                                        <span style="white-space:nowrap;flex:none;font-weight:bold;margin-left:8px">공급가액</span>
                                         <input id="tf-amt" type="text" style="width:100px;border:1px solid #aaa;font-size:10px;padding:1px;text-align:right" placeholder="0" readonly>
-                                        <span style="font-weight:bold;margin-left:8px">세 액</span>
+                                        <span style="white-space:nowrap;flex:none;font-weight:bold;margin-left:8px">세 액</span>
                                         <input id="tf-tax" type="text" style="width:70px;border:1px solid #aaa;font-size:10px;padding:1px;text-align:right" placeholder="0" readonly>
-                                        <span style="font-weight:bold;margin-left:8px">비 고</span>
-                                        <input id="tf-bigo" type="text" style="flex:1;border:1px solid #aaa;font-size:10px;padding:1px">
+                                        <span style="white-space:nowrap;flex:none;font-weight:bold;margin-left:8px">비 고</span>
+                                        <input id="tf-bigo" type="text" style="flex:1;min-width:60px;border:1px solid #aaa;font-size:10px;padding:1px">
+                                        <span style="white-space:nowrap;flex:none;font-weight:bold;margin-left:8px">이메일</span>
+                                        <input id="tf-email" type="text" inputmode="email" autocomplete="off" title="전자세금계산서 받을 이메일 (거래처를 고르면 거래처등록의 담당자 이메일이 들어옴)" style="width:170px;flex:none;border:1px solid #aaa;font-size:10px;padding:1px">
                                     </div>
                                     <!-- 품목 그리드 (4행) -->
                                     <div style="overflow:auto">
@@ -2378,7 +2380,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.66 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.67 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2971,7 +2973,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.66</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.67</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -11387,7 +11389,7 @@ function doSaveHtml(){
                 document.getElementById('tf-date').value = today;
                 document.getElementById('tf-cl-id').value = '';
                 ['tf-cl-no','tf-cl-name','tf-cl-header','tf-cl-addr','tf-cl-biz','tf-cl-item2','tf-cl-taxname','tf-new-client',
-                 'tf-num1','tf-num2','tf-bigo','tf-cash','tf-um'].forEach(id => {
+                 'tf-num1','tf-num2','tf-bigo','tf-email','tf-cash','tf-um'].forEach(id => {
                     const e=document.getElementById(id); if(e) e.value='';
                 });
                 document.getElementById('tf-g1-cheong').checked = true;
@@ -11458,6 +11460,7 @@ function doSaveHtml(){
                     setR('tf-num1',      m.Tax_Num1);
                     setR('tf-num2',      m.Tax_Num2);
                     setR('tf-bigo',      m.Tax_Bigo);
+                    setR('tf-email',     m.Tax_cEmail1);   // 요청 126
                     setR('tf-cash',      m.Tax_Cash ? _taxFmt(m.Tax_Cash) : '');
                     setR('tf-um',        m.Tax_Um   ? _taxFmt(m.Tax_Um)   : '');
                     if (m.Tax_sGubun1 === '1') document.getElementById('tf-g1-yeong').checked = true;
@@ -11528,6 +11531,7 @@ function doSaveHtml(){
                                 await window.api.clients.add({ Client_ID: newId, Client_Name: nm, Client_sName: nm, Client_Gubun: '3',
                                     Client_sNo: g('tf-cl-no'), Client_Header: g('tf-cl-header'), Client_Addr1: g('tf-cl-addr'),
                                     Client_Business: g('tf-cl-biz'), Client_Item: g('tf-cl-item2'), Client_sDate: _todayLocal(),
+                                    Client_ChargeEmail: g('tf-email'),
                                     Client_PriceType: '이전단가', Client_Conr: 0, Client_DC: 0, Client_DCGubun: 0, Client_AmtGubun: '', Client_Bir: '', Client_Dis: 0, Client_Str1: 0 });
                                 document.getElementById('tf-cl-id').value = newId;
                                 document.getElementById('tf-cl-name').value = nm;
@@ -11572,6 +11576,7 @@ function doSaveHtml(){
                     Tax_Um:            _taxNum(document.getElementById('tf-um')?.value),
                     Tax_Misu:          _taxNum(document.getElementById('tf-misu')?.value),
                     Tax_Bigo:          document.getElementById('tf-bigo')?.value||'',
+                    Tax_cEmail1:       (document.getElementById('tf-email')?.value||'').trim(),   // 요청 126: 비고 옆 이메일
                     Tax_sGubun1:       g1,
                     Tax_ClientNo1:     document.getElementById('tf-my-no')?.value||'',
                     Tax_ClientName1:   document.getElementById('tf-my-name')?.value||'',
@@ -11635,6 +11640,7 @@ function doSaveHtml(){
                                 document.getElementById('tf-cl-addr').value  = (c.Client_Addr1||'')+' '+(c.Client_Addr2||'');
                                 document.getElementById('tf-cl-biz').value   = c.Client_Business||'';
                                 document.getElementById('tf-cl-item2').value = c.Client_Item||'';
+                                document.getElementById('tf-email').value    = c.Client_ChargeEmail||'';   // 요청 126
                             }
                             pop.style.display='none';
                         });
@@ -11706,7 +11712,7 @@ function doSaveHtml(){
                     if (e.key !== 'Enter' || e.isComposing) return;
                     e.preventDefault(); e.stopPropagation();
                     const nm = e.target.value.trim(); if (!nm) return;
-                    ['tf-cl-id','tf-cl-no','tf-cl-header','tf-cl-addr','tf-cl-biz','tf-cl-item2'].forEach(id => { const x = document.getElementById(id); if (x) x.value = ''; });
+                    ['tf-cl-id','tf-cl-no','tf-cl-header','tf-cl-addr','tf-cl-biz','tf-cl-item2','tf-email'].forEach(id => { const x = document.getElementById(id); if (x) x.value = ''; });
                     document.getElementById('tf-cl-name').value = nm;
                     document.getElementById('tf-cl-taxname').value = nm;
                     document.getElementById('tf-cl-no')?.focus();
