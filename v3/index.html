@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.62 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.63 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2378,7 +2378,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.62 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.63 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2971,7 +2971,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.62</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.63</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -16555,6 +16555,24 @@ function doSaveHtml(){
             return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
         }
 
+        // 요청 125: 거래일자 칸에 손으로 친 날짜 → 'YYYY-MM-DD' (틀리면 '')
+        //   20261204 · 2026.12.4 · 2026/12/04 · 261204 · 1204(올해) · 12-4 · 12.4 (올해)
+        //   예전엔 20261204가 그대로 저장돼 거래내역에 '204'로 나오고 지워지지도 않았음
+        function _normIvnDate(v) {
+            const s = String(v || '').trim();
+            if (!s) return '';
+            let y, m, d, x;
+            if ((x = s.match(/^(\d{2})(\d{2})(\d{2})$/)))                  [y, m, d] = ['20' + x[1], x[2], x[3]];
+            else if ((x = s.match(/^(\d{4})[-./ ]?(\d{1,2})[-./ ]?(\d{1,2})$/))) [y, m, d] = [x[1], x[2], x[3]];
+            else if ((x = s.match(/^(\d{2})(\d{2})$/)))                  [y, m, d] = [new Date().getFullYear(), x[1], x[2]];
+            else if ((x = s.match(/^(\d{1,2})[-./](\d{1,2})$/)))         [y, m, d] = [new Date().getFullYear(), x[1], x[2]];
+            else return '';
+            y = +y; m = +m; d = +d;
+            const t = new Date(y, m - 1, d);
+            if (y < 2000 || y > 2099 || t.getFullYear() !== y || t.getMonth() !== m - 1 || t.getDate() !== d) return '';
+            return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        }
+
         function nowTime() {
             return new Date().toTimeString().substring(0, 8);
         }
@@ -18705,6 +18723,13 @@ function doSaveHtml(){
             try { return await _saveEntryImpl(); } finally { _savingEntry = false; }
         }
         async function _saveEntryImpl() {
+            // 요청 125: 거래일자가 '20261204'처럼 쳐져 있으면 '2026-12-04'로, 날짜가 아니면 저장 안 함
+            {
+                const raw = $id('ivn-date')?.value || '';
+                const fx = _normIvnDate(raw);
+                if (!fx) { alert(`거래일자 "${raw}" 이(가) 올바른 날짜가 아닙니다.\n예) 20261204, 2026-12-04`); $id('ivn-date')?.focus(); return false; }
+                if (fx !== raw) $id('ivn-date').value = fx;
+            }
             const date  = $id('ivn-date')?.value;
             const gubun = $id('ivn-gubun')?.value || '1';
 
@@ -19424,7 +19449,19 @@ function doSaveHtml(){
             // 거래일자 ▼ → 달력 팝업 / 날짜 변경 시 todayTickets 갱신
             $id('ivn-date-btn')?.addEventListener('click', () => showDatePicker($id('ivn-date')));
             $id('ivn-date')?.addEventListener('dblclick',  () => showDatePicker($id('ivn-date')));
+            // 요청 125: 손으로 친 날짜 바로잡기 — 틀린 날짜면 알리고 원래 날짜로 되돌림
+            let _ivnDatePrev = '';
+            $id('ivn-date')?.addEventListener('focus', () => { _ivnDatePrev = $id('ivn-date').value; });
             $id('ivn-date')?.addEventListener('change', async () => {
+                const _fx = _normIvnDate($id('ivn-date').value);
+                if (!_fx) {
+                    const bad = $id('ivn-date').value;
+                    $id('ivn-date').value = _normIvnDate(_ivnDatePrev) || today8();
+                    alert(`"${bad}" 은(는) 날짜가 아닙니다.\n예) 20261204, 2026-12-04, 1204`);
+                    return;
+                }
+                $id('ivn-date').value = _fx;
+                _ivnDatePrev = _fx;
                 const newDate = $id('ivn-date').value;
                 workDate = newDate === today8() ? '' : newDate;
                 // 입력 중인 내용(거래처·제품·결제)이 있으면 그대로 두고 날짜만 바꿈
