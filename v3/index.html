@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.59 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.60 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -1895,6 +1895,7 @@
                                     <thead>
                                         <tr>
                                             <th width="28"><input type="checkbox" id="tax-grid-all"></th>
+                                            <th width="34" class="center">순번</th>
                                             <th width="50" class="center">구분</th>
                                             <th width="90" class="center">작성일자</th>
                                             <th style="min-width:140px">세금계산서명(거래처)</th>
@@ -2376,7 +2377,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.59 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.60 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2969,7 +2970,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.59</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.60</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -11232,7 +11233,7 @@ function doSaveHtml(){
                 const from = document.getElementById('tax-date-from')?.value || '';
                 const to   = document.getElementById('tax-date-to')?.value   || '';
                 const kw   = document.getElementById('tax-client-kw')?.value || '';
-                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:8px;color:#666">조회 중...</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:8px;color:#666">조회 중...</td></tr>';
                 try {
                     let url = '/api/tax?';
                     if (from) url += `from=${from}&`;
@@ -11280,6 +11281,7 @@ function doSaveHtml(){
                         if (fail) { tr.style.color = '#d00000'; tr.style.fontWeight = 'bold'; tr.title = '전송 안 됨: ' + fail; }
                         tr.innerHTML = `
                             <td class="center"><input type="checkbox" class="tax-row-cb" data-ticket="${r.Tax_No}"></td>
+                            <td class="center tax-seq" style="color:#555">${idx + 1}</td>
                             <td class="center" style="font-size:10px;color:${isTaxRow?'#00a':'#060'};font-weight:bold">${isTaxRow?'세금':'계산서'}${sent?'<span style="color:#888;font-weight:normal"> ✔</span>':''}</td>
                             <td class="center">${r.Tax_Date||''}</td>
                             <td style="padding-left:3px">${r.Tax_ClientName2||r.Tax_ClientName||''}</td>
@@ -11297,13 +11299,13 @@ function doSaveHtml(){
                     });
                     for (let i=rows.length+1; i<=MINROWS; i++) {
                         const er = document.createElement('tr'); er.style.height='20px';
-                        er.innerHTML = '<td></td>'.repeat(10);
+                        er.innerHTML = '<td></td>'.repeat(11);
                         tbody.appendChild(er);
                     }
-                    if (!rows.length) tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:8px;color:#999">조회 결과 없음</td></tr>';
+                    if (!rows.length) tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:8px;color:#999">조회 결과 없음</td></tr>';
                     else {
                         const _sum = k => rows.reduce((a, x) => a + (parseFloat(x[k]) || 0), 0);
-                        window._stickyTotal(tbody, ['', '', '', `합계 ${rows.length.toLocaleString('ko-KR')}건`, '', '',
+                        window._stickyTotal(tbody, ['', '', '', '', `합계 ${rows.length.toLocaleString('ko-KR')}건`, '', '',
                             _sum('Tax_Amt'), _sum('Tax_Tax'), _sum('Tax_Total'), '']);
                     }
                     // 전체선택 체크박스
@@ -11315,7 +11317,7 @@ function doSaveHtml(){
                         });
                     }
                 } catch(e) {
-                    tbody.innerHTML = `<tr><td colspan="9" style="color:red;padding:8px">${e.message}</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="11" style="color:red;padding:8px">${e.message}</td></tr>`;
                 }
             };
 
@@ -23052,13 +23054,13 @@ ${_taxStdForm('#0000e0', '공급받는자 보관용', isTax)}
             const parseN = s => parseFloat((s||'').replace(/,/g,'')) || 0;
             tbody.querySelectorAll('tr').forEach(tr => {
                 const tds = tr.querySelectorAll('td');
-                if (tds.length < 9) return;
-                // 목록 칸: 체크 | 구분 | 작성일자 | 세금계산서명 | 거래처명 | 사업자번호 | 공급가액 | 세액 | 합계금액 | 이메일
-                const date = tds[2]?.textContent.trim(), name2 = tds[3]?.textContent.trim(), name = tds[4]?.textContent.trim();
+                if (tds.length < 10) return;
+                // 목록 칸: 체크 | 순번(3.4.60) | 구분 | 작성일자 | 세금계산서명 | 거래처명 | 사업자번호 | 공급가액 | 세액 | 합계금액 | 이메일
+                const date = tds[3]?.textContent.trim(), name2 = tds[4]?.textContent.trim(), name = tds[5]?.textContent.trim();
                 if (!date && !name && !name2) return;
-                out.push({ gubun: parseN(tds[7]?.textContent) ? '세금계산서' : '계산서', date, name2, name,
-                    bizno: tds[5]?.textContent.trim(), amt: parseN(tds[6]?.textContent),
-                    tax: parseN(tds[7]?.textContent), total: parseN(tds[8]?.textContent) });
+                out.push({ gubun: parseN(tds[8]?.textContent) ? '세금계산서' : '계산서', date, name2, name,
+                    bizno: tds[6]?.textContent.trim(), amt: parseN(tds[7]?.textContent),
+                    tax: parseN(tds[8]?.textContent), total: parseN(tds[9]?.textContent) });
             });
             return out;
         }
