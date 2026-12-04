@@ -1886,3 +1886,9 @@ body.biz-big-font .excel-replica-window .l-label {
 /* ── 오른쪽 거래내역: 잔액까지 다 보이게 (글씨 한 단계 작게, 칸 여백 줄임) ── */
 body.biz-big-font .excel-replica-window .legacy-table-side thead th { font-size: 13px !important; padding: 2px 1px !important; white-space: nowrap; -webkit-text-stroke: 0; }
 body.biz-big-font .excel-replica-window .legacy-table-side tbody td { font-size: 13px !important; padding: 1px 1px !important; -webkit-text-stroke: 0; letter-spacing: -0.4px; }
+/* ── 3.4.57: 제목칸(과세·결제 구분, 결제사항등록, 품목표·거래내역·최근거래·남은수량 제목줄, 메모·납품금액 등)도 이름표와 같은 색 ── */
+body.biz-big-font .excel-replica-window .opt-title,
+body.biz-big-font .excel-replica-window .legacy-table th,
+body.biz-big-font .excel-replica-window .legacy-table-side thead th,
+body.biz-big-font .excel-replica-window .memo-hdr,
+body.biz-big-font .excel-replica-window .v-row label { background: #eadbd1 !important; border-color: #9a9a9a !important; }
