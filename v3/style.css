@@ -1896,3 +1896,11 @@ body.biz-big-font .excel-replica-window .legacy-table th,
 body.biz-big-font .excel-replica-window .legacy-table-side thead th,
 body.biz-big-font .excel-replica-window .memo-hdr,
 body.biz-big-font .excel-replica-window .v-row label { background: #eadbd1 !important; border-color: #9a9a9a !important; }
+
+/* 요청 135: 세금계산서 작성 — 공급자·공급받는자 칸 글씨 크게, 줄 간격 넓게 */
+#tf-party td { font-size: 14px !important; padding: 5px 6px !important; }
+#tf-party td:first-child { width: 76px !important; white-space: nowrap; }
+#tf-party input { font-size: 14px !important; padding: 2px 0 !important; }
+#tf-party > div > div:first-child { font-size: 14px !important; padding: 4px !important; }
+#tf-party #tf-client-pick, #tf-party #tf-new-client { font-size: 12px !important; }
+#tf-party #tf-new-client { width: 140px !important; padding: 2px 4px !important; }
