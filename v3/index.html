@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.80 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.81 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2380,7 +2380,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.80 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.81 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2973,7 +2973,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.80</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.81</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -8657,7 +8657,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                         excelRows.push({t:'h', d:[rn, fmtDate(r.Ivn_Date), cName, '', '', '', '', '', '', '', '', '', '', '']});
                         tranUniq.forEach(t => {
                             const qty = num(t.Inot_Quty), amt = num(t.Inot_Amt);
-                            excelRows.push({t:'p', d:['', t.Inot_Item||'', t.Item_Name||'', '', qty, qty?Math.round(amt/qty):0, amt, '', '', '', '', '', '', '']});
+                            excelRows.push({t:'p', bigo: t.Inot_Bigo || '', d:['', t.Inot_Item||'', t.Item_Name||'', '', qty, qty?Math.round(amt/qty):0, amt, t.Inot_Bigo||'', '', '', '', '', '', '']});
                         });
                         excelRows.push({t:'s', d:['', '', '', prevBal, 1, '', _cpsAmt(amtSign, total), isReturn?total:0, dc, received, cash, card, bank, curBal]});
                     } else {
@@ -8808,7 +8808,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                             finalExcelRows.push({t:'1', d:['', fmtDate(p.r.Ivn_Date), '', p.prevBal, p.qty || '', '', _cpsAmt(p.amtSign, p.total), p.isReturn ? p.total : 0, p.dc, p.received, p.cash, p.card, p.bank, p.curBal]});
                             p.tranUniq.forEach(t => {
                                 const q = parseFloat(t.Inot_Quty) || 0, a = num(t.Inot_Amt), u = Math.round(parseFloat(t.Inot_Unit) || (q ? a / q : 0));
-                                finalExcelRows.push({t:'p', d:['', t.Inot_Item || '', t.Item_Name || '', '', q, u, a, '', '', '', '', '', '', '']});
+                                finalExcelRows.push({t:'p', bigo: t.Inot_Bigo || '', d:['', t.Inot_Item || '', t.Item_Name || '', '', q, u, a, t.Inot_Bigo || '', '', '', '', '', '', '']});   // 요청 141: 비고
                             });
                         });
                         finalExcelRows.push({t:'s', d:['', '', '합계', h.prevBal, h.qty || '', '', h.total - h.retAmt, h.retAmt || 0, h.dc, h.received, h.cash, h.card, h.bank, h.curBal]});
@@ -8888,8 +8888,8 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                                     cell(fq(q), true, ';color:#005') +
                                     cell(fmt(u), true) +
                                     cell(fmt(a), true) +
-                                    cell('', true) + cell('', true) + cell('', true) +
-                                    cell('', true) + cell('', true) + cell('', true) + cell('', true) + cell('', true) +
+                                    cell('', true) + cell('', true) +
+                                    `<td colspan="6" style="border:1px solid #e8e8e8;padding:1px 4px;font-size:11px;color:#333;white-space:nowrap">${String(t.Inot_Bigo || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</td>` +   // 요청 141: 매출등록에서 입력한 비고
                                     `</tr>`
                                 );
                             });
@@ -8994,8 +8994,8 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                                         cell(fmt(qty), true, ';color:#005') +
                                         cell(fmt(unit), true) +
                                         cell(fmt(amt), true) +
-                                        cell('', true) + cell('', true) + cell('', true) +
-                                        cell('', true) + cell('', true) + cell('', true) + cell('', true) + cell('', true) +
+                                        cell('', true) + cell('', true) +
+                                        `<td colspan="6" style="border:1px solid #e8e8e8;padding:1px 4px;font-size:11px;color:#333;white-space:nowrap">${String(t.Inot_Bigo || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</td>` +   // 요청 141: 비고
                                         `</tr>`
                                     );
                                 });
@@ -9253,7 +9253,10 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     const last = i === rowsX.length - 1;
                     if (last) { body.push(tr('gt', ['합 계', '', fm(d[3]), fq(d[4]), '', fm0(d[6]), '', fm(d[8]), fm0(d[9]), fm0(d[13])])); return; }
                     if (t === 'h') { body.push(tr('hd', [esc(d[1]), esc(d[2]), '', '', '', '', '', '', '', ''])); return; }
-                    if (t === 'p') { body.push(tr('it', [esc(d[1]), esc(d[2]), '', fq(d[4]), fm(d[5]), fm(d[6]), '', '', '', ''])); return; }
+                    if (t === 'p') {
+                        // 요청 141: 품목 비고는 반품~잔액 자리에
+                        if (row.bigo) { body.push(tr('it', [esc(d[1]), esc(d[2]), '', fq(d[4]), fm(d[5]), fm(d[6])]).replace('</tr>', `<td class="l" colspan="4">${esc(row.bigo)}</td></tr>`)); return; }
+                        body.push(tr('it', [esc(d[1]), esc(d[2]), '', fq(d[4]), fm(d[5]), fm(d[6]), '', '', '', ''])); return; }
                     if (t === 's') { body.push(tr('sb', ['', '소 계', fm0(d[3]), fq(d[4]), '', fm0(d[6]), fm(d[7]), fm(d[8]), fm0(d[9]), fm0(d[13])])); return; }
                     // '1': 1단계 = 거래처 한 줄(거래일자 칸에 거래처코드), 2·3단계 = 날짜 줄
                     const c0 = lvIn === 2 ? esc(row.code ?? '') : esc(d[1]);
