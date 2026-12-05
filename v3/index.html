@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.73 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.74 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2380,7 +2380,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.73 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.74 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2973,7 +2973,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.73</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.74</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -18915,6 +18915,25 @@ function doSaveHtml(){
             const date  = $id('ivn-date')?.value;
             const gubun = $id('ivn-gubun')?.value || '1';
 
+            // 요청 132: 거래처 없이는 저장 안 함 — 확인(Enter) 누르면 거래처 입력칸으로 (예전 프로그램과 같은 안내)
+            //   전엔 거래처 칸이 비어도 이름이 빈 거래처가 있으면 그 거래처로, 또 앞에 골랐던 거래처가 남아 있으면 그 거래처로 저장됐음
+            {
+                const nm = ($id('ivn-client-name')?.value || '').trim();
+                const cur = currentClientId ? allClients.find(c => String(c.Client_ID) === String(currentClientId)) : null;
+                if (nm && (!cur || (cur.Client_Name || '').trim() !== nm)) {
+                    // 목록에서 안 고르고 이름을 직접 친 경우 → 같은 이름 거래처
+                    const nmLow = nm.toLowerCase();
+                    const found = allClients.find(c => (c.Client_Name || '').trim() === nm)
+                               || allClients.find(c => (c.Client_Name || '').trim().toLowerCase() === nmLow);
+                    currentClientId = found ? found.Client_ID : (cur && !isExistingEntry ? null : currentClientId);
+                }
+                if (!nm || !currentClientId) {
+                    await window._bizAlert('거래처가 선택되지 않았습니다.\n거래처를 선택하여 주십시오.');
+                    _focusClientName();   // 확인 후 바로 거래처를 입력할 수 있게 거래처 입력칸으로
+                    return false;
+                }
+            }
+
             // 거래일자가 오늘(컴퓨터 날짜)이 아니면 확인 — 아니요: 저장 안 하고 화면 그대로 (날짜 고친 뒤 다시 저장)
             if (date && date !== today8()) {
                 const goOn = await window._bizConfirm('금일자료가 아닙니다. 계속 하시겠습니까?');
@@ -18929,19 +18948,6 @@ function doSaveHtml(){
                 if ($id('ivn-ticket')) $id('ivn-ticket').value = ticket;
             }
 
-            // currentClientId 없으면 이름으로 재탐색 (팝업 선택 안 하고 직접 입력한 경우 대비)
-            if (!currentClientId) {
-                const nm = ($id('ivn-client-name')?.value || '').trim();
-                const nmLow = nm.toLowerCase();
-                const found = allClients.find(c => (c.Client_Name || '').trim() === nm)
-                           || allClients.find(c => (c.Client_Name || '').trim().toLowerCase() === nmLow);
-                if (found) { currentClientId = found.Client_ID; }
-                else {
-                    await window._bizAlert('거래처를 선택하세요.');
-                    _focusClientName();   // 확인 후 바로 거래처를 입력할 수 있게 거래처 입력칸으로
-                    return false;
-                }
-            }
             if (!date)   { await window._bizAlert('거래일자를 입력하세요.'); return false; }
             if (!ticket) { await window._bizAlert('전표번호가 없습니다.'); return false; }
 
@@ -20164,7 +20170,7 @@ function doSaveHtml(){
                 // 미리보기 체크 → 저장 후 미리보기 팝업 (품목 없이 입금만 있어도 출력)
                 if (previewChkEl?.checked) {
                     const printSnap = _collectPrintData(sfx);
-                    if (!printSnap.clientName) { await window._bizAlert('거래처를 선택한 후 출력하세요.'); _focusClientName(); return; }
+                    if (!printSnap.clientName) { await window._bizAlert('거래처가 선택되지 않았습니다.'+String.fromCharCode(10)+'거래처를 선택하여 주십시오.'); _focusClientName(); return; }
                     if (await saveEntry() === false) return;
                     await window._showReceiptPreview(printSnap);
                     return;
@@ -20194,7 +20200,7 @@ function doSaveHtml(){
                 }
                 // F7과 같이: 저장(→ 화면이 신규 입력 상태로 비워짐) 후 저장 직전 내용으로 명세서 출력
                 const printSnap = _collectPrintData(sfx);
-                if (!printSnap.clientName) { await window._bizAlert('거래처를 선택한 후 출력하세요.'); _focusClientName(); return; }
+                if (!printSnap.clientName) { await window._bizAlert('거래처가 선택되지 않았습니다.'+String.fromCharCode(10)+'거래처를 선택하여 주십시오.'); _focusClientName(); return; }
                 if (await saveEntry() === false) return;
                 window._printStatement(sfx, printSnap);
             });
