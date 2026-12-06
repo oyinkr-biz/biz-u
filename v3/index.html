@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.85 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.86 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2380,7 +2380,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.85 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.86 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2973,7 +2973,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.85</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.86</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -11499,6 +11499,7 @@ function doSaveHtml(){
                     setV('tf-cl-id',    prefill.clientId);
                     setV('tf-cl-no',    prefill.clientSNo);
                     setV('tf-cl-name',  prefill.clientName);
+                    if (prefill.clientId) setV('tf-new-client', prefill.clientName);   // 요청 144
                     setV('tf-cl-taxname', prefill.clientTax || prefill.clientName);
                     setV('tf-cl-header',prefill.clientHeader);
                     setV('tf-cl-addr',  prefill.clientAddr);
@@ -11547,6 +11548,7 @@ function doSaveHtml(){
                     setR('tf-cl-id',     m.Tax_Client);
                     setR('tf-cl-no',     m.Tax_ClientNo);
                     setR('tf-cl-name',   m.Tax_ClientName);
+                    setR('tf-new-client', m.Tax_ClientName);   // 요청 144: [거래처선택] 옆에 거래처명
                     setR('tf-cl-taxname',m.Tax_ClientName2 || m.Tax_ClientName);
                     setR('tf-cl-header', m.Tax_ClientHeader);
                     setR('tf-cl-addr',   m.Tax_ClientAddr);
@@ -11716,6 +11718,8 @@ function doSaveHtml(){
                     document.getElementById('tf-cl-id').value    = c.Client_ID;
                     document.getElementById('tf-cl-no').value    = c.Client_sNo||'';
                     document.getElementById('tf-cl-name').value  = c.Client_Name||'';
+                    // 요청 144: 상호(계산서명)가 거래처명과 다를 때(사사수산 / 사사수산 양평점) 어느 거래처인지 [거래처선택] 옆 칸에 거래처명
+                    const _nc = document.getElementById('tf-new-client'); if (_nc) _nc.value = c.Client_Name || '';
                     document.getElementById('tf-cl-taxname').value = c.Client_sName||c.Client_Name||'';
                     document.getElementById('tf-cl-header').value= c.Client_Header||'';
                     document.getElementById('tf-cl-addr').value  = (c.Client_Addr1||'')+' '+(c.Client_Addr2||'');
@@ -11912,6 +11916,10 @@ function doSaveHtml(){
                     if (e.key !== 'Enter' || e.isComposing) return;
                     e.preventDefault(); e.stopPropagation();
                     const nm = e.target.value.trim(); if (!nm) return;
+                    // 요청 144: 고른 거래처 이름이 그대로면 신규로 바꾸지 않고 등록번호 칸으로
+                    if (document.getElementById('tf-cl-id')?.value && nm === (document.getElementById('tf-cl-name')?.value || '').trim()) {
+                        document.getElementById('tf-cl-no')?.focus(); return;
+                    }
                     _taxStartNewClient(nm);
                 });
                 // 요청 128: Enter 순서 — 등록번호 → 상호 → 성명 → 주소 → 업태 → 종목 → 이메일 → 첫 줄 월
