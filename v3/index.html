@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.91 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.92 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2380,7 +2380,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.91 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.92 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2973,7 +2973,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.91</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.92</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -11910,6 +11910,24 @@ function doSaveHtml(){
                 btn('tax-form-save')?.addEventListener('click', () => _taxSave());
                 btn('tax-form-reset')?.addEventListener('click', () => _taxOpenNew());
                 btn('tax-form-close')?.addEventListener('click', () => { _taxShowList(); window._taxSearch?.(); });
+                // 요청 149: 작성 날짜를 고르면 첫 줄 월·일에 그 날짜, 커서는 월로 (키보드로 날짜를 치는 중엔 커서 안 옮기고 Enter 때)
+                {
+                    const dt = btn('tf-date');
+                    let _dtKeyAt = 0;
+                    const _fillMD = (focus) => {
+                        const v = dt.value || ''; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+                        const r0 = document.querySelector('#tax-form-items tr'); if (!r0) return;
+                        const mo = r0.querySelector('[data-f=month]'), dd = r0.querySelector('[data-f=day]');
+                        if (mo) mo.value = String(parseInt(v.slice(5, 7)));
+                        if (dd) dd.value = String(parseInt(v.slice(8, 10)));
+                        if (focus && mo) { mo.focus(); try { mo.select(); } catch (_) {} }
+                    };
+                    dt?.addEventListener('keydown', e => {
+                        _dtKeyAt = Date.now();
+                        if (e.key === 'Enter') { e.preventDefault(); _fillMD(true); }
+                    });
+                    dt?.addEventListener('change', () => _fillMD(Date.now() - _dtKeyAt > 400));
+                }
                 btn('tf-client-pick')?.addEventListener('click', () => _taxShowClientPop(document.getElementById('tf-cl-taxname'), { search: true }));   // 요청 136
                 // 요청 175: [신규거래처명 입력] → 고른 거래처 비우고 상호에 넣음 (저장할 때 기타처 - 코드로 거래처등록)
                 btn('tf-new-client')?.addEventListener('keydown', e => {
@@ -19780,7 +19798,8 @@ function doSaveHtml(){
                 } else {
                     // 거래처만 바꾸는 경우: 이전 거래처 데이터 초기화
                     // 요청 133: 거래처를 안 고르고 제품부터 입력한 경우엔 제품·결제는 그대로 두고 거래처만 고르게 (예전 프로그램처럼)
-                    const _noClientYet = !currentClientId &&
+                    // 요청 148: 거래처를 고른 뒤 제품을 넣고 (저장 전) 다른 거래처로 바꾸려고 눌러도 제품은 그대로
+                    const _noClientYet =
                         [...($id('excel-grid-body')?.querySelectorAll('.g-code') || [])].some(x => x.value.trim());
                     clearClientInfo();
                     if (!_noClientYet) {
