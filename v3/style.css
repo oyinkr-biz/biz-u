@@ -1898,7 +1898,7 @@ body.biz-big-font .excel-replica-window .memo-hdr,
 body.biz-big-font .excel-replica-window .v-row label { background: #eadbd1 !important; border-color: #9a9a9a !important; }
 
 /* 요청 135: 세금계산서 작성 — 공급자·공급받는자 칸 글씨 크게, 줄 간격 넓게 */
-#tf-party td { font-size: 14px !important; padding: 3px 6px !important; }   /* 요청 150: 5px→3px */
+#tf-party td { font-size: 14px !important; padding: 2px 6px !important; }   /* 요청 150: 5px→2px */
 #tf-party td:first-child { width: 76px !important; white-space: nowrap; }
 #tf-party input { font-size: 14px !important; padding: 2px 0 !important; }
 #tf-party > div > div:first-child { font-size: 14px !important; padding: 4px !important; }
