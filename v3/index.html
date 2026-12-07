@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.88 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.4.89 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2380,7 +2380,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.88 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.4.89 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2973,7 +2973,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.88</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.4.89</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -18076,6 +18076,14 @@ function doSaveHtml(){
                         showItemSearch(row, inp.value, inp);
                     }
                     else if (e.key === 'Escape')    { removePopup('item-search-popup'); }
+                    // 요청 147: 제품이 들어 있는 줄의 제품코드에서 Del → 그 줄을 지우고 아래 줄을 위로 올림
+                    else if (e.key === 'Delete' && !e.shiftKey && !e.ctrlKey && !e.altKey) {
+                        if (document.getElementById('item-search-popup')) return;   // 제품을 찾는 중이면 글자 지우기
+                        const r = parseInt(inp.dataset.row);
+                        if (!inp.value.trim() || !$qry(`.g-name[data-row="${r}"]`)?.value.trim()) return;
+                        e.preventDefault();
+                        _deleteGridRowAt(r);
+                    }
                 });
             });
 
@@ -18239,6 +18247,26 @@ function doSaveHtml(){
             });
         }
 
+        // 요청 147: 품목 줄 하나를 지우고 아래 줄들을 위로 올린 뒤, 마지막 제품 다음 빈 줄 제품코드로 커서
+        function _deleteGridRowAt(row) {
+            const v = (tr, c) => tr.querySelector('.' + c)?.value || '';
+            const list = [];
+            ($id('excel-grid-body')?.querySelectorAll('tr') || []).forEach(tr => {
+                if (parseInt(tr.dataset.row) === row) return;
+                if (!['g-code','g-qty','g-price','g-amt','g-memo','g-size','g-traceno'].some(c => v(tr, c).trim())) return;
+                list.push({
+                    Inot_Item: v(tr, 'g-code').trim(), _itemName: v(tr, 'g-name'),
+                    Inot_Size: v(tr, 'g-size'), Inot_Quty: parseNum(v(tr, 'g-qty')) || '', Inot_Size1: v(tr, 'g-unit'),
+                    Inot_Unit: parseNum(v(tr, 'g-price')) || '', Inot_Amt: parseNum(v(tr, 'g-amt')) || '',
+                    Inot_Bigo: v(tr, 'g-memo'), Inot_TraceNo: v(tr, 'g-traceno'),
+                });
+            });
+            removePopup('item-search-popup');
+            _orderPriceRows = null;
+            renderGrid(list);
+            const el = $qry(`.g-code[data-row="${list.length}"]`);
+            if (el) { el.focus(); try { el.select(); } catch(_) {} el.scrollIntoView({ block: 'nearest' }); }
+        }
         function clearGridRow(row) {
             ['g-code','g-name','g-size','g-qty','g-unit','g-price','g-vat','g-amt','g-memo','g-traceno'].forEach(cls => {
                 const el = $qry(`.${cls}[data-row="${row}"]`);
