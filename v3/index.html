@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.10 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.11 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2380,7 +2380,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.10 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.11 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2973,7 +2973,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.10</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.11</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -18130,6 +18130,16 @@ function doSaveHtml(){
                     }
                     else if (e.key === 'Enter')     {
                         e.preventDefault();
+                        // 요청 159: 없는 제품코드 → 빈 목록 창이 뜬 상태에서 Enter 한 번 더 → 입력한 코드를 지움 (1번 프로그램과 같게)
+                        const _ep = document.getElementById('item-search-popup');
+                        if (_ep && _ep._empty && _ep._origin === inp) {
+                            removePopup('item-search-popup');
+                            const _hadItem = $qry(`.g-name[data-row="${row}"]`)?.value.trim();
+                            if (_hadItem && inp._codeAtFocus) inp.value = inp._codeAtFocus;   // 제품이 들어 있던 줄이면 원래 코드로 되돌림
+                            else { inp.value = ''; clearGridRow(row); calcTotals(); }
+                            try { inp.select(); } catch(_) {}
+                            return;
+                        }
                         if (selectPopupItem('item-search-popup')) return;
                         // 요청 160: 아무것도 입력 안 하고 Enter만 치면 제품리스트를 띄우지 않음
                         if (!inp.value.trim()) { removePopup('item-search-popup'); return; }
@@ -18143,7 +18153,7 @@ function doSaveHtml(){
                             return;
                         }
                         // 목록이 없으면(이미 코드가 있는 칸으로 돌아온 경우) 목록을 띄워 다시 선택
-                        showItemSearch(row, inp.value, inp);
+                        showItemSearch(row, inp.value, inp, true);
                     }
                     else if (e.key === 'Escape')    { removePopup('item-search-popup'); }
                     // 요청 147: 제품이 들어 있는 줄의 제품코드에서 Del → 그 줄을 지우고 아래 줄을 위로 올림
@@ -18629,7 +18639,7 @@ function doSaveHtml(){
         }
 
         // ── 제품 검색 팝업 ────────────────────────────────────
-        function showItemSearch(row, keyword, originInput) {
+        function showItemSearch(row, keyword, originInput, showEmpty) {
             const kw = (keyword || '').toLowerCase().trim();
             const mode = getSearchMode();
 
@@ -18646,7 +18656,23 @@ function doSaveHtml(){
                 : sorted;
 
             removePopup('item-search-popup');
-            if (filtered.length === 0) return;
+            if (filtered.length === 0) {
+                // 요청 159: Enter로 찾았는데 맞는 제품이 없으면 빈 목록 창을 띄움 → Enter 한 번 더 치면 코드가 지워짐
+                if (!showEmpty || !originInput) return;
+                const ep = document.createElement('div');
+                ep.id = 'item-search-popup';
+                ep._origin = originInput;
+                ep._empty = true;
+                ep.style.cssText = 'position:fixed;background:#fff;border:2px solid #000080;z-index:99999;min-width:260px;font-size:16px;box-shadow:3px 3px 8px rgba(0,0,0,0.4)';
+                const er = originInput.getBoundingClientRect();
+                ep.style.left = er.left + 'px';
+                ep.style.top  = (er.bottom + 2) + 'px';
+                ep.innerHTML = '<div style="display:flex;background:#e8e8e8;border-bottom:1px solid #999;font-weight:bold"><span style="width:90px;padding:4px 8px;border-right:1px solid #999">제품코드</span><span style="flex:1;padding:4px 8px">제품명</span></div>'
+                    + '<div style="padding:6px 10px;background:#ffd6d6;color:#900;white-space:nowrap">찾는 제품이 없습니다 (Enter: 코드 지우기)</div>';
+                document.body.appendChild(ep);
+                originInput.addEventListener('blur', () => setTimeout(() => { if (document.getElementById('item-search-popup') === ep) ep.remove(); }, 150), { once: true });
+                return;
+            }
 
             const popup = document.createElement('div');
             popup.id = 'item-search-popup';
