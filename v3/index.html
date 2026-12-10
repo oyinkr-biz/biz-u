@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.15 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.16 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2380,7 +2380,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.15 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.16 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2973,7 +2973,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.15</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.16</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -17652,9 +17652,17 @@ function doSaveHtml(){
             const kw = (kwOverride !== undefined ? kwOverride : (inputEl.value || '')).toLowerCase().trim();
 
             const gubun = clientGubunByIvn();
-            const allSorted = [...allClients]
-                .filter(c => !gubun || String(c.Client_Gubun) === gubun)
-                .sort((a, b) => String(a.Client_Name || '').trim().localeCompare(String(b.Client_Name || '').trim(), 'ko') || (Number(a.Client_ID) - Number(b.Client_ID)));   // 요청 152: 가나다 순 (같은 이름은 코드 순)
+            // 요청 164: 거래처가 수천 곳이라 누를 때마다 정렬·전부 그리기에 몇 초씩 멈췄음
+            //   → 정렬한 목록은 거래처 자료가 바뀔 때까지 재사용, 화면에는 앞 200곳만 그림 (글자를 더 치면 좁혀짐)
+            if (!_bankSortCache || _bankSortCache.src !== allClients || _bankSortCache.gubun !== gubun) {
+                const _col = new Intl.Collator('ko');
+                _bankSortCache = { src: allClients, gubun, list: [...allClients]
+                    .filter(c => !gubun || String(c.Client_Gubun) === gubun)
+                    .map(c => [String(c.Client_Name || '').trim(), c])
+                    .sort((a, b) => _col.compare(a[0], b[0]) || (Number(a[1].Client_ID) - Number(b[1].Client_ID)))   // 요청 152: 가나다 순 (같은 이름은 코드 순)
+                    .map(x => x[1]) };
+            }
+            const allSorted = _bankSortCache.list;
 
             function _bFilter(q) {
                 if (!q) return allSorted;
@@ -17693,8 +17701,10 @@ function doSaveHtml(){
             panel.appendChild(body);
 
             const _CM={'B':'#0000cc','blue':'#0000cc','R':'#cc0000','red':'#cc0000'};
-            function _render(list) {
+            const BANK_MAX = 200;
+            function _render(listAll) {
                 body.innerHTML='';
+                const list = listAll.slice(0, BANK_MAX);
                 list.forEach((c,i)=>{
                     const row=document.createElement('div');
                     row.dataset.idx=i; row.style.cssText='display:flex;cursor:pointer;border-bottom:1px solid #eee;font-size:17px';
@@ -17716,22 +17726,36 @@ function doSaveHtml(){
                     });
                     body.appendChild(row);
                 });
-                const first=body.querySelector('[data-idx]');
-                if(first){first.style.background='#b8d4e8';first.style.color='#000';}
+                if (listAll.length > BANK_MAX) {
+                    const more=document.createElement('div');
+                    more.style.cssText='padding:5px 8px;color:#666;font-size:14px;background:#f4f4f4';
+                    more.textContent=`… 외 ${(listAll.length-BANK_MAX).toLocaleString('ko-KR')}곳 더 있음 — 은행명·예금주·계좌번호를 더 입력하세요`;
+                    body.appendChild(more);
+                }
+                if (!listAll.length) {
+                    const none=document.createElement('div');
+                    none.style.cssText='padding:6px 8px;color:#900;font-size:15px';
+                    none.textContent='찾는 거래처가 없습니다';
+                    body.appendChild(none);
+                }
             }
 
             _render(filtered);
             document.body.appendChild(panel);
 
-            setTimeout(()=>{
-                document.addEventListener('mousedown', function _h(e){
-                    if(!panel.contains(e.target) && e.target !== inputEl){
-                        panel.remove();
-                        document.removeEventListener('mousedown', _h);
-                    }
-                });
-            }, 30);
+            // 요청 164: 목록 밖 다른 곳을 누르면 목록을 닫고 친 글자도 지움 (확인만 하는 검색창)
+            if (_bankOutsideH) document.removeEventListener('mousedown', _bankOutsideH, true);
+            _bankOutsideH = function(e){
+                const p = $id(PANEL_ID);
+                if (p && (p.contains(e.target) || e.target === inputEl)) return;
+                p?.remove();
+                inputEl.value = '';
+                document.removeEventListener('mousedown', _bankOutsideH, true);
+                _bankOutsideH = null;
+            };
+            document.addEventListener('mousedown', _bankOutsideH, true);
         }
+        let _bankSortCache = null, _bankOutsideH = null;
 
         // 요청 155: 목록(거래처·작성거래처)에서 마우스로 고르면 목록이 바로 닫혀, 두 번 누르거나(더블클릭) 손을 늦게 떼면
         //   그 클릭이 목록 아래에 있던 칸(작성순번 등)에 들어가 '작성순번 선택' 창이 떴음 → 고른 직후 0.6초 동안 클릭은 무시
@@ -20024,9 +20048,12 @@ function doSaveHtml(){
 
             // 은행검색 입력창 → 실시간 드롭다운
             $id('ivn-bank-search-input')?.addEventListener('focus', () => showBankSearchPanel(''));
-            $id('ivn-bank-search-input')?.addEventListener('input', () => showBankSearchPanel());
+            let _bankInputT = 0;
+            $id('ivn-bank-search-input')?.addEventListener('input', () => { clearTimeout(_bankInputT); _bankInputT = setTimeout(() => showBankSearchPanel(), 120); });
             $id('ivn-bank-search-input')?.addEventListener('keydown', e => {
                 if (e.key === 'Escape') { $id('bank-search-panel')?.remove(); e.target.value = ''; }
+                // 요청 164: 은행검색은 확인만 하는 곳 — Enter로 거래처를 고르거나 다음 칸으로 넘어가지 않음 (목록은 그대로, 고를 땐 마우스로)
+                if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); clearTimeout(_bankInputT); showBankSearchPanel(); }
             });
 
             // 거래일자 ▼ → 달력 팝업 / 날짜 변경 시 todayTickets 갱신
