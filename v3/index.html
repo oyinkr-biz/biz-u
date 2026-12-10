@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.18 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.19 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -317,6 +317,7 @@
                 <li class="menu-item-legacy admin-only-menu">조회메뉴 2
                     <ul class="dropdown-legacy">
                         <li id="open-cust-period-slip">거래처 기간별 매출조회 [계산서]</li>
+                        <li id="open-cust-period-vat">거래처 기간별 매입/매출 현황-세액</li>
                         <li class="divider"></li>
                         <li id="open-delete-history">삭제내역 조회</li>
                         <li id="open-tax-delete-history">세금계산서 삭제내역 조회</li>
@@ -2382,7 +2383,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.18 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.19 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2975,7 +2976,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.18</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.19</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -8488,7 +8489,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
             const landscapeW = [84,170,96,60,60,100,60,60,100,100,96,96,96,104];
             const widths = toPortrait ? portraitW : landscapeW;
             const win = document.getElementById('cust-period-status-window');
-            const ths = win?.querySelectorAll('thead th');
+            const ths = win?.querySelectorAll('thead th:not(.cps-vat-th)');   // 요청 167: 세액 칸은 따로
             ths?.forEach((th, i) => {
                 if (i === 0) return;
                 const w = widths[i - 1];
@@ -8546,8 +8547,9 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 }
 
                 // 3단계는 period 엔드포인트(제품 포함), 1/2단계는 기본 엔드포인트
-                const endpoint  = level === 3 ? 'inven/period' : 'inven';
-                const _slimP    = level !== 3 ? '&slim=1&qty=1' : '';
+                const VAT       = !!window._cpsVat;   // 요청 167: 세액 모드 — 줄 세액을 알아야 해서 품목까지 받음
+                const endpoint  = (level === 3 || VAT) ? 'inven/period' : 'inven';
+                const _slimP    = (level !== 3 && !VAT) ? '&slim=1&qty=1' : '';
                 const _cpFmt    = d => String(d.getFullYear())+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
                 const _cpDays   = (dateFrom && dateTo) ? (() => {
                     const _f = new Date(+dateFrom.slice(0,4), +dateFrom.slice(4,6)-1, +dateFrom.slice(6,8));
@@ -8654,6 +8656,9 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     }
                     // 수량은 전표의 모든 줄로 계산 (화면의 같은 줄 합치기와 상관없이 금액·1·2단계와 맞도록)
                     const qty = r.tran ? r.tran.reduce((a, t) => a + (parseFloat(t.Inot_Quty) || 0), 0) : (parseFloat(r._qty) || 0);
+                    // 요청 167: 세액 = 품목 줄 세액 합계 (없으면 전표 세액), 공급가액 = 총금액 - 세액
+                    const tax = (r.tran && r.tran.some(t => Number(t.Inot_Tax))) ? r.tran.reduce((a, t) => a + (Number(t.Inot_Tax) || 0), 0) : num(r.Ivn_Tax);
+                    const sup = total - tax;
                     const rn = _proc.length + 1;
                     if (level === 3) {
                         excelRows.push({t:'h', d:[rn, fmtDate(r.Ivn_Date), cName, '', '', '', '', '', '', '', '', '', '', '']});
@@ -8665,7 +8670,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     } else {
                         excelRows.push({t:'1', d:[rn, fmtDate(r.Ivn_Date), cName, prevBal, qty || '', '', _cpsAmt(amtSign, total), isReturn?total:0, dc, received, cash, card, bank, curBal]});
                     }
-                    _proc.push({r, cName, total, dc, cash, bank, card, received, g1, g2, effDir, amtSign, isReturn, prevBal, curBal, tranUniq, qty});
+                    _proc.push({r, cName, total, dc, cash, bank, card, received, g1, g2, effDir, amtSign, isReturn, prevBal, curBal, tranUniq, qty, sup, tax});
                 });
                 // 맨 밑 총합계 (파란색): 총 수량·총금액
                 // 총잔액 = 거래처마다 마지막 잔액의 합 (매입 조회=줄 돈, 매출 조회=받을 돈, 전체=받을 돈-줄 돈)
@@ -8674,6 +8679,8 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 const _gt = { prev: Object.values(_firstPrev).reduce((a, b) => a + b, 0), qty: 0, total: 0, dc: 0, received: 0, cash: 0, bank: 0, card: 0,
                               bal: gubun ? Object.values(_lastBal).reduce((a, b) => a + b, 0)
                                          : Object.keys(_lastBal).reduce((a, k) => a + (balMap[k] || 0), 0) };
+                _gt.sup = 0; _gt.tax = 0;
+                _proc.forEach(p => { _gt.sup += _cpsAmt(p.amtSign, p.sup); _gt.tax += _cpsAmt(p.amtSign, p.tax); });
                 _proc.forEach(p => { _gt.qty += p.qty; _gt.total += _cpsAmt(p.amtSign, p.total); _gt.dc += _cpsAmt(p.amtSign, p.dc);   // 요청 147: 총합계 할인
                     _gt.received += p.received; _gt.cash += p.cash; _gt.bank += p.bank; _gt.card += p.card; });
                 window._cpsGrand = _gt;
@@ -8714,13 +8721,15 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                                 prevBal: p.prevBal,          // 그 달 첫 거래 시점의 월초 잔액
                                 curBal: p.curBal,
                                 sumTotal: 0, sumReturn: 0, sumDc: 0, sumQty: 0,
-                                sumCash: 0, sumBank: 0, sumCard: 0, sumReceived: 0,
+                                sumCash: 0, sumBank: 0, sumCard: 0, sumReceived: 0, sumSup: 0, sumTax: 0,
                                 dirCount: { '1': 0, '2': 0 },
                             };
                             groups.set(key, g);
                             order.push(key);
                         }
                         g.sumTotal    += p.effDir === p.g1 ? p.total : -p.total;   // 반품·방향반전 전표는 빼기
+                        g.sumSup      += p.effDir === p.g1 ? p.sup : -p.sup;
+                        g.sumTax      += p.effDir === p.g1 ? p.tax : -p.tax;
                         g.sumQty      += p.qty;
                         if (p.isReturn) g.sumReturn += p.total;
                         g.sumDc       += p.dc;
@@ -8742,9 +8751,10 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                             prevBal: g.prevBal, curBal: g.curBal,
                             sumTotal: g.sumTotal, sumReturn: g.sumReturn, sumDc: g.sumDc,
                             sumCash: g.sumCash, sumBank: g.sumBank, sumCard: g.sumCard, sumReceived: g.sumReceived,
+                            sumSup: g.sumSup, sumTax: g.sumTax,
                         };
                     });
-                    finalExcelRows = finalProc.map((g, i) => ({t:'1', code: order[i], d:[
+                    finalExcelRows = finalProc.map((g, i) => ({t:'1', code: order[i], vs: [g.sumSup, g.sumTax], d:[
                         i+1, g.ymLabel, g.cName, g.prevBal, g.sumQty || '', '',
                         g.sumTotal, g.sumReturn || 0, g.sumDc, g.sumReceived, g.sumCash, g.sumCard, g.sumBank, g.curBal
                     ]}));   // code: 인쇄(요청 129)에서 거래일자 칸에 거래처코드
@@ -8760,12 +8770,13 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                         const dk = String(p.r.Ivn_Date || '').replace(/-/g, '').slice(0, 8);
                         let d = C.days.get(dk);
                         if (!d) {
-                            d = { r: { Ivn_Date: dk }, cName: '', prevBal: p.prevBal, curBal: p.curBal, qty: 0, total: 0, retAmt: 0,
+                            d = { r: { Ivn_Date: dk }, cName: '', prevBal: p.prevBal, curBal: p.curBal, qty: 0, total: 0, retAmt: 0, sup: 0, tax: 0,
                                   dc: 0, cash: 0, card: 0, bank: 0, received: 0, effDir: p.effDir, isReturn: false, dayRow: true };
                             C.days.set(dk, d);
                         }
                         d.qty += p.qty * (p.isReturn ? -1 : 1);
                         if (p.isReturn) d.retAmt += p.total; else d.total += p.effDir === p.g1 ? p.total : -p.total;
+                        { const sg = (p.isReturn || p.effDir !== p.g1) ? -1 : 1; d.sup += sg * p.sup; d.tax += sg * p.tax; }
                         d.dc += p.dc; d.cash += p.cash; d.card += p.card; d.bank += p.bank; d.received += p.received;
                         d.curBal = p.curBal;   // 그날 마지막 거래 뒤 잔액
                     });
@@ -8774,13 +8785,13 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     cl.forEach(C => {
                         const days = [...C.days.values()];
                         const h = { hdrRow: true, cCode: C.cid, cName: C.cName, prevBal: days[0].prevBal, curBal: days[days.length - 1].curBal,
-                                    qty: 0, total: 0, retAmt: 0, dc: 0, cash: 0, card: 0, bank: 0, received: 0, effDir: days[0].effDir };
-                        days.forEach(d => { ['qty','total','retAmt','dc','cash','card','bank','received'].forEach(k => h[k] += d[k]); });
+                                    qty: 0, total: 0, retAmt: 0, dc: 0, cash: 0, card: 0, bank: 0, received: 0, sup: 0, tax: 0, effDir: days[0].effDir };
+                        days.forEach(d => { ['qty','total','retAmt','dc','cash','card','bank','received','sup','tax'].forEach(k => h[k] += d[k]); });
                         // 맨 위 거래처 이름 줄 → 가운데 날짜별 내역 → 맨 밑 거래처 합계 줄
                         finalProc.push({ nameRow: true, cCode: C.cid, cName: C.cName }, ...days, h);
                         finalExcelRows.push({t:'h', d:['', C.cid, C.cName, '', '', '', '', '', '', '', '', '', '', '']});
-                        days.forEach(d => finalExcelRows.push({t:'1', d:['', fmtDate(d.r.Ivn_Date), '', d.prevBal, d.qty || '', '', d.total - d.retAmt, d.retAmt || 0, d.dc, d.received, d.cash, d.card, d.bank, d.curBal]}));
-                        finalExcelRows.push({t:'s', d:['', '', '합계', h.prevBal, h.qty || '', '', h.total - h.retAmt, h.retAmt || 0, h.dc, h.received, h.cash, h.card, h.bank, h.curBal]});
+                        days.forEach(d => finalExcelRows.push({t:'1', vs: [d.sup, d.tax], d:['', fmtDate(d.r.Ivn_Date), '', d.prevBal, d.qty || '', '', d.total - d.retAmt, d.retAmt || 0, d.dc, d.received, d.cash, d.card, d.bank, d.curBal]}));
+                        finalExcelRows.push({t:'s', vs: [h.sup, h.tax], d:['', '', '합계', h.prevBal, h.qty || '', '', h.total - h.retAmt, h.retAmt || 0, h.dc, h.received, h.cash, h.card, h.bank, h.curBal]});
                     });
                 }
 
@@ -8797,8 +8808,9 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     cl.forEach(C => {
                         const L = C.list;
                         const h = { hdrRow: true, cCode: C.cid, cName: C.cName, prevBal: L[0].prevBal, curBal: L[L.length - 1].curBal,
-                                    qty: 0, total: 0, retAmt: 0, dc: 0, cash: 0, card: 0, bank: 0, received: 0, effDir: L[0].effDir };
+                                    qty: 0, total: 0, retAmt: 0, dc: 0, cash: 0, card: 0, bank: 0, received: 0, sup: 0, tax: 0, effDir: L[0].effDir };
                         L.forEach(p => {
+                            { const sg = (p.isReturn || p.effDir !== p.g1) ? -1 : 1; h.sup += sg * p.sup; h.tax += sg * p.tax; }
                             h.qty += p.qty * (p.isReturn ? -1 : 1);
                             if (p.isReturn) h.retAmt += p.total; else h.total += p.effDir === p.g1 ? p.total : -p.total;
                             h.dc += p.dc; h.cash += p.cash; h.card += p.card; h.bank += p.bank; h.received += p.received;
@@ -8807,19 +8819,21 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                         finalProc.push({ nameRow: true, cCode: C.cid, cName: C.cName }, ...L.map(p => ({ ...p, tk3: true })), h);
                         finalExcelRows.push({t:'h', d:['', C.cid, C.cName, '', '', '', '', '', '', '', '', '', '', '']});
                         L.forEach(p => {
-                            finalExcelRows.push({t:'1', d:['', fmtDate(p.r.Ivn_Date), '', p.prevBal, p.qty || '', '', _cpsAmt(p.amtSign, p.total), p.isReturn ? p.total : 0, p.dc, p.received, p.cash, p.card, p.bank, p.curBal]});
+                            finalExcelRows.push({t:'1', vs: [_cpsAmt(p.amtSign, p.sup), _cpsAmt(p.amtSign, p.tax)], d:['', fmtDate(p.r.Ivn_Date), '', p.prevBal, p.qty || '', '', _cpsAmt(p.amtSign, p.total), p.isReturn ? p.total : 0, p.dc, p.received, p.cash, p.card, p.bank, p.curBal]});
                             p.tranUniq.forEach(t => {
                                 const q = parseFloat(t.Inot_Quty) || 0, a = num(t.Inot_Amt), u = Math.round(parseFloat(t.Inot_Unit) || (q ? a / q : 0));
-                                finalExcelRows.push({t:'p', bigo: t.Inot_Bigo || '', d:['', t.Inot_Item || '', t.Item_Name || '', '', q, u, a, t.Inot_Bigo || '', '', '', '', '', '', '']});   // 요청 141: 비고
+                                const _lt = Number(t.Inot_Tax) || 0;
+                                finalExcelRows.push({t:'p', bigo: t.Inot_Bigo || '', vs: [a - _lt, _lt], d:['', t.Inot_Item || '', t.Item_Name || '', '', q, u, a, t.Inot_Bigo || '', '', '', '', '', '', '']});   // 요청 141: 비고
                             });
                         });
-                        finalExcelRows.push({t:'s', d:['', '', '합계', h.prevBal, h.qty || '', '', h.total - h.retAmt, h.retAmt || 0, h.dc, h.received, h.cash, h.card, h.bank, h.curBal]});
+                        finalExcelRows.push({t:'s', vs: [h.sup, h.tax], d:['', '', '합계', h.prevBal, h.qty || '', '', h.total - h.retAmt, h.retAmt || 0, h.dc, h.received, h.cash, h.card, h.bank, h.curBal]});
                     });
                 }
 
                 // 엑셀: 맨 밑 총합계 줄 추가
-                finalExcelRows = [...finalExcelRows, {t:'s', d:['', '', '총합계', _gt.prev || '', _gt.qty || '', '', _gt.total, '', _gt.dc || '', _gt.received, _gt.cash, _gt.card, _gt.bank, _gt.bal]}];
+                finalExcelRows = [...finalExcelRows, {t:'s', vs: [_gt.sup, _gt.tax], d:['', '', '총합계', _gt.prev || '', _gt.qty || '', '', _gt.total, '', _gt.dc || '', _gt.received, _gt.cash, _gt.card, _gt.bank, _gt.bal]}];
                 window._cpsExcelRows = finalExcelRows;
+                window._cpsExcelVat  = VAT;
                 window._cpsAllProc   = finalProc;
                 window._cpsLevel3    = level;
                 window._cpsPgIdx     = 0;
@@ -8841,8 +8855,11 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     const rowParts = [];
                     let rowNum = pg * CPS_PG;
                     const fq = v => v ? (Math.round(v * 10) / 10).toLocaleString('ko-KR', {maximumFractionDigits:1}) : '';
+                    // 요청 167: 세액 모드면 두 번째 총금액 뒤에 공급가액·세액 칸
+                    const VATM = !!window._cpsVat;
+                    const _vc = (sp, tx, ex = '', cf = cell) => VATM ? cf(fmt(sp), true, ex) + cf(fmt(tx), true, ex) : '';
                     slice.forEach(({r, cName, total, dc, cash, bank, card, received, g1, g2, effDir, amtSign, isReturn, prevBal, curBal, tranUniq, qty,
-                                     ymLabel, sumTotal, sumReturn, sumDc, sumCash, sumBank, sumCard, sumReceived, sumQty,
+                                     ymLabel, sumTotal, sumReturn, sumDc, sumCash, sumBank, sumCard, sumReceived, sumQty, sumSup, sumTax, sup, tax,
                                      hdrRow, dayRow, cCode, retAmt, tk3, nameRow}) => {
                         rowNum++;
                         if (nameRow) {
@@ -8852,7 +8869,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                                 `<tr style="background:#d9e7fb">` +
                                 `<td style="font-size:10px;text-align:center;color:#888;border:1px solid #e8e8e8;padding:1px 3px">${rowNum}</td>` +
                                 cell(cCode, false, B + ';text-align:right') + cell(cName, false, B) +
-                                Array(12).fill(0).map(() => cell('', true, B)).join('') +
+                                Array(VATM ? 14 : 12).fill(0).map(() => cell('', true, B)).join('') +
                                 `</tr>`
                             );
                             return;
@@ -8872,6 +8889,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                                 cell(isReturn ? fmt(total) : '', true, ';color:#b85c00') +
                                 cell(dc ? fmt(dc) : '', true) +
                                 cell(fmt(total - (dc || 0)), true, amtStyle) +
+                                _vc(sup, tax, amtStyle) +
                                 cell(fmt(received), true) +
                                 cell(fmt(cash), true) +
                                 cell(fmt(bank), true) +
@@ -8891,7 +8909,9 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                                     cell(fmt(u), true) +
                                     cell(fmt(a), true) +
                                     cell('', true) + cell('', true) +
-                                    `<td colspan="6" style="border:1px solid #e8e8e8;padding:1px 4px;font-size:11px;color:#333;white-space:nowrap">${String(t.Inot_Bigo || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</td>` +   // 요청 141: 매출등록에서 입력한 비고
+                                    cell(fmt(a), true) +   // 요청 167: 할인 옆 총금액에도 품목 금액 (부가세 포함)
+                                    _vc(a - (Number(t.Inot_Tax) || 0), Number(t.Inot_Tax) || 0) +
+                                    `<td colspan="5" style="border:1px solid #e8e8e8;padding:1px 4px;font-size:11px;color:#333;white-space:nowrap">${String(t.Inot_Bigo || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</td>` +   // 요청 141: 매출등록에서 입력한 비고
                                     `</tr>`
                                 );
                             });
@@ -8914,6 +8934,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                                 cell(retAmt ? fmt(retAmt) : '', true, B + ';color:#b85c00') +
                                 cell(dc ? fmt(dc) : '', true, B) +
                                 cell(fmt(net - (dc || 0)), true, B + red) +
+                                _vc(sup, tax, B) +
                                 cell(fmt(received), true, B) +
                                 cell(fmt(cash), true, B) +
                                 cell(fmt(bank), true, B) +
@@ -8951,6 +8972,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                                 cell(sumReturn ? fmt(sumReturn) : '', true, ';color:#b85c00') +
                                 cell(sumDc ? fmt(sumDc) : '', true) +
                                 cell(fmt(sumTotal - (sumDc || 0)), true, effDir === '2' ? ';color:#c00' : '') +
+                                _vc(sumSup, sumTax) +
                                 cell(fmt(sumReceived), true) +
                                 cell(fmt(sumCash), true) +
                                 cell(fmt(sumBank), true) +
@@ -8971,6 +8993,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                                 cell(isReturn ? fmt(total) : '', true, ';color:#b85c00') +
                                 cell(dc ? fmt(dc) : '', true) +
                                 cell(fmt(total - (dc || 0)), true, amtStyle) +
+                                _vc(sup, tax, amtStyle) +
                                 cell(fmt(received), true) +
                                 cell(fmt(cash), true) +
                                 cell(fmt(bank), true) +
@@ -9029,6 +9052,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                             cell(fq(G.qty), true, B) + cell('', true, B) +
                             cell(fmt(G.total), true, B) + cell('', true, B) + cell(G.dc ? fmt(G.dc) : '', true, B) +
                             cell(fmt(G.total - G.dc), true, B) +   // 요청 147: 두 번째 총금액 = 총금액 - 할인
+                            _vc(G.sup, G.tax, B) +
                             cell(fmt(G.received), true, B) + cell(fmt(G.cash), true, B) + cell(fmt(G.bank), true, B) + cell(fmt(G.card), true, B) +
                             cell(fmt(G.bal), true, B) +
                             `</tr>`
@@ -13424,7 +13448,39 @@ function doSaveHtml(){
             setTimeout(() => window.runCdsSearch?.(), 80);
         });
 
+        // 요청 167: 조회메뉴 2 → '거래처 기간별 매입/매출 현황-세액' = 같은 창을 공급가액·세액 칸을 더해 엶
+        window._cpsApplyVatMode = function(on) {
+            window._cpsVat = !!on;
+            const win = document.getElementById('cust-period-status-window');
+            if (!win) return;
+            const tt = win.querySelector('.child-title-legacy');
+            if (tt) {
+                const tn = [...tt.childNodes].reverse().find(n => n.nodeType === 3 && n.textContent.trim());
+                if (tn) tn.textContent = ' 거래처 기간별 매입/매출 현황' + (on ? '-세액' : '');
+            }
+            const ths = win.querySelectorAll('thead th');
+            const has = win.querySelectorAll('thead th.cps-vat-th');
+            const tbl = win.querySelector('thead')?.closest('table');
+            if (on && !has.length && ths[10]) {
+                ['공급가액', '세액'].forEach((h, i) => {
+                    const th = document.createElement('th');
+                    th.className = 'cps-vat-th'; th.textContent = h;
+                    th.style.width = th.style.minWidth = (i ? 80 : 92) + 'px';
+                    ths[10].before(th);
+                });
+                if (tbl) tbl.style.width = (parseFloat(tbl.style.width) || tbl.offsetWidth) + 172 + 'px';
+            } else if (!on && has.length) {
+                has.forEach(th => th.remove());
+                if (tbl) tbl.style.width = (parseFloat(tbl.style.width) || tbl.offsetWidth) - 172 + 'px';
+            }
+        };
+        document.getElementById('open-cust-period-vat')?.addEventListener('click', () => {
+            window._cpsVatOpening = true;
+            document.getElementById('open-cust-period-status')?.click();
+        });
         document.getElementById('open-cust-period-status')?.addEventListener('click', () => {
+            window._cpsApplyVatMode(!!window._cpsVatOpening);
+            window._cpsVatOpening = false;
             const today = _todayLocal();
             const f = document.getElementById('cps-date-from');
             const t = document.getElementById('cps-date-to');
@@ -13538,13 +13594,18 @@ function doSaveHtml(){
             if (!cached?.length) { alert('조회 후 엑셀 변환하세요.'); return; }
             const from = document.getElementById('cps-date-from')?.value || '';
             const to   = document.getElementById('cps-date-to')?.value   || '';
-            const hdrs = ['번호','거래일자','거래처명','전잔액','매출수량','단가','총금액','반품','할인','총금액','입금액','현금','통장','카드','잔액'];
+            const VATX = !!window._cpsExcelVat;   // 요청 167: 세액 모드는 두 번째 총금액 뒤에 공급가액·세액
+            const hdrs = VATX ? ['번호','거래일자','거래처명','전잔액','매출수량','단가','총금액','반품','할인','총금액','공급가액','세액','입금액','현금','통장','카드','잔액']
+                              : ['번호','거래일자','거래처명','전잔액','매출수량','단가','총금액','반품','할인','총금액','입금액','현금','통장','카드','잔액'];
             const types    = cached.map(r => r.t || 'p');
             // 저장된 줄: [..할인, 입금액, 현금, 카드, 통장, 잔액] → [..할인, 총금액, 입금액, 현금, 통장, 카드, 잔액]
             const dataRows = cached.map((r, i) => {
                 const d = r.d || r;
                 if (d.length !== 14) return d;
-                return [...d.slice(0, 9), (types[i] === 'p' || d[6] === '') ? '' : (Number(d[6]) || 0) - (Number(d[8]) || 0), d[9], d[10], d[12], d[11], d[13]];   // 요청 147: 두 번째 총금액 = 총금액 - 할인
+                // 요청 147: 두 번째 총금액 = 총금액 - 할인 / 요청 167: 품목 줄도 금액 표시
+                const net = d[6] === '' ? '' : (Number(d[6]) || 0) - (Number(d[8]) || 0);
+                const vs = VATX ? (r.vs ? [Math.round(r.vs[0]) || 0, Math.round(r.vs[1]) || 0] : ['', '']) : [];
+                return [...d.slice(0, 9), net, ...vs, d[9], d[10], d[12], d[11], d[13]];
             });
 
             const aoa = [hdrs, ...dataRows];
@@ -13555,8 +13616,9 @@ function doSaveHtml(){
                 {wch:6},{wch:12},{wch:20},{wch:13},{wch:9},{wch:11},
                 {wch:13},{wch:11},{wch:8},{wch:13},{wch:13},{wch:11},{wch:11},{wch:11},{wch:13}
             ];
+            if (VATX) ws['!cols'].splice(10, 0, {wch:13}, {wch:11});
 
-            const COLS = 'ABCDEFGHIJKLMNO'.split('');
+            const COLS = 'ABCDEFGHIJKLMNOPQ'.slice(0, hdrs.length).split('');
             const styleMap = {
                 // 컬럼 헤더 행 (1행)
                 hdr: { fill:{patternType:'solid',fgColor:{rgb:'2F5496'}}, font:{bold:true, color:{rgb:'FFFFFF'}} },
@@ -13591,7 +13653,7 @@ function doSaveHtml(){
 
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, '거래처기간별현황');
-            XLSX.writeFile(wb, `거래처기간별현황_${from}_${to}.xlsx`);
+            XLSX.writeFile(wb, `거래처기간별현황${VATX ? '-세액' : ''}_${from}_${to}.xlsx`);
         };
 
         // ── 전역 데이터 캐시 ──────────────────────────────────────────
