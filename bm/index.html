@@ -83,7 +83,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 <!-- ══ Title Bar ══════════════════════════════════════════════ -->
 <div class="tb">
   <span class="tb-icon">📋</span>
-  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.28</span>
+  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.29</span>
   <span class="tb-conn" id="conn">● 연결 중...</span>
 </div>
 
@@ -183,6 +183,14 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 
       <!-- ④ 색상선택 + 신규/수정/삭제 (130px 고정) -->
       <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:center;gap:4px" title="목록 순서 (이 PC에 기억). 업체명순·최근접속일순은 색상과 상관없이 정렬합니다">
+          <span style="font-size:11px;white-space:nowrap">정렬조건</span>
+          <select id="sort-mode" style="flex:1;font-size:11px;height:20px;min-width:0" onchange="sortChange()">
+            <option value="color">색상+등록순</option>
+            <option value="name">업체명순</option>
+            <option value="access">최근접속일순</option>
+          </select>
+        </div>
         <div style="display:flex;align-items:center;gap:4px">
           <span style="font-size:11px;white-space:nowrap">색상선택</span>
           <select id="clr-filter" style="flex:1;font-size:11px;height:20px;min-width:0" onchange="priChange()"></select>
@@ -376,10 +384,25 @@ function ordChange() {
 }
 const sortByColor = list =>
   [...list].sort((a, b) => clrRank(a.color) - clrRank(b.color));
+// 정렬조건 (v1.29): 색상+등록순(기본) / 업체명순(가나다) / 최근접속일순(최근 먼저, 접속 기록 없으면 맨 아래)
+const sortMode = () => document.getElementById('sort-mode')?.value || 'color';
+function sortRows(list) {
+  const byId = [...list].sort((a, b) => a.id - b.id);
+  const m = sortMode();
+  // 업체명순은 (주)·㈜·주식회사를 빼고 이름으로 (예: '(주)송은수산'은 'ㅅ'에)
+  const nm = r => String(r.company_name || '').replace(/\(주\)|㈜|주식회사/g, '').replace(/\s+/g, '');
+  if (m === 'name') return byId.sort((a, b) => nm(a).localeCompare(nm(b), 'ko'));
+  if (m === 'access') return byId.sort((a, b) => (b.last_access ? Date.parse(b.last_access) : -Infinity) - (a.last_access ? Date.parse(a.last_access) : -Infinity) || a.id - b.id);
+  return sortByColor(byId);
+}
+function sortChange() {
+  try { localStorage.setItem('bm_sort', sortMode()); } catch (e) {}
+  priChange();
+}
 function priChange() {
   try { localStorage.setItem('bm_clr_pri', JSON.stringify({ on: document.getElementById('clr-pri').checked, c: document.getElementById('clr-filter').value })); } catch (e) {}
   if (delMode) return;
-  rows = sortByColor([...rows].sort((a, b) => a.id - b.id));
+  rows = sortRows(rows);
   render(rows);
   const tr = selId && document.querySelector(`#tbody tr[data-id="${selId}"]`);
   if (tr) tr.classList.add('sel');
@@ -387,6 +410,10 @@ function priChange() {
 try {
   const o = JSON.parse(localStorage.getItem('bm_clr_ord') || 'null');
   if (o) document.querySelectorAll('.clr-ord').forEach(el => { if (el.dataset.c !== '검정' && o[el.dataset.c] != null) el.value = o[el.dataset.c]; });
+} catch (e) {}
+try {
+  const s = localStorage.getItem('bm_sort');
+  if (s && ['color', 'name', 'access'].includes(s)) document.getElementById('sort-mode').value = s;
 } catch (e) {}
 try {
   const p = JSON.parse(localStorage.getItem('bm_clr_pri') || 'null');
@@ -435,7 +462,7 @@ async function loadAll() {
     await checkDelCol();
     const { data, error } = await sbGet('/biz_clients?select=*&order=id' + delFilter());
     if (error) { setStatus('오류: ' + (error.message || JSON.stringify(error))); return; }
-    rows = delMode ? (data || []).sort((a, b) => String(b.deleted_at).localeCompare(String(a.deleted_at))) : sortByColor(data || []);
+    rows = delMode ? (data || []).sort((a, b) => String(b.deleted_at).localeCompare(String(a.deleted_at))) : sortRows(data || []);
     render(rows);
     setStatus(delMode ? `삭제한 업체 ${rows.length}개 — 골라서 [복 구] 또는 [완전 삭제]` : `총 ${rows.length}개 업체`);
   } catch(e) {
@@ -451,7 +478,7 @@ async function doSearch() {
     `/biz_clients?select=*&order=id${delFilter()}&or=(company_name.ilike.*${f}*,business_number.ilike.*${f}*,representative.ilike.*${f}*,phone.ilike.*${f}*,mobile.ilike.*${f}*)`
   );
   if (error) { setStatus('오류: ' + (error.message || JSON.stringify(error))); return; }
-  rows = delMode ? (data || []) : sortByColor(data || []);
+  rows = delMode ? (data || []) : sortRows(data || []);
   render(rows);
   setStatus((delMode ? '삭제한 업체 ' : '') + `검색결과: ${rows.length}개`);
 }
