@@ -62,6 +62,9 @@ table { border-collapse: collapse; width: 100%; }
 thead th { background: #d4d0c8; border: 1px solid #808080;
   padding: 2px 5px; white-space: nowrap; position: sticky;
   top: 0; z-index: 2; font-weight: normal; text-align: center; }
+thead th.th-sort { cursor: pointer; }
+thead th.th-sort:hover { background: #e4e0d8; }
+thead th.th-sort.on { background: #ffe9a8; }
 thead th.th-num { background: #bfbcb4; width: 36px; }
 thead th.th-chk { width: 22px; padding: 2px 1px; }
 tbody td { border: 1px solid #d0d0d0; padding: 1px 5px; white-space: nowrap; font-size: 14px; }
@@ -83,7 +86,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 <!-- ══ Title Bar ══════════════════════════════════════════════ -->
 <div class="tb">
   <span class="tb-icon">📋</span>
-  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.29</span>
+  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.30</span>
   <span class="tb-conn" id="conn">● 연결 중...</span>
 </div>
 
@@ -183,14 +186,6 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 
       <!-- ④ 색상선택 + 신규/수정/삭제 (130px 고정) -->
       <div style="display:flex;flex-direction:column;gap:4px">
-        <div style="display:flex;align-items:center;gap:4px" title="목록 순서 (이 PC에 기억). 업체명순·최근접속일순은 색상과 상관없이 정렬합니다">
-          <span style="font-size:11px;white-space:nowrap">정렬조건</span>
-          <select id="sort-mode" style="flex:1;font-size:11px;height:20px;min-width:0" onchange="sortChange()">
-            <option value="color">색상+등록순</option>
-            <option value="name">업체명순</option>
-            <option value="access">최근접속일순</option>
-          </select>
-        </div>
         <div style="display:flex;align-items:center;gap:4px">
           <span style="font-size:11px;white-space:nowrap">색상선택</span>
           <select id="clr-filter" style="flex:1;font-size:11px;height:20px;min-width:0" onchange="priChange()"></select>
@@ -266,11 +261,11 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
         <tr>
           <th class="th-num">번호</th>
           <th class="th-chk" title="전체 선택"><input type="checkbox" id="chk-all" onchange="toggleAll(this.checked)" style="margin:0"></th>
-          <th>업체명</th><th style="width:56px">버전</th><th style="width:100px">사업자번호</th>
+          <th class="th-sort" data-s="name" onclick="hdrSort('name')" title="누르면 색상별로 업체명 가나다순 (한 번 더 누르면 원래 순서)">업체명</th><th style="width:56px">버전</th><th style="width:100px">사업자번호</th>
           <th style="width:65px">대표자</th><th style="width:88px">전화번호</th>
           <th style="width:105px">핸드폰번호</th>
-          <th style="width:78px">등록일자</th><th style="width:78px">종료일자</th>
-          <th style="width:82px">최근접속일</th>
+          <th style="width:78px" class="th-sort" data-s="reg" onclick="hdrSort('reg')" title="누르면 색상별로 등록일자순 (한 번 더 누르면 원래 순서)">등록일자</th><th style="width:78px">종료일자</th>
+          <th style="width:82px" class="th-sort" data-s="access" onclick="hdrSort('access')" title="누르면 색상 상관없이 최근 접속한 업체부터 (한 번 더 누르면 원래 순서)">최근접속일</th>
           <th style="width:140px">공인IP:포트</th>
           <th style="width:50px" title="동시 사용 PC 수">PC</th>
           <th style="width:70px" title="사용 가능한 차량 계정">차량</th>
@@ -384,19 +379,27 @@ function ordChange() {
 }
 const sortByColor = list =>
   [...list].sort((a, b) => clrRank(a.color) - clrRank(b.color));
-// 정렬조건 (v1.29): 색상+등록순(기본) / 업체명순(가나다) / 최근접속일순(최근 먼저, 접속 기록 없으면 맨 아래)
-const sortMode = () => document.getElementById('sort-mode')?.value || 'color';
+// 정렬 (v1.30): 머리글을 누름 — 업체명 = 색상별 가나다순, 등록일자 = 색상별 등록일자순, 최근접속일 = 색상 상관없이 최근 먼저
+//   같은 머리글을 한 번 더 누르면 원래 순서(색상+등록순). 이 PC에 기억(bm_sort)
+let bmSort = '';
+const sortMode = () => bmSort;
 function sortRows(list) {
   const byId = [...list].sort((a, b) => a.id - b.id);
   const m = sortMode();
-  // 업체명순은 (주)·㈜·주식회사를 빼고 이름으로 (예: '(주)송은수산'은 'ㅅ'에)
+  // 업체명은 (주)·㈜·주식회사를 빼고 이름으로 (예: '(주)송은수산'은 'ㅅ'에)
   const nm = r => String(r.company_name || '').replace(/\(주\)|㈜|주식회사/g, '').replace(/\s+/g, '');
-  if (m === 'name') return byId.sort((a, b) => nm(a).localeCompare(nm(b), 'ko'));
+  if (m === 'name') return sortByColor(byId.sort((a, b) => nm(a).localeCompare(nm(b), 'ko')));
+  if (m === 'reg') return sortByColor(byId.sort((a, b) => String(a.registered_date || '9999').localeCompare(String(b.registered_date || '9999')) || a.id - b.id));
   if (m === 'access') return byId.sort((a, b) => (b.last_access ? Date.parse(b.last_access) : -Infinity) - (a.last_access ? Date.parse(a.last_access) : -Infinity) || a.id - b.id);
   return sortByColor(byId);
 }
-function sortChange() {
-  try { localStorage.setItem('bm_sort', sortMode()); } catch (e) {}
+function sortMark() {
+  document.querySelectorAll('thead th.th-sort').forEach(th => th.classList.toggle('on', th.dataset.s === bmSort));
+}
+function hdrSort(m) {
+  bmSort = bmSort === m ? '' : m;
+  try { localStorage.setItem('bm_sort', bmSort); } catch (e) {}
+  sortMark();
   priChange();
 }
 function priChange() {
@@ -413,7 +416,8 @@ try {
 } catch (e) {}
 try {
   const s = localStorage.getItem('bm_sort');
-  if (s && ['color', 'name', 'access'].includes(s)) document.getElementById('sort-mode').value = s;
+  if (['name', 'reg', 'access'].includes(s)) bmSort = s;
+  sortMark();
 } catch (e) {}
 try {
   const p = JSON.parse(localStorage.getItem('bm_clr_pri') || 'null');
