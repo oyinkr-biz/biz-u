@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.26 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.27 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2383,7 +2383,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.26 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.27 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2976,7 +2976,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.26</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.27</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -17567,8 +17567,9 @@ function doSaveHtml(){
         }
 
         // ── 작성순번 팝업 ─────────────────────────────────────────
-        function showSeqPopup() {
-            if (todayTickets.length === 0) { alert('오늘 작성한 전표가 없습니다.'); return; }
+        // anchorEl: 목록을 띄울 칸 (없으면 작성순번 칸). 요청 173: 작성거래처 칸 클릭 때도 같은 목록 (quiet = 전표 없으면 알림 없이 그냥 안 띄움)
+        function showSeqPopup(anchorEl, quiet) {
+            if (todayTickets.length === 0) { if (!quiet) alert('오늘 작성한 전표가 없습니다.'); return; }
 
             removePopup('seq-popup');
 
@@ -17577,10 +17578,10 @@ function doSaveHtml(){
             const filtered = todayTickets.filter(item => String(item.gubun) === curGubun);
             const gubunLabel = curGubun === '0' ? '매입' : curGubun === '2' ? '기타' : '매출';
 
-            if (filtered.length === 0) { alert(`오늘 작성한 ${gubunLabel} 전표가 없습니다.`); return; }
+            if (filtered.length === 0) { if (!quiet) alert(`오늘 작성한 ${gubunLabel} 전표가 없습니다.`); return; }
 
             const dateVal = $id('ivn-date')?.value || today8();
-            const seqEl   = $id('ivn-seq');
+            const seqEl   = anchorEl || $id('ivn-seq');
             const popup = document.createElement('div');
             popup.id = 'seq-popup';
 
@@ -17649,7 +17650,7 @@ function doSaveHtml(){
             setTimeout(() => {
                 document.addEventListener('mousedown', function _seqH(e) {
                     if (!document.body.contains(popup)) { document.removeEventListener('mousedown', _seqH); return; }
-                    if (!popup.contains(e.target) && e.target !== $id('ivn-seq')) {
+                    if (!popup.contains(e.target) && e.target !== $id('ivn-seq') && e.target !== anchorEl) {
                         popup.remove();
                         document.removeEventListener('mousedown', _seqH);
                     }
@@ -20229,7 +20230,7 @@ function doSaveHtml(){
                     newEntry(true);
                 }
             });
-            $id('ivn-seq')?.addEventListener('click', () => showSeqPopup());
+            $id('ivn-seq')?.addEventListener('click', () => showSeqPopup());   // 이벤트 객체가 anchorEl로 가지 않게 인자 없이
 
             // 작성거래처: 클릭/입력 → 거래처 검색 (작성순번 정렬)
             $id('ivn-write-client')?.addEventListener('click', (e) => {
@@ -20239,6 +20240,7 @@ function doSaveHtml(){
                 if (wc.value.trim()) { wc.dataset.prev = wc.value; wc.value = ''; }
                 removePopup('write-client-popup');
                 wc.focus();
+                showSeqPopup(wc, true);   // 요청 173: 작성순번처럼 오늘 전표 목록 (글자를 치면 아래 검색 목록으로 바뀜)
             });
             $id('ivn-write-client')?.addEventListener('blur', () => {
                 const wc = $id('ivn-write-client');
@@ -20247,9 +20249,25 @@ function doSaveHtml(){
                     delete wc.dataset.prev;
                 }, 150);
             });
-            $id('ivn-write-client')?.addEventListener('input', () => showWriteClientSearch());
+            $id('ivn-write-client')?.addEventListener('input', () => { removePopup('seq-popup'); showWriteClientSearch(); });
             $id('ivn-write-client')?.addEventListener('keydown', e => {
                 const popup = document.getElementById('write-client-popup');
+                const sp = document.getElementById('seq-popup');
+                if (!popup && sp) {   // 요청 173: 작성순번 목록이 떠 있으면 ↑↓로 고르고 Enter로 열기, Esc 닫기
+                    const rows = [...sp.querySelectorAll('#seq-popup-body tr')];
+                    let k = rows.findIndex(r => r.dataset.kb === '1');
+                    if (k < 0) k = rows.findIndex(r => r.dataset.current === '1');
+                    const mark = n => {
+                        rows.forEach(r => { if (r.dataset.kb === '1') { delete r.dataset.kb; r.style.outline = ''; } });
+                        const r = rows[n]; if (!r) return;
+                        r.dataset.kb = '1'; r.style.outline = '2px solid #e00'; r.style.outlineOffset = '-2px';
+                        r.scrollIntoView({ block: 'nearest' });
+                    };
+                    if (e.key === 'ArrowDown') { e.preventDefault(); mark(k < 0 ? 0 : (k + 1) % rows.length); return; }
+                    if (e.key === 'ArrowUp')   { e.preventDefault(); mark(k < 0 ? rows.length - 1 : (k - 1 + rows.length) % rows.length); return; }
+                    if (e.key === 'Enter' && k >= 0) { e.preventDefault(); e.stopPropagation(); rows[k].click(); return; }
+                    if (e.key === 'Escape') { e.preventDefault(); removePopup('seq-popup'); return; }
+                }
                 if (!popup) { if (e.key === 'Escape') $id('ivn-write-client').blur(); return; }
                 const items = [...popup.querySelectorAll('[data-idx]')];
                 const active = items.find(el => el.dataset.kbActive === '1');
