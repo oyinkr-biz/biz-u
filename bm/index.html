@@ -86,7 +86,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 <!-- ══ Title Bar ══════════════════════════════════════════════ -->
 <div class="tb">
   <span class="tb-icon">📋</span>
-  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.30</span>
+  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.31</span>
   <span class="tb-conn" id="conn">● 연결 중...</span>
 </div>
 
@@ -265,7 +265,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
           <th style="width:65px">대표자</th><th style="width:88px">전화번호</th>
           <th style="width:105px">핸드폰번호</th>
           <th style="width:78px" class="th-sort" data-s="reg" onclick="hdrSort('reg')" title="누르면 색상별로 등록일자순 (한 번 더 누르면 원래 순서)">등록일자</th><th style="width:78px">종료일자</th>
-          <th style="width:82px" class="th-sort" data-s="access" onclick="hdrSort('access')" title="누르면 색상 상관없이 최근 접속한 업체부터 (한 번 더 누르면 원래 순서)">최근접속일</th>
+          <th style="width:82px" class="th-sort" data-s="access" onclick="hdrSort('access')" title="누르면 색상별로 최근 접속한 업체부터 (한 번 더 누르면 원래 순서)">최근접속일</th>
           <th style="width:140px">공인IP:포트</th>
           <th style="width:50px" title="동시 사용 PC 수">PC</th>
           <th style="width:70px" title="사용 가능한 차량 계정">차량</th>
@@ -379,7 +379,7 @@ function ordChange() {
 }
 const sortByColor = list =>
   [...list].sort((a, b) => clrRank(a.color) - clrRank(b.color));
-// 정렬 (v1.30): 머리글을 누름 — 업체명 = 색상별 가나다순, 등록일자 = 색상별 등록일자순, 최근접속일 = 색상 상관없이 최근 먼저
+// 정렬 (v1.30~31): 머리글을 누름 — 업체명 = 색상별 가나다순, 등록일자 = 색상별 등록일자순, 최근접속일 = 색상별 최근 먼저
 //   같은 머리글을 한 번 더 누르면 원래 순서(색상+등록순). 이 PC에 기억(bm_sort)
 let bmSort = '';
 const sortMode = () => bmSort;
@@ -390,7 +390,7 @@ function sortRows(list) {
   const nm = r => String(r.company_name || '').replace(/\(주\)|㈜|주식회사/g, '').replace(/\s+/g, '');
   if (m === 'name') return sortByColor(byId.sort((a, b) => nm(a).localeCompare(nm(b), 'ko')));
   if (m === 'reg') return sortByColor(byId.sort((a, b) => String(a.registered_date || '9999').localeCompare(String(b.registered_date || '9999')) || a.id - b.id));
-  if (m === 'access') return byId.sort((a, b) => (b.last_access ? Date.parse(b.last_access) : -Infinity) - (a.last_access ? Date.parse(a.last_access) : -Infinity) || a.id - b.id);
+  if (m === 'access') return sortByColor(byId.sort((a, b) => (b.last_access ? Date.parse(b.last_access) : -Infinity) - (a.last_access ? Date.parse(a.last_access) : -Infinity) || a.id - b.id));
   return sortByColor(byId);
 }
 function sortMark() {
