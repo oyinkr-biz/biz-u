@@ -86,7 +86,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 <!-- ══ Title Bar ══════════════════════════════════════════════ -->
 <div class="tb">
   <span class="tb-icon">📋</span>
-  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.31</span>
+  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.32</span>
   <span class="tb-conn" id="conn">● 연결 중...</span>
 </div>
 
@@ -247,6 +247,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
         <button class="btn" id="del-view-btn" onclick="showDel(!delMode)" title="삭제한 업체 목록 — 검색·복구·완전 삭제">삭제업체</button>
         <button class="btn" id="del-restore-btn" onclick="restoreRec()" style="display:none">복&nbsp;&nbsp;구</button>
         <button class="btn" id="del-purge-btn" onclick="purgeRec()" style="display:none;color:#c00;font-weight:bold">완전 삭제</button>
+        <button class="btn" onclick="xlsxExport()" style="margin-left:14px;font-weight:bold;color:#1d6f42" title="지금 목록에 보이는 업체를 순서·색상 그대로 엑셀 파일로 저장">📊 엑&nbsp;&nbsp;셀</button>
         <button class="btn" id="sms-btn-1" onclick="smsOpen(1)" style="margin-left:14px;font-weight:bold" title="충전식 문자 (관리자 1의 문자 서버·알리고 계정)">📱 문자 관리 1</button>
         <button class="btn" id="sms-btn-2" onclick="smsOpen(2)" style="font-weight:bold" title="충전식 문자 (관리자 2의 문자 서버·알리고 계정)">📱 문자 관리 2</button>
       </div>
@@ -506,6 +507,7 @@ function filterColor() {
 // 그리드 렌더
 // ════════════════════════════════════════════════════════════
 function render(list) {
+  lastList = list;
   const today = new Date().toISOString().slice(0, 10);
   document.getElementById('tbody').innerHTML = list.map((r, i) => {
     const expired = r.expiry_date && r.expiry_date < today;
@@ -532,6 +534,89 @@ function render(list) {
 }
 
 const d = v => (v || '').slice(0, 10);
+
+// ════════════════════════════════════════════════════════════
+// 엑셀 저장 (v1.32) — 지금 목록(검색·정렬 그대로)을 .xlsx로, 줄 색상도 그대로
+// ════════════════════════════════════════════════════════════
+let lastList = [];
+function xlsxExport() {
+  const list = lastList || [];
+  if (!list.length) { alert('저장할 업체가 없습니다.'); return; }
+  const head = ['번호','업체명','버전','사업자번호','대표자','전화번호','핸드폰번호','등록일자','종료일자','최근접속일','공인IP:포트','PC','차량','비고','색상'];
+  const wid  = [6,24,8,14,10,14,16,12,12,12,22,6,10,30,8];
+  const colors = Object.keys(C);
+  const hex = c => ((C[c] || '').match(/#([0-9a-f]{6})/i) || [])[1];
+  // 스타일: 0 기본, 1 머리글, 2~ 색상별, 그 뒤 색상별 빨간 굵은 글씨(지난 종료일)
+  const fills = colors.map(c => hex(c) ? `<fill><patternFill patternType="solid"><fgColor rgb="FF${hex(c).toUpperCase()}"/></patternFill></fill>` : `<fill><patternFill patternType="none"/></fill>`);
+  const bd = '<border><left style="thin"><color rgb="FFB0B0B0"/></left><right style="thin"><color rgb="FFB0B0B0"/></right><top style="thin"><color rgb="FFB0B0B0"/></top><bottom style="thin"><color rgb="FFB0B0B0"/></bottom><diagonal/></border>';
+  const xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>', '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center"/></xf>'];
+  colors.forEach((c, i) => xfs.push(`<xf numFmtId="0" fontId="0" fillId="${i + 3}" borderId="1" applyFill="1" applyBorder="1"/>`));
+  colors.forEach((c, i) => xfs.push(`<xf numFmtId="0" fontId="2" fillId="${i + 3}" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/>`));
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
+    + `<fonts count="3"><font><sz val="10"/><name val="맑은 고딕"/></font><font><b/><sz val="10"/><name val="맑은 고딕"/></font><font><b/><sz val="10"/><color rgb="FFFF0000"/><name val="맑은 고딕"/></font></fonts>`
+    + `<fills count="${fills.length + 3}"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFE9A8"/></patternFill></fill>${fills.join('')}</fills>`
+    + `<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${bd}</borders>`
+    + `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs></styleSheet>`;
+  const esc = v => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+  const col = n => { let t = ''; n++; while (n) { const m = (n - 1) % 26; t = String.fromCharCode(65 + m) + t; n = Math.floor((n - 1) / 26); } return t; };
+  const cell = (ri, ci, v, st) => typeof v === 'number'
+    ? `<c r="${col(ci)}${ri}" s="${st}"><v>${v}</v></c>`
+    : `<c r="${col(ci)}${ri}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`;
+  const today = new Date().toISOString().slice(0, 10);
+  const xr = [`<row r="1">${head.map((h, ci) => cell(1, ci, h, 1)).join('')}</row>`];
+  list.forEach((r, i) => {
+    const ci0 = Math.max(0, colors.indexOf(r.color || '검정'));
+    const st = 2 + ci0, stRed = 2 + colors.length + ci0;
+    const expired = r.expiry_date && r.expiry_date < today;
+    const v = [i + 1, r.company_name || '', r.version || '', r.business_number || '', r.representative || '', r.phone || '', r.mobile || '',
+      d(r.registered_date), d(r.expiry_date), r.last_access ? new Date(r.last_access).toLocaleDateString('ko-KR') : '', r.public_ip || '',
+      r.max_pcs ? r.max_pcs + '대' : '', vehText(r.vehicles), (r.deleted_at ? '[삭제] ' : '') + (r.memo || ''), r.color || '검정'];
+    xr.push(`<row r="${i + 2}">${v.map((x, ci) => cell(i + 2, ci, x, ci === 8 && expired ? stRed : st)).join('')}</row>`);
+  });
+  const last = col(head.length - 1);
+  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
+    + `<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`
+    + `<cols>${wid.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>`
+    + `<sheetData>${xr.join('')}</sheetData><autoFilter ref="A1:${last}${list.length + 1}"/></worksheet>`;
+  const files = {
+    '[Content_Types].xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
+    '_rels/.rels': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    'xl/workbook.xml': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="업체목록" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'업체목록'!$A$1:$${last}$${list.length + 1}</definedName></definedNames></workbook>`,
+    'xl/_rels/workbook.xml.rels': `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+    'xl/worksheets/sheet1.xml': sheet,
+    'xl/styles.xml': styles,
+  };
+  const blob = zipStore(files, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `업체목록_${today.replace(/-/g, '')}${typeof delMode !== 'undefined' && delMode ? '_삭제업체' : ''}.xlsx`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  setStatus(`엑셀 저장: ${list.length}곳`);
+}
+// 압축 안 하는(store) zip 만들기 — xlsx용
+function zipStore(files, type) {
+  const enc = new TextEncoder();
+  const crcT = zipStore.t || (zipStore.t = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; }));
+  const crc = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = crcT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const parts = [], cen = []; let off = 0, n = 0;
+  for (const [name, text] of Object.entries(files)) {
+    const nb = enc.encode(name), db = enc.encode(text), c = crc(db);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint32(14, c, true);
+    h.setUint32(18, db.length, true); h.setUint32(22, db.length, true); h.setUint16(26, nb.length, true);
+    parts.push(new Uint8Array(h.buffer), nb, db);
+    const e = new DataView(new ArrayBuffer(46));
+    e.setUint32(0, 0x02014b50, true); e.setUint16(4, 20, true); e.setUint16(6, 20, true); e.setUint16(8, 0x0800, true); e.setUint32(16, c, true);
+    e.setUint32(20, db.length, true); e.setUint32(24, db.length, true); e.setUint16(28, nb.length, true); e.setUint32(42, off, true);
+    cen.push(new Uint8Array(e.buffer), nb);
+    off += 30 + nb.length + db.length; n++;
+  }
+  const csz = cen.reduce((a, b) => a + b.length, 0);
+  const z = new DataView(new ArrayBuffer(22));
+  z.setUint32(0, 0x06054b50, true); z.setUint16(8, n, true); z.setUint16(10, n, true); z.setUint32(12, csz, true); z.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, new Uint8Array(z.buffer)], { type });
+}
 // 만료 안내문구 속 전화번호
 const DEF_TEL = '010-9750-7151';
 const TEL_RE  = /0\d{1,2}-?\d{3,4}-?\d{4}/;
