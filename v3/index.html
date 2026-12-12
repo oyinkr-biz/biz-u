@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.29 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.30 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2383,7 +2383,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.29 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.30 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2976,7 +2976,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.29</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.30</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -19285,15 +19285,19 @@ function doSaveHtml(){
                 const grandTotal = colTotals.reduce((a, b) => a + b, 0);
 
                 const fq = v => (v == null || v === 0) ? '' : (+v % 1 === 0 ? (+v).toLocaleString('ko-KR') : (+v).toFixed(1).replace(/\.0$/, ''));
+                // 요청 173: 품목명은 '광어B급 / (국산)'처럼 두 줄로, 칸 간격 줄여서 품목 더 많이 보이게
+                const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+                const p2 = nm => { const m = String(nm).match(/^(.+?)\s*(\(.*\))$/); return m ? esc(m[1]) + '<br>' + esc(m[2]) : esc(nm); };
+                const PC = 'padding:1px 3px';
 
                 // 헤더 HTML
                 let html = `<table style="border-collapse:collapse;white-space:nowrap;font-size:16px;min-width:100%">
                 <thead style="position:sticky;top:0;z-index:2">
                 <tr style="background:#d4d0c8">
                     <th style="border:1px solid #999;padding:2px 4px;min-width:10px;text-align:center">번호</th>
-                    <th style="border:1px solid #999;padding:2px 6px;min-width:117px;text-align:center">구분</th>
+                    <th style="border:1px solid #999;padding:2px 4px;min-width:90px;text-align:center">구분</th>
                     <th style="border:1px solid #999;padding:2px 4px;min-width:50px;text-align:center;background:#fffacd">합계</th>
-                    ${products.map(p => `<th style="border:1px solid #999;padding:2px 4px;min-width:50px;text-align:center">${p}</th>`).join('')}
+                    ${products.map(p => `<th style="border:1px solid #999;padding:1px 2px;min-width:40px;text-align:center;font-size:14px;line-height:1.15" title="${esc(p)}">${p2(p)}</th>`).join('')}
                     <th style="border:1px solid #999;padding:2px 4px;min-width:50px;text-align:center;background:#fffacd">합계</th>
                 </tr>
                 </thead><tbody>`;
@@ -19301,9 +19305,9 @@ function doSaveHtml(){
                 // 합계 행
                 html += `<tr style="background:#c8e6c8;font-weight:bold">
                     <td style="border:1px solid #999;padding:2px 4px;text-align:center;min-width:10px">　</td>
-                    <td style="border:1px solid #999;padding:2px 6px;text-align:center;min-width:117px">합  계</td>
+                    <td style="border:1px solid #999;padding:2px 4px;text-align:center;min-width:90px">합  계</td>
                     <td style="border:1px solid #999;padding:2px 4px;text-align:right;background:#fffacd">${fq(grandTotal)}</td>
-                    ${colTotals.map(q => `<td style="border:1px solid #999;padding:2px 4px;text-align:right">${fq(q)}</td>`).join('')}
+                    ${colTotals.map(q => `<td style="border:1px solid #999;${PC};text-align:right">${fq(q)}</td>`).join('')}
                     <td style="border:1px solid #999;padding:2px 4px;text-align:right;background:#fffacd">${fq(grandTotal)}</td>
                 </tr>`;
 
@@ -19319,9 +19323,9 @@ function doSaveHtml(){
                     const bg = idx % 2 === 1 ? 'background:#f8f8ff' : '';
                     html += `<tr class="_dp-row" style="${bg};cursor:pointer">
                         <td style="border:1px solid #e8e8e8;padding:2px 4px;text-align:center;color:#666;min-width:10px">${idx+1}</td>
-                        <td style="border:1px solid #e8e8e8;padding:2px 6px;min-width:117px">${cname}</td>
+                        <td style="border:1px solid #e8e8e8;padding:2px 4px;min-width:90px;max-width:130px;overflow:hidden;text-overflow:ellipsis;font-size:14px" title="${esc(cname)}">${esc(cname)}</td>
                         <td style="border:1px solid #e8e8e8;padding:2px 4px;text-align:right;background:#fffde7">${fq(rowTotal)}</td>
-                        ${products.map((_, pi) => `<td style="border:1px solid #e8e8e8;padding:2px 4px;text-align:right">${fq((r.qtys||{})[pi])}</td>`).join('')}
+                        ${products.map((_, pi) => `<td style="border:1px solid #e8e8e8;${PC};text-align:right">${fq((r.qtys||{})[pi])}</td>`).join('')}
                         <td style="border:1px solid #e8e8e8;padding:2px 4px;text-align:right;background:#fffde7">${fq(rowTotal)}</td>
                     </tr>`;
                 });
