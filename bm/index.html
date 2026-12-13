@@ -86,7 +86,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 <!-- ══ Title Bar ══════════════════════════════════════════════ -->
 <div class="tb">
   <span class="tb-icon">📋</span>
-  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.32</span>
+  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.33</span>
   <span class="tb-conn" id="conn">● 연결 중...</span>
 </div>
 
@@ -1011,7 +1011,8 @@ async function smsConnect() {
     srCfg = j;
     const a = j.aligo || {};
     st.innerHTML = `<span style="color:#006600">● 연결됨</span> v${srEsc(j.version)} · 알리고 `
-      + (a.ok ? `<span style="color:#006600">정상</span> (잔여 단문 ${srNum(a.SMS)} / 장문 ${srNum(a.LMS)} / 사진 ${srNum(a.MMS)}건)` : `<span style="color:#cc0000">안 됨: ${srEsc(a.error)}</span>`)
+      + (a.ok ? `<span style="color:#006600">정상</span> (잔여 단문 ${srNum(a.SMS)} / 장문 ${srNum(a.LMS)} / 사진 ${srNum(a.MMS)}건)` : `<span style="color:#cc0000">안 됨: ${srEsc(a.error)}</span>`
+        + `<div style="color:#cc0000;font-size:11px;margin-top:2px">※ 알리고 키는 <b>문자 서버 PC</b>의 C:\\BizRelay${srSlot == 2 ? '2' : ''}\\relay_config.json (aligo_user_id · aligo_key)에 넣고 다시시작.bat을 실행해야 합니다. 매장 SMS 설정의 '알리고 (직접 키 입력)'은 그 매장 혼자 쓰는 것이라 여기와 상관없습니다.</div>`)
       + (j.testmode ? ' <b style="color:#cc6600">[시험 모드: 실제로 안 보냄]</b>' : '')
       + ` · 카드충전 ${j.toss ? '<span style="color:#006600">가능</span>' : '<span style="color:#cc6600">키 없음</span>'}`;
     $sr('sr-defp').textContent = `${j.price_sms}/${j.price_lms}/${j.price_mms}`;
@@ -1142,7 +1143,7 @@ async function smsHist(all) {
     const j = await srApi('/admin/history?limit=300' + (all ? '' : '&bizno=' + srSel));
     const nm = b => (srShops.find(x => x.bizno === b) || {}).name || b;
     const tn = { SMS: '단문', LMS: '장문', MMS: '사진' };
-    const list = [...(j.sends || []).map(h => ({ at: h.at, html: `<td>${srEsc(nm(h.bizno))}</td><td>${tn[h.msg_type] || h.msg_type}</td><td title="${srEsc(h.receivers)}">${srEsc((h.msg || '').slice(0, 60))} <span style="color:${h.ok_cnt === h.req_cnt ? '#060' : '#c60'};font-size:11px">${srEsc(h.result)}</span></td><td style="text-align:right">${h.ok_cnt}/${h.req_cnt}</td><td style="text-align:right;color:#c00">-${srNum(h.points)}</td><td style="text-align:right">${srNum(h.after)}</td>` })),
+    const list = [...(j.sends || []).map(h => ({ at: h.at, html: `<td>${srEsc(nm(h.bizno))}</td><td>${tn[h.msg_type] || h.msg_type}</td><td title="${srEsc(h.receivers)}">${srEsc((h.msg || '').slice(0, 60))} <span style="color:${h.ok_cnt === h.req_cnt ? '#060' : '#c60'};font-size:11px">${srEsc(h.result)}</span></td><td style="text-align:right">${h.ok_cnt}/${h.req_cnt}</td>${h.points ? `<td style="text-align:right;color:#c00">-${srNum(h.points)}</td>` : `<td style="text-align:right;color:#888" title="못 보낸 건은 포인트를 돌려줌">0</td>`}<td style="text-align:right">${srNum(h.after)}</td>` })),
                   ...(j.charges || []).map(c => ({ at: c.at, html: `<td>${srEsc(nm(c.bizno))}</td><td style="color:#00a">${srEsc(c.kind)}</td><td style="color:#00a">${srEsc(c.memo || '')}${c.order_id ? ' (' + srEsc(c.order_id) + ')' : ''}</td><td></td><td style="text-align:right;color:#00a">${c.points > 0 ? '+' : ''}${srNum(c.points)}</td><td style="text-align:right">${srNum(c.after)}</td>` }))]
       .sort((a, b) => a.at < b.at ? 1 : -1);
     tb.innerHTML = list.map(x => `<tr><td style="font-size:12px">${x.at}</td>${x.html}</tr>`).join('') || '<tr><td colspan="7" style="text-align:center;color:#888">내역이 없습니다</td></tr>';
