@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.36 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.37 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2392,7 +2392,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.36 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.37 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2985,7 +2985,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.36</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.37</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -6212,9 +6212,24 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 }
 
                 // 추가
+                // 요청 180: 같은 이름이나 같은 핸드폰번호가 이미 있으면 저장 안 함 (번호는 하이픈·띄어쓰기 무시하고 비교)
+                function _smsDupMsg(f, exceptId) {
+                    const nm = (f.name || '').trim(), hp = String(f.phone || '').replace(/\D/g, '');
+                    const others = _smsContacts.filter(c => c.id !== exceptId);
+                    const byName  = nm ? others.find(c => (c.name || '').trim() === nm) : null;
+                    const byPhone = hp ? others.find(c => String(c.phone || '').replace(/\D/g, '') === hp) : null;
+                    if (!byName && !byPhone) return '';
+                    const who = c => `${c.group ? '[' + c.group + '] ' : ''}${c.name || '(이름 없음)'}  ${c.phone || '(번호 없음)'}`;
+                    const what = byName && byPhone ? '같은 이름과 같은 핸드폰번호가' : byName ? '같은 이름이' : '같은 핸드폰번호가';
+                    const list = [...new Set([byName, byPhone].filter(Boolean))].map(c => '  ' + who(c)).join('\n');
+                    return `${what} 이미 있어서 저장하지 않았습니다.\n\n${list}`;
+                }
+
                 async function smsAdd() {
                     const f = smsFormGet();
                     if (!f.name && !f.phone) { alert('이름 또는 핸드폰번호를 입력하세요'); return; }
+                    const dup = _smsDupMsg(f);
+                    if (dup) { alert(dup); return; }
                     try {
                         const d = await fetch('/api/sms/contacts', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(f) }).then(r => r.json());
                         if (!d.ok) { alert('추가 실패: ' + d.error); return; }
@@ -6227,6 +6242,8 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 async function smsEdit() {
                     if (!_smsSelId) { alert('수정할 행을 먼저 클릭하세요'); return; }
                     const f = smsFormGet();
+                    const dup = _smsDupMsg(f, _smsSelId);
+                    if (dup) { alert(dup); return; }
                     try {
                         const d = await fetch(`/api/sms/contacts/${_smsSelId}`, { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(f) }).then(r => r.json());
                         if (!d.ok) { alert('수정 실패: ' + d.error); return; }
@@ -6261,22 +6278,24 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
 
                 // 거래처 가져오기 (Client DB → SMS 연락처에 없는 것만 추가)
                 async function smsImportClients() {
-                    if (!await window._bizConfirm('거래처 목록에서 핸드폰번호가 있는 거래처를 SMS 연락처로 가져옵니다.\n중복(번호 기준)은 건너뜁니다.')) return;
+                    if (!await window._bizConfirm('거래처 목록에서 핸드폰번호가 있는 거래처를 SMS 연락처로 가져옵니다.\n이름이나 핸드폰번호가 이미 있는 것은 건너뜁니다.')) return;
                     try {
                         const d = await fetch('/api/clients').then(r => r.json());
                         const clients = (d.data || []).filter(c => (c.Client_HTel || '').trim());
-                        const existPhones = new Set(_smsContacts.map(c => c.phone));
+                        const existPhones = new Set(_smsContacts.map(c => String(c.phone || '').replace(/\D/g, '')).filter(Boolean));
+                        const existNames = new Set(_smsContacts.map(c => (c.name || '').trim()).filter(Boolean));
                         let added = 0;
                         for (const c of clients) {
                             const phone = (c.Client_HTel || '').trim();
-                            if (!phone || existPhones.has(phone)) continue;
+                            const nm = (c.Client_Name || '').trim(), hp = phone.replace(/\D/g, '');
+                            if (!phone || existPhones.has(hp) || (nm && existNames.has(nm))) continue;
                             await fetch('/api/sms/contacts', { method:'POST', headers:{'Content-Type':'application/json'},
                                 body: JSON.stringify({ group:'거래처', name: c.Client_Name || '', phone, memo: c.Client_Memo || '' }) });
-                            existPhones.add(phone);
+                            existPhones.add(hp); if (nm) existNames.add(nm);
                             added++;
                         }
                         await fetchSmsContacts();
-                        alert(`${added}건 추가 완료 (중복 제외)`);
+                        alert(`${added}건 추가 완료 (이름이나 번호가 이미 있는 것은 뺌)`);
                     } catch(e) { alert('오류: ' + e.message); }
                 }
 
@@ -6322,17 +6341,18 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     const hasHead = ix.name >= 0 || ix.phone >= 0;
                     if (!hasHead) ix = { group: 0, name: 1, phone: 2, memo: 3 };
                     const cell = (r, k) => ix[k] >= 0 ? String(r[ix[k]] ?? '').trim() : '';
-                    const have = new Set(_smsContacts.map(c => String(c.phone || '').replace(/\D/g, '') + '|' + (c.name || '').trim()));
+                    const haveName = new Set(_smsContacts.map(c => (c.name || '').trim()).filter(Boolean));
+                    const havePhone = new Set(_smsContacts.map(c => String(c.phone || '').replace(/\D/g, '')).filter(Boolean));
                     let dup = 0;
                     let rows = (hasHead ? aoa.slice(1) : aoa).map(r => ({ group: cell(r, 'group'), name: cell(r, 'name'), phone: _smsFixPhone(cell(r, 'phone')), memo: cell(r, 'memo') }))
                         .filter(r => r.name || r.phone);
                     const broken = rows.filter(r => r.phone.startsWith('!'));
                     rows = rows.filter(r => !r.phone.startsWith('!'))
-                        .filter(r => { const k = r.phone.replace(/\D/g, '') + '|' + r.name; if (have.has(k)) { dup++; return false; } have.add(k); return true; });
+                        .filter(r => { const hp = r.phone.replace(/\D/g, ''); if ((r.name && haveName.has(r.name)) || (hp && havePhone.has(hp))) { dup++; return false; } if (r.name) haveName.add(r.name); if (hp) havePhone.add(hp); return true; });
                     const brokenMsg = broken.length ? `\n\n※ 핸드폰번호가 ${broken[0].phone.slice(1)} 처럼 줄여 저장된 ${broken.length}건은 번호를 알 수 없어 뺐습니다.\n   (${broken.slice(0, 3).map(r => r.name || '이름없음').join(', ')}${broken.length > 3 ? ' 등' : ''})\n   엑셀에서 CSV로 저장하면 이렇게 됩니다. [엑셀변환]으로 받은 xlsx 파일에 적어서 그대로(xlsx로) 저장해 올려 주세요.` : '';
-                    if (!rows.length) { alert((dup ? `새로 추가할 연락처가 없습니다 (이미 있는 연락처 ${dup}건)` : '업로드할 데이터가 없습니다 (열: 그룹명, 이름, 핸드폰번호, 메모)') + brokenMsg); return; }
+                    if (!rows.length) { alert((dup ? `새로 추가할 연락처가 없습니다 (이름이나 핸드폰번호가 이미 있는 ${dup}건)` : '업로드할 데이터가 없습니다 (열: 그룹명, 이름, 핸드폰번호, 메모)') + brokenMsg); return; }
                     const ex = rows.slice(0, 3).map(r => `  ${r.group ? '[' + r.group + '] ' : ''}${r.name}  ${r.phone}`).join('\n');
-                    if (!await window._bizConfirm(`${rows.length}건을 추가하시겠습니까?${dup ? `\n(이미 있는 연락처 ${dup}건은 뺌)` : ''}\n\n${ex}${rows.length > 3 ? '\n  …' : ''}${brokenMsg}`)) return;
+                    if (!await window._bizConfirm(`${rows.length}건을 추가하시겠습니까?${dup ? `\n(이름이나 핸드폰번호가 이미 있는 ${dup}건은 뺌)` : ''}\n\n${ex}${rows.length > 3 ? '\n  …' : ''}${brokenMsg}`)) return;
                     for (const r of rows) {
                         await fetch('/api/sms/contacts', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(r) });
                     }
