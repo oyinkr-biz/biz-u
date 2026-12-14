@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.35 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.36 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -1122,7 +1122,8 @@
                             <div style="display:flex;gap:3px;flex-wrap:wrap">
                                 <button id="sms-add-btn"    class="ex-btn-legacy">추가</button>
                                 <button id="sms-edit-btn"   class="ex-btn-legacy">수정</button>
-                                <button id="sms-del-btn"    class="ex-btn-legacy">삭제</button>
+                                <button id="sms-del-btn"    class="ex-btn-legacy" title="체크한 연락처가 있으면 체크한 것 모두, 없으면 클릭한 한 건을 삭제">삭제</button>
+                                <button id="sms-broken-del-btn" class="ex-btn-legacy" style="display:none;color:#fff;background:#c62828;font-weight:bold"></button>
                                 <div style="flex:1"></div>
                                 <button id="sms-excel-up-btn"  class="ex-btn-legacy">엑셀업로드</button>
                                 <input id="sms-excel-file" type="file" accept=".xlsx,.xls,.csv" style="display:none">
@@ -2391,7 +2392,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.35 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.36 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2984,7 +2985,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.35</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.36</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -6111,19 +6112,22 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                         tbody.innerHTML = '<tr><td colspan="6" class="center" style="padding:10px;color:#888">연락처가 없습니다 — 추가 또는 거래처 가져오기</td></tr>';
                         updateSmsSelCount(); return;
                     }
+                    const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    const cut = v => { v = String(v ?? ''); return v.length > 60 ? v.slice(0, 60) + '…' : v; };
                     list.forEach((c, i) => {
                         const tr = document.createElement('tr');
                         tr.style.height = '19px';
                         tr.dataset.id   = c.id;
-                        tr.dataset.hp   = c.phone || '';
-                        const noPhone   = !(c.phone || '').trim();
+                        tr.dataset.hp   = _smsPhoneOk(c.phone) ? c.phone : '';
+                        const broken    = _smsBroken(c);
+                        if (broken) { tr.style.background = '#ffe0e0'; tr.title = '글자가 깨진 연락처 — [깨진 연락처 지우기]로 한꺼번에 지울 수 있습니다'; }
                         tr.innerHTML = `
                             <td class="center bg-gray" style="font-size:10px">${i + 1}</td>
-                            <td>${c.group || ''}</td>
-                            <td>${c.name  || ''}</td>
-                            <td>${c.phone || ''}</td>
-                            <td style="font-size:10px;color:#888">${c.memo || ''}</td>
-                            <td class="center"><input type="checkbox" class="sms-row-chk"${noPhone ? ' disabled' : ''}></td>`;
+                            <td style="overflow:hidden;white-space:nowrap;max-width:90px">${esc(cut(c.group))}</td>
+                            <td style="overflow:hidden;white-space:nowrap;max-width:150px">${esc(cut(c.name))}</td>
+                            <td style="overflow:hidden;white-space:nowrap;max-width:120px">${esc(cut(c.phone))}</td>
+                            <td style="font-size:10px;color:#888;overflow:hidden;white-space:nowrap;max-width:300px">${esc(cut(c.memo))}</td>
+                            <td class="center"><input type="checkbox" class="sms-row-chk"></td>`;
                         tr.addEventListener('click', () => smsRowSelect(c, tr));
                         tbody.appendChild(tr);
                     });
@@ -6164,6 +6168,35 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     if (el) el.textContent = n;
                 }
 
+                // 요청 179: 예전 버전(3.5.34 전)에서 xlsx를 글자로 읽어 올려 생긴 깨진 연락처 판별
+                function _smsPhoneOk(p) { const t = String(p || '').trim(); return /^[\d\-\s+().]+$/.test(t) && t.replace(/\D/g, '').length >= 8; }
+                function _smsBroken(c) {
+                    const all = [c.group, c.name, c.phone, c.memo].map(v => String(v ?? '')).join('');
+                    if (/[\uFFFD\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(all)) return true;
+                    return !!String(c.phone || '').trim() && !_smsPhoneOk(c.phone);
+                }
+                function _smsBrokenBtn() {
+                    const b = $s('sms-broken-del-btn'); if (!b) return;
+                    const n = _smsContacts.filter(_smsBroken).length;
+                    b.style.display = n ? '' : 'none';
+                    b.textContent = `깨진 연락처 ${n.toLocaleString()}건 지우기`;
+                }
+                async function _smsDeleteMany(ids) {
+                    const d = await fetch('/api/sms/contacts/delete-many', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ ids }) }).then(r => r.json());
+                    if (!d.ok) throw new Error(d.error || '삭제 실패');
+                    return d.data?.deleted ?? ids.length;
+                }
+                async function smsDelBroken() {
+                    const bad = _smsContacts.filter(_smsBroken);
+                    if (!bad.length) { alert('깨진 연락처가 없습니다'); return; }
+                    if (!await window._bizConfirm(`글자가 깨졌거나 핸드폰번호가 번호가 아닌 연락처 ${bad.length.toLocaleString()}건을 지우시겠습니까?\n(분홍색 줄 / 정상 연락처 ${(_smsContacts.length - bad.length).toLocaleString()}건은 그대로 둡니다)`)) return;
+                    try {
+                        const n = await _smsDeleteMany(bad.map(c => c.id));
+                        smsFormClear(); await fetchSmsContacts();
+                        alert(`${n.toLocaleString()}건 삭제했습니다`);
+                    } catch(e) { alert('오류: ' + e.message); }
+                }
+
                 async function fetchSmsContacts() {
                     const tbody = $s('sms-grid-body');
                     if (tbody) tbody.innerHTML = '<tr><td colspan="6" class="center" style="padding:10px;color:#888">로딩 중...</td></tr>';
@@ -6172,6 +6205,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                         _smsContacts = d.data || [];
                         refreshSmsGroupSel();
                         renderSmsGrid();
+                        _smsBrokenBtn();
                     } catch(e) {
                         if (tbody) tbody.innerHTML = `<tr><td colspan="6" class="center" style="color:#cc0000;padding:10px">오류: ${e.message}</td></tr>`;
                     }
@@ -6202,7 +6236,19 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
 
                 // 삭제
                 async function smsDel() {
-                    if (!_smsSelId) { alert('삭제할 행을 먼저 클릭하세요'); return; }
+                    const chkIds = [...document.querySelectorAll('#sms-grid-body tr')].filter(tr => tr.querySelector('.sms-row-chk:checked')).map(tr => Number(tr.dataset.id));
+                    if (chkIds.length) {
+                        const all = chkIds.length === _smsContacts.length;
+                        if (!await window._bizConfirm(`체크한 연락처 ${chkIds.length.toLocaleString()}건을 삭제하시겠습니까?${all ? '\n\n※ 연락처 전부입니다.' : ''}`)) return;
+                        try {
+                            const n = await _smsDeleteMany(chkIds);
+                            if ($s('sms-check-all')) $s('sms-check-all').checked = false;
+                            smsFormClear(); await fetchSmsContacts();
+                            alert(`${n.toLocaleString()}건 삭제했습니다`);
+                        } catch(e) { alert('오류: ' + e.message); }
+                        return;
+                    }
+                    if (!_smsSelId) { alert('삭제할 행을 클릭하거나, 여러 건이면 오른쪽 체크박스를 체크하세요'); return; }
                     const row = _smsContacts.find(c => c.id === _smsSelId);
                     if (!await window._bizConfirm(`"${row?.name || row?.phone}" 연락처를 삭제하시겠습니까?`)) return;
                     try {
@@ -6327,6 +6373,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     if (!rows.length) { alert('수신할 연락처를 선택하세요 (오른쪽 체크박스)'); return; }
                     const phones = rows.map(tr => tr.dataset.hp).filter(Boolean);
                     if (!phones.length) { alert('선택된 연락처에 핸드폰번호가 없습니다'); return; }
+                    if (phones.length < rows.length && !await window._bizConfirm(`체크한 ${rows.length}건 중 ${rows.length - phones.length}건은 핸드폰번호가 없거나 번호가 아니라서 빼고 보냅니다.\n${phones.length}건에 보낼까요?`)) return;
 
                     if (_smsRelay) {
                         const t = _smsImage ? 'MMS' : (smsBytes(msgText) > 90 ? 'LMS' : 'SMS');
@@ -6485,6 +6532,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 $s('sms-add-btn')?.addEventListener('click', smsAdd);
                 $s('sms-edit-btn')?.addEventListener('click', smsEdit);
                 $s('sms-del-btn')?.addEventListener('click', smsDel);
+                $s('sms-broken-del-btn')?.addEventListener('click', smsDelBroken);
                 $s('sms-clients-import-btn')?.addEventListener('click', smsImportClients);
                 $s('sms-excel-up-btn')?.addEventListener('click', smsExcelUpload);
                 $s('sms-excel-down-btn')?.addEventListener('click', smsExcelDownload);
@@ -6494,7 +6542,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 $s('sms-filter-phone')?.addEventListener('keydown', e => { if (e.key === 'Enter') renderSmsGrid(); });
                 $s('sms-filter-group')?.addEventListener('change', renderSmsGrid);
                 $s('sms-check-all')?.addEventListener('change', e => {
-                    document.querySelectorAll('#sms-grid-body .sms-row-chk:not([disabled])').forEach(chk => { chk.checked = e.target.checked; });
+                    document.querySelectorAll('#sms-grid-body .sms-row-chk').forEach(chk => { chk.checked = e.target.checked; });
                     updateSmsSelCount();
                 });
                 function updateSmsBytes() {
