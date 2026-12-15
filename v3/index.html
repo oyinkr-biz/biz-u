@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.41 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.42 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -1721,7 +1721,7 @@
                                     </tr>
                                     <tr style="height:22px">
                                         <td style="text-align:right;padding-right:6px">거래일자</td>
-                                        <td style="white-space:nowrap"><select id="exp-date" style="width:108px;border:1px solid #aaa;font-size:11px"></select>
+                                        <td style="white-space:nowrap"><input id="exp-date" type="date" style="width:112px;border:1px solid #aaa;font-size:11px">
                                         <span style="font-size:11px;margin-left:3px">작성순번</span>
                                         <input id="exp-seq" type="text" style="width:30px;border:1px solid #aaa;font-size:11px;text-align:center" value="1">
                                         <button id="exp-seq-prev" class="ex-btn-legacy" style="display:inline-block;min-width:0;width:auto;height:18px;padding:0 3px;font-size:10px;vertical-align:middle">◀</button>
@@ -2393,7 +2393,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.41 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.42 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2986,7 +2986,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.41</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.42</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -6783,19 +6783,6 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     } catch(e) {}
                 }
 
-                function _populateDateSelect(sel, selected) {
-                    sel.innerHTML = '';
-                    const base = new Date();
-                    for (let i = 0; i < 60; i++) {
-                        const d = new Date(base); d.setDate(base.getDate() - i);
-                        const s = d.toISOString().substring(0, 10);
-                        const opt = document.createElement('option');
-                        opt.value = s; opt.text = s;
-                        if (s === selected) opt.selected = true;
-                        sel.appendChild(opt);
-                    }
-                }
-
                 async function _loadExpClients() {
                     try {
                         const list = await window.api.clients.list({});
@@ -6809,14 +6796,19 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
 
                 $id('open-expense-voucher')?.addEventListener('click', () => {
                     const today = _today();
-                    const sel = $id('exp-date');
-                    if (sel) _populateDateSelect(sel, today);
+                    if ($id('exp-date')) $id('exp-date').value = today;
                     _loadExpAccounts();
                     _loadExpClients();
                     _loadExpDate();
                 });
 
-                $id('exp-date')?.addEventListener('change', _loadExpDate);
+                // 요청 186: 거래일자는 달력 (예전엔 최근 60일 목록이라 그 전 지출을 고를 수 없었음)
+                $id('exp-date')?.addEventListener('change', e => {
+                    if (!e.target.value) e.target.value = _today();
+                    if (e.target.value < '1990') return;   // 연도를 숫자로 치는 중
+                    _loadExpDate();
+                });
+                $id('exp-date')?.addEventListener('click', e => { try { e.target.showPicker(); } catch(_) {} });   // 칸 아무 데나 눌러도 달력
 
                 // ◀ ▶ / 작성순번 입력: 그날 입력한 지출을 1번부터 하나씩 불러옴 (불러온 뒤 [삭 제]로 지울 수 있음)
                 const _expGo = i => {
@@ -6980,6 +6972,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     const bank    = _parseNum($id('exp-bank')?.value);
                     const ticket  = _parseNum($id('exp-ticket')?.value);
 
+                    if (date < '1990') { alert('거래일자를 확인하세요.'); $id('exp-date')?.focus(); return; }
                     if (!cash && !card && !bank) { alert('금액을 하나 이상 입력하세요.'); $id('exp-cash')?.focus(); return; }
 
                     // 거래처: 예전엔 적어도 저장되지 않았음 → 기타처 코드로 저장 (고친 지출이 원래 거래처 그대로면 그 코드 유지)
@@ -7036,17 +7029,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     const win = document.getElementById('expense-voucher-window');
                     if (!win) return;
                     bringToFront(win);
-                    // 날짜 SELECT 세팅
-                    const sel = document.getElementById('exp-date');
-                    if (sel) {
-                        // 해당 날짜 옵션이 없으면 추가
-                        if (![...sel.options].some(o => o.value === date)) {
-                            const opt = document.createElement('option');
-                            opt.value = opt.textContent = date;
-                            sel.insertBefore(opt, sel.firstChild);
-                        }
-                        sel.value = date;
-                    }
+                    if (document.getElementById('exp-date')) document.getElementById('exp-date').value = String(date || '').slice(0, 10);
                     await _loadExpDate();
                     // 해당 레코드 선택
                     const r = _expenses.find(e => e.iAmt_No === no);
