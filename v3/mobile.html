@@ -256,8 +256,8 @@ let _draftIdCounter = 0;
 
 function _mToday() { const t=new Date(); return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); }
 function _mNow() { const t=new Date(); return [t.getHours(),t.getMinutes(),t.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':'); }
-// 거래처 구분 — PC와 같게: '0' 매입처, '1' 매출처, '2' 기타처
-const _GUBUN_LBL = {'0':'매입처','1':'매출처','2':'기타처'};
+// 거래처 구분 — PC와 같게: '0' 매입처, '1' 매출처, '3' 기타처
+const _GUBUN_LBL = {'0':'매입처','1':'매출처','3':'기타처'};
 const _cPhone = c => c.Client_HP||c.Client_STel||c.Client_Tel||c.Client_HTel||'';
 const _cDis = c => { const d=c.Client_Dis; return !!d && d!==0 && d!=='0' && d!==false; };
 // 거래처 검색: 이름·코드·대표자명·전화(숫자만 비교)
