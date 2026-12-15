@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.40 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.41 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -1695,7 +1695,8 @@
                                         <th width="28"></th>
                                         <th width="90" class="center">날 짜</th>
                                         <th width="50" class="center">구분</th>
-                                        <th width="140">계정과목</th>
+                                        <th width="120">거래처</th>
+                                        <th width="110">계정과목</th>
                                         <th width="70" class="center">과세유형</th>
                                         <th>적 요</th>
                                         <th width="80" class="center">현금금액</th>
@@ -2392,7 +2393,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.40 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.41 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2985,7 +2986,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.40</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.41</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -6758,6 +6759,8 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
             ;(function() {
                 const $id = id => document.getElementById(id);
                 let _expenses = [];
+                let _expClients = [];   // 기타처 목록 (이름 → 거래처코드)
+                const _expEsc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
                 let _selIdx   = -1;
                 let _selNo    = null;
 
@@ -6798,10 +6801,9 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                         const list = await window.api.clients.list({});
                         const dl = $id('exp-client-list');
                         if (!dl) return;
-                        // 지출 거래처는 기타처(구분 3)만
-                        dl.innerHTML = (list || []).filter(c => String(c.Client_Gubun ?? c.Client_Type ?? '') === '3').map(c =>
-                            `<option value="${c.Client_Name || ''}">`
-                        ).join('');
+                        // 지출 거래처는 기타처(구분 3)만, 거래처코드가 -인 곳(계산서만 쓰는 거래처)은 뺌 (요청 185)
+                        _expClients = (list || []).filter(c => String(c.Client_Gubun ?? c.Client_Type ?? '') === '3' && (parseInt(c.Client_ID) || 0) > 0);
+                        dl.innerHTML = _expClients.map(c => `<option value="${_expEsc((c.Client_Name || '').trim())}">`).join('');
                     } catch(e) {}
                 }
 
@@ -6853,7 +6855,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 async function _loadExpDate() {
                     const date = $id('exp-date')?.value || _today();
                     const tbody = $id('expense-voucher-grid-body');
-                    if (tbody) tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#888;padding:8px">조회중...</td></tr>';
+                    if (tbody) tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#888;padding:8px">조회중...</td></tr>';
                     try {
                         const res = await window.api.expense.list({ from: date, to: date });
                         _expenses = Array.isArray(res) ? res : (res.data || []);
@@ -6888,9 +6890,10 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                                 <td class="center bg-gray" style="font-size:10px">${i+1}</td>
                                 <td class="center">${r.iAmt_Date||''}</td>
                                 <td class="center" style="color:${isIncome?'#00008b':'#8b0000'};font-weight:bold">${isIncome?'입금':'지출'}</td>
-                                <td>${r.iAmt_ItemName||''}</td>
+                                <td>${_expEsc(r.Client_Name)}</td>
+                                <td>${_expEsc(r.iAmt_ItemName)}</td>
                                 <td class="center">${taxTxt}</td>
-                                <td>${r.iAmt_Bigo||''}</td>
+                                <td>${_expEsc(r.iAmt_Bigo)}</td>
                                 <td class="right">${_fmtNum(r.iAmt_Amt||0)||''}</td>
                                 <td class="right">${_fmtNum(r.iAmt_cAmt||0)||''}</td>
                                 <td class="right">${_fmtNum(r.iAmt_Bank||0)||''}</td>`;
@@ -6901,7 +6904,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                                 _expSeqInfo();
                             });
                         } else {
-                            tr.innerHTML = `<td class="center bg-gray" style="font-size:10px">${i+1}</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>`;
+                            tr.innerHTML = `<td class="center bg-gray" style="font-size:10px">${i+1}</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>`;
                         }
                         tbody.appendChild(tr);
                     }
@@ -6910,7 +6913,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 function _expFillForm(r) {
                     if ($id('exp-gubun'))        $id('exp-gubun').value        = String(r.iAmt_Gubun)==='1'?'1':'0';
                     if ($id('exp-sogubun'))      $id('exp-sogubun').value      = r.iAmt_soGubun||'0';
-                    if ($id('exp-client'))       $id('exp-client').value       = '';
+                    if ($id('exp-client'))       $id('exp-client').value       = (r.Client_Name || '').trim();
                     if ($id('exp-ticket'))       $id('exp-ticket').value       = r.iAmt_Ticket ? String(r.iAmt_Ticket) : '';
                     if ($id('exp-sawon'))        $id('exp-sawon').value        = '';
                     if ($id('exp-account'))      $id('exp-account').value      = r.iAmt_ItemName||'';
@@ -6979,7 +6982,18 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
 
                     if (!cash && !card && !bank) { alert('금액을 하나 이상 입력하세요.'); $id('exp-cash')?.focus(); return; }
 
+                    // 거래처: 예전엔 적어도 저장되지 않았음 → 기타처 코드로 저장 (고친 지출이 원래 거래처 그대로면 그 코드 유지)
+                    const cnm = ($id('exp-client')?.value || '').trim();
+                    const cur = _selNo ? _expenses.find(e => e.iAmt_No === _selNo) : null;
+                    let cid = null;
+                    if (cnm) {
+                        if (cur && cur.iAmt_Client && (cur.Client_Name || '').trim() === cnm) cid = cur.iAmt_Client;
+                        else cid = _expClients.find(c => (c.Client_Name || '').trim() === cnm)?.Client_ID ?? null;
+                        if (cid == null) { alert(`"${cnm}"은(는) 기타처로 등록된 거래처가 아닙니다.\n목록에서 고르거나, 거래처 등록에서 처리구분 [기타처]로 먼저 등록하세요.\n(거래처 없이 저장하려면 거래처 칸을 비우세요)`); $id('exp-client')?.focus(); return; }
+                    }
+
                     const body = {
+                        iAmt_Client:  cid,
                         iAmt_Date:    date,
                         iAmt_Gubun:   gubun,
                         iAmt_soGubun: sogubun,
@@ -10475,6 +10489,7 @@ function doSaveHtml(){
             const COLS    = 10;
             const MINROWS = 18;
             const fn = n => (parseInt(n)||0) ? (parseInt(n)).toLocaleString('ko-KR') : '';
+            const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
             tbody.innerHTML = `<tr><td colspan="${COLS}" style="text-align:center;padding:8px;color:#666">조회 중...</td></tr>`;
 
             const from     = document.getElementById('eh-date-from')?.value  || '';
@@ -10492,6 +10507,8 @@ function doSaveHtml(){
                 let expData  = Array.isArray(expRes) ? expRes : (expRes.data || []);
                 if (gubun)   expData = expData.filter(r => String(r.iAmt_Gubun) === gubun);
                 if (account) expData = expData.filter(r => (r.iAmt_ItemName||'').includes(account));
+                const cliKw = (document.getElementById('eh-client')?.value || '').trim().toLowerCase();   // 요청 185: 거래처로 조회 (예전엔 칸만 있고 안 걸러졌음)
+                if (cliKw) expData = expData.filter(r => String(r.Client_Name || r.iAmt_Bigo || '').toLowerCase().includes(cliKw));
 
                 // ② 현금시재 데이터
                 let cashRows = [];
@@ -10561,14 +10578,14 @@ function doSaveHtml(){
                         tr.innerHTML = `
                             <td class="center bg-gray" style="font-size:10px">${rowNum}</td>
                             <td class="center" style="white-space:nowrap">${r.iAmt_Date||''}</td>
-                            <td>${r.iAmt_Bigo||''}</td>
-                            <td>${r.iAmt_ItemName||''}</td>
+                            <td>${esc(r.Client_Name || r.iAmt_Bigo)}</td>
+                            <td>${esc(r.iAmt_ItemName)}</td>
                             <td class="right">${fn(cash)}</td>
                             <td class="right">${fn(card)}</td>
                             <td class="right">${fn(bank)}</td>
                             <td class="right">${fn(total)}</td>
                             <td class="right">${showCash ? fn(runBal) : ''}</td>
-                            <td></td>`;
+                            <td>${r.Client_Name ? esc(r.iAmt_Bigo) : ''}</td>`;
                         tr.addEventListener('dblclick', () => {
                             if (window._openExpenseAt) window._openExpenseAt(r.iAmt_Date, r.iAmt_No);
                         });
