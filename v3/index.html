@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.45 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.46 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2393,7 +2393,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.45 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.46 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2986,7 +2986,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.45</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.46</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -3828,11 +3828,11 @@
                             <input type="text" class="l-input" style="width:80px">
                             <span class="l-label" style="min-width:46px">제품코드</span>
                             <input id="cps-item-code" type="text" class="l-input" style="width:80px" autocomplete="off"
-                                oninput="window.showGlobalItemSearch(this,'code')"
+                                oninput="document.getElementById('cps-item-name').value='';window.showGlobalItemSearch(this,'code')"
                                 onfocus="window.showGlobalItemSearch(this,'code')">
                             <span class="l-label" style="min-width:40px">제품명</span>
                             <input id="cps-item-name" type="text" class="l-input" style="width:100px" autocomplete="off"
-                                oninput="window.showGlobalItemSearch(this,'name')"
+                                oninput="document.getElementById('cps-item-code').value='';window.showGlobalItemSearch(this,'name')"
                                 onfocus="window.showGlobalItemSearch(this,'name')">
                             <span class="l-label" style="min-width:46px">정렬조건</span>
                             <select id="cps-sort" class="l-input" style="width:130px"><option value="code">거래처 코드로 정렬</option><option value="name">거래처명으로 정렬</option><option value="seq">작성순번으로 정렬</option></select>
@@ -8717,11 +8717,14 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 if (_q !== window._cpsSeq) return;
                 if (_cl.msg) { tbody.innerHTML = `<tr><td colspan="38" style="text-align:center;padding:8px;color:#c00">${_cl.msg}</td></tr>`; return; }
                 const cltParam = _cl.id;
+                const IT = await window._cpsItemFilter();   // 고른 제품만 (없으면 null)
+                if (_q !== window._cpsSeq) return;
+                if (IT?.msg) { tbody.innerHTML = `<tr><td colspan="38" style="text-align:center;padding:8px;color:#c00">${IT.msg}</td></tr>`; return; }
 
                 // 3단계는 period 엔드포인트(제품 포함), 1/2단계는 기본 엔드포인트
                 const VAT       = !!window._cpsVat;   // 요청 167: 세액 모드 — 줄 세액을 알아야 해서 품목까지 받음
-                const endpoint  = (level === 3 || VAT) ? 'inven/period' : 'inven';
-                const _slimP    = (level !== 3 && !VAT) ? '&slim=1&qty=1' : '';
+                const endpoint  = (level === 3 || VAT || IT) ? 'inven/period' : 'inven';
+                const _slimP    = (level !== 3 && !VAT && !IT) ? '&slim=1&qty=1' : '';
                 const _cpFmt    = d => String(d.getFullYear())+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
                 const _cpDays   = (dateFrom && dateTo) ? (() => {
                     const _f = new Date(+dateFrom.slice(0,4), +dateFrom.slice(4,6)-1, +dateFrom.slice(6,8));
@@ -8769,6 +8772,17 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     rows = rows.filter(r => sgIds.has(String(r.Ivn_Client || '')));
                 }
 
+                // 제품을 골랐으면 그 제품 줄만 남기고 수량·금액도 그 줄 합계로. 입금·할인·잔액은 전표 단위라 제품별로 나눌 수 없어 비움
+                if (IT) {
+                    rows = rows.filter(r => (r.tran || []).some(IT.test)).map(r => {
+                        const amt  = L => L.reduce((a, t) => a + (Number(t.Inot_Amt) || 0), 0);
+                        const mine = r.tran.filter(IT.test), all = amt(r.tran);
+                        const lineTax = r.tran.some(t => Number(t.Inot_Tax));   // 세액이 전표에만 있으면 금액 비율로
+                        return { ...r, tran: mine, Ivn_Total: Math.round(amt(mine)), Ivn_DC: 0, Ivn_Cash: 0, Ivn_Bank: 0, Ivn_Card: 0,
+                                 Ivn_Tax: lineTax || !all ? 0 : Math.round((Number(r.Ivn_Tax) || 0) * amt(mine) / all) };
+                    });
+                }
+
                 if (rows.length === 0) {
                     tbody.innerHTML = '<tr><td colspan="38" style="text-align:center;padding:8px;color:#888">조회 결과가 없습니다.</td></tr>';
                     return;
@@ -8787,7 +8801,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 const balMap = {};
                 Object.keys(initBalMap).forEach(cid => { balMap[cid] = initBalMap[cid]; });
                 // 요청 148: 시작일 전 잔액 = 매출등록 전일잔액과 같은 계산(예전 장부·기초잔액 포함)
-                if (dateFrom) {
+                if (dateFrom && !IT) {
                     try {
                         const _ids = [...new Set(rows.map(r => String(r.Ivn_Client || '')).filter(Boolean))];
                         const _pj = await fetch(`${window.location.origin}/api/amt/prev-bals`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -8819,8 +8833,8 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     const isReturn = g2 === '1';
                     const _prev    = balMap[cid] || 0;
                     balMap[cid]    = _prev + amtSign * (total - received - dc);   // 매입은 지급하면 줄 돈이 줄어듦
-                    const prevBal  = (balSign[cid] || 1) * _prev;
-                    const curBal   = (balSign[cid] || 1) * balMap[cid];
+                    const prevBal  = IT ? 0 : (balSign[cid] || 1) * _prev;
+                    const curBal   = IT ? 0 : (balSign[cid] || 1) * balMap[cid];
                     const tranUniq = [];
                     if (r.tran) {
                         const _seen = new Set();
@@ -8858,7 +8872,9 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 _proc.forEach(p => { _gt.sup += _cpsAmt(p.amtSign, p.sup); _gt.tax += _cpsAmt(p.amtSign, p.tax); });
                 _proc.forEach(p => { _gt.qty += p.qty; _gt.total += _cpsAmt(p.amtSign, p.total); _gt.dc += _cpsAmt(p.amtSign, p.dc);   // 요청 147: 총합계 할인
                     _gt.received += p.received; _gt.cash += p.cash; _gt.bank += p.bank; _gt.card += p.card; });
+                if (IT) _gt.bal = 0;
                 window._cpsGrand = _gt;
+                window._cpsItemLabel = IT ? IT.label : '';
 
                 // 요청 171(문서 121): 정렬조건(거래처코드 / 거래처명 / 작성순번) + 오름·내림 — 세 단계 모두 같은 기준
                 // 작성순번 = 그 거래처가 기간 안에서 가장 먼저 쓴 전표(날짜 → 작성순번)
@@ -9007,6 +9023,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
 
                 // 엑셀: 맨 밑 총합계 줄 추가
                 finalExcelRows = [...finalExcelRows, {t:'s', vs: [_gt.sup, _gt.tax], d:['', '', '총합계', _gt.prev || '', _gt.qty || '', '', _gt.total, '', _gt.dc || '', _gt.received, _gt.cash, _gt.card, _gt.bank, _gt.bal]}];
+                if (IT) finalExcelRows.forEach(x => { if (x.t !== 'p') [3, 8, 9, 10, 11, 12, 13].forEach(k => { x.d[k] = ''; }); });
                 window._cpsExcelRows = finalExcelRows;
                 window._cpsExcelVat  = VAT;
                 window._cpsAllProc   = finalProc;
@@ -9243,9 +9260,11 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     const statusTxt = all.length > CPS_PG
                         ? `전체 ${all.length.toLocaleString()}건 · ${loaded.toLocaleString()}건 표시 중${isMore ? '' : ' ✓ 완료'}`
                         : '';
+                    const itemTxt = window._cpsItemLabel ? `제품: ${window._cpsItemLabel.replace(/&/g, '&amp;').replace(/</g, '&lt;')} — 이 제품의 수량·금액만 (입금·할인·잔액은 전표 단위라 표시하지 않음)` : '';
 
                     if (pg === 0) {
-                        let html = statusTxt ? `<tr id="cps-status-row"><td colspan="38" style="background:#e8f0ff;color:#1a3a7a;padding:3px 8px;font-size:11px;font-weight:bold">${statusTxt}</td></tr>` : '';
+                        let html = itemTxt ? `<tr id="cps-item-row"><td colspan="38" style="background:#fffbe0;color:#7a4a00;padding:3px 8px;font-size:11px;font-weight:bold">${itemTxt}</td></tr>` : '';
+                        html += statusTxt ? `<tr id="cps-status-row"><td colspan="38" style="background:#e8f0ff;color:#1a3a7a;padding:3px 8px;font-size:11px;font-weight:bold">${statusTxt}</td></tr>` : '';
                         html += rowParts.join('');
                         tbody.innerHTML = html;
                     } else {
@@ -9437,14 +9456,14 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 const lvIn  = window._cpsLevel3;   // 안쪽 번호: 2=1단계(총합계), 1=2단계(날짜별), 3=3단계(상세)
                 const gub   = document.getElementById('cps-gubun')?.value || '';
                 const kind  = gub === '1' ? '매출' : gub === '2' ? '매입' : '매입/매출';
-                const title = `거래처 기간별 ${kind} 현황`;
+                const title = `거래처 기간별 ${kind} 현황` + (window._cpsItemLabel ? ` (제품: ${window._cpsItemLabel})` : '');
                 const from  = document.getElementById('cps-date-from')?.value || '';
                 const to    = document.getElementById('cps-date-to')?.value   || '';
                 let coName = '';
                 try { const cj = await fetch('/api/company').then(r => r.json()); coName = cj.data?.Co_Name || ''; } catch (_) {}
                 const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
                 const fm  = v => { const n = Number(v); return (v === '' || v == null || !n) ? (v === 0 || v === '0' ? '0' : '') : Math.round(n).toLocaleString('ko-KR'); };
-                const fm0 = v => { const n = Number(v) || 0; return Math.round(n).toLocaleString('ko-KR'); };
+                const fm0 = v => { if (v === '') return ''; const n = Number(v) || 0; return Math.round(n).toLocaleString('ko-KR'); };
                 const fq  = v => { const n = Number(v); return n ? n.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : ''; };
                 const qn  = gub === '2' ? '매입수량' : '매출수량', an = gub === '2' ? '매입금액' : gub === '1' ? '매출금액' : '총금액';
                 // 칸: 거래일자 | 거래처명 | 전일잔액 | 수량 | 단가 | 금액 | 반품 | 할인 | 입금액 | 잔액
@@ -13844,7 +13863,7 @@ function doSaveHtml(){
 
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, '거래처기간별현황');
-            XLSX.writeFile(wb, `거래처기간별현황${VATX ? '-세액' : ''}_${from}_${to}.xlsx`);
+            XLSX.writeFile(wb, `거래처기간별현황${VATX ? '-세액' : ''}${window._cpsItemLabel ? '_' + window._cpsItemLabel.replace(/[\\/:*?"<>|']/g, ' ').trim() : ''}_${from}_${to}.xlsx`);
         };
 
         // ── 전역 데이터 캐시 ──────────────────────────────────────────
@@ -13978,6 +13997,25 @@ function doSaveHtml(){
             setTimeout(() => document.addEventListener('click', function h(e) {
                 if (!popup.contains(e.target) && e.target !== inputEl) { removeP('g-client-popup'); document.removeEventListener('click', h); }
             }), 100);
+        };
+
+        // 거래처 기간별 현황의 제품코드·제품명 칸 → 조회할 제품 (예전엔 칸만 있고 조회에 안 쓰였음)
+        // 코드가 있으면 그 제품만, 이름만 있으면 같은 이름 → 없으면 그 글자가 들어간 제품 전부. 돌려주는 값: null(전체) 또는 { test, label, msg }
+        window._cpsItemFilter = async function() {
+            const code = (document.getElementById('cps-item-code')?.value || '').trim();
+            const name = (document.getElementById('cps-item-name')?.value || '').trim();
+            if (!code && !name) return null;
+            const all = await _loadItems();
+            const cd = v => String(v ?? '').trim(), nm = x => String(x.Item_Name || '').trim();
+            let hit;
+            if (code) hit = all.filter(x => cd(x.Item_Code) === code);
+            else {
+                hit = all.filter(x => nm(x) === name);
+                if (!hit.length) hit = all.filter(x => nm(x).toLowerCase().includes(name.toLowerCase()));
+            }
+            if (!hit.length) return { msg: `'${(code || name).replace(/&/g, '&amp;').replace(/</g, '&lt;')}' 제품이 없습니다. 제품코드나 제품명 칸을 눌러 목록에서 골라 주세요.` };
+            const ids = new Set(hit.map(x => cd(x.Item_Code)));
+            return { test: t => ids.has(cd(t.Inot_Item)), label: hit.length === 1 ? nm(hit[0]) : `'${name}' 제품 ${hit.length}개` };
         };
 
         // 거래구분 변경 → 거래처 필드 초기화
