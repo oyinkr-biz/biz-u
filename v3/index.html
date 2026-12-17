@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.50 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.51 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2393,7 +2393,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.50 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.51 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2986,7 +2986,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.50</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.51</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -3540,7 +3540,7 @@
                     excelFn:'window.gsExcel',
                     extraBtns:[['계산서(단일)',''],['계산서(통합)',''],['거래명세서(기존)',''],['거래명세서(전체)','window.gsPrintAll()']],
                     panel:`<div style="color:#c00;font-weight:bold;text-align:center;margin-bottom:5px;font-size:11px">조회조건 입력</div>
-                        <div class="f-row"><span class="l-label" style="width:68px">거래처</span><input id="gs-client-top" type="text" class="l-input" style="width:136px" autocomplete="off" list="gs-client-datalist"><datalist id="gs-client-datalist"></datalist></div>
+                        <div class="f-row"><span class="l-label" style="width:68px">거래처</span><input id="gs-client-top" type="text" class="l-input" style="width:136px" autocomplete="off" onclick="this.select();window.gsClientList(this)" oninput="window.gsClientList(this)"></div>
                         <div class="f-row"><span class="l-label" style="width:68px">거래일자</span><input id="gs-from" type="date" class="l-input" style="width:136px" value="${_todayLocal()}"></div>
                         <div class="f-row"><span class="l-label" style="width:68px">~</span><input id="gs-to" type="date" class="l-input" style="width:136px" value="${_todayLocal()}"></div>
                         <div class="f-row"><span class="l-label" style="width:68px">거래구분</span><select id="gs-gubun" class="l-input" style="width:136px;background:#7fbfff;color:#00f"><option value="">전체</option><option value="1">매출</option><option value="2">매입</option><option value="3">반품(매출)</option><option value="4">반품(매입)</option></select></div>
@@ -3550,7 +3550,7 @@
                         <div class="f-row"><span class="l-label" style="width:68px">전표번호</span><input id="gs-ticket-from" type="text" class="l-input" style="width:59px"> ~ <input id="gs-ticket-to" type="text" class="l-input" style="width:59px"></div>
                         <div class="f-row"><span class="l-label" style="width:68px">거래처코드</span><input id="gs-code-from" type="text" class="l-input" style="width:59px"> ~ <input id="gs-code-to" type="text" class="l-input" style="width:59px"></div>
                         <div class="f-row"><span class="l-label" style="width:68px">거래순번</span><input id="gs-seq-from" type="text" class="l-input" style="width:59px"> ~ <input id="gs-seq-to" type="text" class="l-input" style="width:59px"></div>
-                        <div class="f-row"><span class="l-label" style="width:68px">거래처명</span><input id="gs-client" type="text" class="l-input" style="width:136px" autocomplete="off" list="gs-client-datalist"></div>
+                        <div class="f-row"><span class="l-label" style="width:68px">거래처명</span><input id="gs-client" type="text" class="l-input" style="width:136px" autocomplete="off" onclick="this.select();window.gsClientList(this)" oninput="window.gsClientList(this)"></div>
                         <div class="f-row" style="align-items:flex-start"><span class="l-label" style="width:68px;line-height:1.4;padding-top:1px">통합계산서<br>거래처코드</span><input id="gs-integ-code" type="text" class="l-input" style="width:136px;margin-top:2px"></div>
                         <div id="gs-status" style="margin-top:6px;font-size:10px;color:#666;text-align:center"></div>`,
                     upperCols:['구분','호차','일자','순번','거래처명','총수량','총금액','할인금액','입금금액','현금금액','카드금액','통장금액'],
@@ -4907,16 +4907,14 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                         e.preventDefault(); loadGeneralStatus();
                     }
                 });
-                // 창 열릴 때 거래처 datalist 채우기 + 자동 조회
+                // 거래처 칸 2개: 다른 조회 화면과 같은 거래처 목록 (요청 193 — ↑↓ + Enter)
+                window.gsClientList = el => {
+                    const g = $id('gs-client-gubun')?.value || '';
+                    window.showGlobalClientSearch(el, g === '1' ? '1' : g === '0' ? '2' : '');
+                };
+                // 창 열릴 때 자동 조회
                 document.getElementById('open-general-status')?.addEventListener('click', () => {
-                    setTimeout(async () => {
-                        try {
-                            const cj = await fetch(`${API}/clients`).then(r=>r.json());
-                            const dl = document.getElementById('gs-client-datalist');
-                            if (dl) dl.innerHTML = (cj.data||[]).map(c=>`<option value="${c.Client_Name||''}"></option>`).join('');
-                        } catch(e) {}
-                        loadGeneralStatus();
-                    }, 300);
+                    setTimeout(loadGeneralStatus, 300);
                 });
             })();
 
@@ -13922,6 +13920,62 @@ function doSaveHtml(){
             }
             return true;
         };
+        // ── 검색 목록을 키보드로 고르기 (요청 193) — 거래처·제품 공용 목록을 쓰는 모든 조회 화면
+        // 거래처는 글자를 치면 첫 줄이 골라진 채로 나오고 ↑↓로 옮겨 Enter. 제품은 ↓를 눌러야 골라짐 (이름 일부만 치고 Enter로 조회하는 화면이 있음)
+        const _gPopOf = el => ['g-client-popup', 'g-item-popup'].map(id => document.getElementById(id)).find(p => p && p._gFor === el) || null;
+        const _gActivate = (pop, i, scroll) => {
+            const old = pop.children[pop._gIdx];
+            if (old) { old.style.background = ''; old.style.color = ''; }
+            pop._gIdx = i;
+            const d = pop.children[i];
+            if (!d) return;
+            d.style.background = '#000080'; d.style.color = '#fff';
+            if (scroll) d.scrollIntoView({ block: 'nearest' });
+        };
+        // 마우스를 실제로 움직였을 때만 그 줄로 (방향키로 목록이 밀릴 때 가만히 있는 마우스가 줄을 빼앗지 않게)
+        const _gHover = pop => pop.addEventListener('mousemove', e => {
+            if (!e.movementX && !e.movementY) return;
+            const i = [...pop.children].indexOf(e.target.closest('#' + pop.id + '>div'));
+            if (i >= 0 && i !== pop._gIdx) _gActivate(pop, i, false);
+        });
+        let _gProc = { key: '', at: 0 }, _gEnterWait = false;
+        window.addEventListener('keydown', e => {
+            const el = e.target, pop = _gPopOf(el);
+            const ime = e.isComposing || e.keyCode === 229 || e.key === 'Process';
+            const k = e.key === 'Process' ? String(e.code || '').replace('NumpadEnter', 'Enter') : e.key;
+            if (!['ArrowDown', 'ArrowUp', 'Enter', 'Tab'].includes(k)) return;
+            const eat = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+            // 한글 조합 중에 누른 키가 조합이 끝나며 한 번 더 오는 경우 → 한 번만
+            if (!ime && _gProc.key === k && Date.now() - _gProc.at < 80) { _gProc.at = 0; eat(); return; }
+            if (!pop) return;
+            if (k === 'Tab') { pop.remove(); return; }
+            if (ime) _gProc = { key: k, at: Date.now() };
+            if (k !== 'Enter') {
+                eat();
+                const n = pop.children.length, cur = pop._gIdx ?? -1;
+                _gActivate(pop, k === 'ArrowDown' ? (cur + 1) % n : (cur <= 0 ? n - 1 : cur - 1), true);
+                pop._gMoved = true;
+                return;
+            }
+            const pick = () => {
+                const p = _gPopOf(el), d = p && p.children[p._gIdx];
+                if (d) d.onmousedown({ preventDefault() {} });
+            };
+            if (ime) {   // 마지막 글자를 조합하는 중의 Enter → 조합이 끝나 목록이 맞춰진 뒤에 고름
+                if (_gEnterWait) return;
+                _gEnterWait = true;
+                const go = () => { if (!_gEnterWait) return; _gEnterWait = false; _gProc.at = Date.now(); if (document.activeElement === el) pick(); };
+                el.addEventListener('compositionend', () => setTimeout(go, 30), { once: true });
+                setTimeout(go, 400);
+                return;
+            }
+            const d = pop.children[pop._gIdx];
+            // 고른 줄이 없거나, 이미 골라 둔 거래처 그대로면 → 목록만 닫고 화면의 원래 Enter 동작(조회)
+            if (!d || (!pop._gMoved && el.dataset.clientId && el.value === el.dataset.clientName)) { pop.remove(); return; }
+            eat();
+            pick();
+        }, true);
+
         // 거래처 칸 → 조회할 거래처 번호. 고른 뒤 글자를 바꿨으면 예전에 고른 번호는 쓰지 않음 (앞 거래처 내용이 또 나오던 원인)
         // 돌려주는 값: { id } 또는 { id:'', msg } (못 찾음 — 전체를 보여 주지 않고 안내)
         window._gClientOf = async function(el, gubun) {
@@ -13951,7 +14005,9 @@ function doSaveHtml(){
             if (!_gCanDraw(inputEl, 'g-client-popup', () => window.showGlobalClientSearch(inputEl, gubun, onSelect))) return;
             if (inputEl.dataset.clientId && inputEl.value !== inputEl.dataset.clientName) { delete inputEl.dataset.clientId; delete inputEl.dataset.clientName; }
             const kw = (inputEl.value || '').toLowerCase().trim();
+            const key = kw + '|' + (gubun || '');
             const all = await _loadClients();
+            { const p0 = document.getElementById('g-client-popup'); if (p0 && p0._gFor === inputEl && p0._gKey === key) return; }   // 같은 글자면 ↓로 고르던 줄을 그대로 둠
 
             // DB Client_Gubun: '0'=매입처, '1'=매출처
             // 호출 gubun: '1'=매출처→DB'1', '2'=매입처→DB'0', ''=전체
@@ -13970,7 +14026,7 @@ function doSaveHtml(){
             if (filtered.length === 0) return;
 
             const popup = document.createElement('div');
-            popup.id = 'g-client-popup'; popup._gFor = inputEl;
+            popup.id = 'g-client-popup'; popup._gFor = inputEl; popup._gKey = key;
             const rect = inputEl.getBoundingClientRect();
             popup.style.cssText = `position:fixed;left:${rect.left}px;top:${rect.bottom+2}px;
                 background:#fff;border:2px solid #000080;max-height:240px;overflow-y:auto;
@@ -13980,8 +14036,6 @@ function doSaveHtml(){
                 const div = document.createElement('div');
                 div.style.cssText = 'padding:5px 10px;cursor:pointer;border-bottom:1px solid #eee;white-space:nowrap;font-size:13px';
                 div.textContent = `[${c.Client_ID}] ${c.Client_Name}`;
-                div.onmouseover = () => { div.style.background='#000080'; div.style.color='#fff'; };
-                div.onmouseout  = () => { div.style.background=''; div.style.color=''; };
                 div.onmousedown = e => {
                     e.preventDefault();
                     window._gPick(inputEl, String(c.Client_Name || ''), c.Client_ID);
@@ -13992,6 +14046,11 @@ function doSaveHtml(){
             });
 
             document.body.appendChild(popup);
+            _gHover(popup);
+            if (kw) {   // 이름·코드가 똑같은 곳이 있으면 그 줄, 없으면 첫 줄
+                const ex = filtered.findIndex(c => String(c.Client_Name || '').trim().toLowerCase() === kw || String(c.Client_ID) === kw);
+                _gActivate(popup, Math.max(0, ex), true);
+            }
             setTimeout(() => document.addEventListener('click', function h(e) {
                 if (!popup.contains(e.target) && e.target !== inputEl) { removeP('g-client-popup'); document.removeEventListener('click', h); }
             }), 100);
@@ -14028,7 +14087,9 @@ function doSaveHtml(){
             const removeP = id => { const p = document.getElementById(id); if (p) p.remove(); };
             if (!_gCanDraw(inputEl, 'g-item-popup', () => window.showGlobalItemSearch(inputEl, mode))) return;
             const kw = (inputEl.value || '').toLowerCase().trim();
+            const key = kw + '|' + mode;
             const all = await _loadItems();
+            { const p0 = document.getElementById('g-item-popup'); if (p0 && p0._gFor === inputEl && p0._gKey === key) return; }
 
             const filtered = kw
                 ? all.filter(item => {
@@ -14041,7 +14102,7 @@ function doSaveHtml(){
             if (filtered.length === 0) return;
 
             const popup = document.createElement('div');
-            popup.id = 'g-item-popup'; popup._gFor = inputEl;
+            popup.id = 'g-item-popup'; popup._gFor = inputEl; popup._gKey = key;
             const rect = inputEl.getBoundingClientRect();
             popup.style.cssText = `position:fixed;left:${rect.left}px;top:${rect.bottom+2}px;
                 background:#fff;border:2px solid #000080;max-height:240px;overflow-y:auto;
@@ -14056,8 +14117,6 @@ function doSaveHtml(){
                 const stkFmt = stk.toLocaleString('ko-KR', {minimumFractionDigits:1, maximumFractionDigits:1});
                 const stkSpan = stk < 0 ? '' : `<span style="font-size:16px;color:${stk > 0 ? '#080' : '#888'}">(재고 ${stkFmt})</span>`;
                 div.innerHTML = `[${code}] ${name} ${stkSpan}`;
-                div.onmouseover = () => { div.style.background='#000080'; div.style.color='#fff'; };
-                div.onmouseout  = () => { div.style.background=''; div.style.color=''; };
                 div.onmousedown = e => {
                     e.preventDefault();
                     // 트리거 input에 값 채우기 + 패턴으로 쌍 필드 자동 탐색
@@ -14077,6 +14136,7 @@ function doSaveHtml(){
             });
 
             document.body.appendChild(popup);
+            _gHover(popup);
             setTimeout(() => document.addEventListener('click', function h(e) {
                 if (!popup.contains(e.target) && e.target !== inputEl) { removeP('g-item-popup'); document.removeEventListener('click', h); }
             }), 100);
