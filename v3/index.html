@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.64 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.65 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -1371,7 +1371,7 @@
                                         <label style="margin-right:10px"><input type="radio" name="env-sf" id="env-sf-1" value="1" checked> 기본형</label>
                                         <label style="margin-right:10px"><input type="radio" name="env-sf" id="env-sf-2" value="2"> 보관용 2단</label>
                                         <label title="미리 인쇄된 거래명세표 용지(공급자/공급받는자 보관용)에 글자만 찍습니다"><input type="radio" name="env-sf" id="env-sf-3" value="3"> 양식지</label>
-                                        <div style="margin-top:2px;font-size:10px">양식지 위치 보정(mm) 좌우 <input type="number" id="env-sf-offx" step="0.5" value="0" style="width:42px;font-size:10px"> 상하 <input type="number" id="env-sf-offy" step="0.5" value="0" style="width:42px;font-size:10px"></div>
+                                        <div style="margin-top:2px;font-size:10px">양식지 위치 보정(mm) 좌우 <input type="number" id="env-sf-offx" step="0.5" value="0" style="width:42px;font-size:10px"> 상하 <input type="number" id="env-sf-offy" step="0.5" value="0" style="width:42px;font-size:10px"> 아래 장 상하 <input type="number" id="env-sf-offy2" step="0.5" value="0" style="width:42px;font-size:10px" title="아래 장(공급받는자 보관용)만 더 내리기(+)·올리기(-)"></div>
                                         <div style="margin-top:2px"><label style="margin-right:10px"><input type="checkbox" id="env-sf-memo" checked> 비고 출력</label><label><input type="checkbox" id="env-sf-trace"> 이력번호 출력</label></div>
                                     </fieldset>
                                     <fieldset style="border:1px solid #aaa;padding:3px 8px 5px;margin:0;background:#f5f5f5">
@@ -2395,7 +2395,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.64 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.65 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2988,7 +2988,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.64</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.65</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -22043,13 +22043,19 @@ ${body}
             biz:  esc(comp.Co_Business || ''), item: esc(comp.Co_Item || ''), tel: esc(comp.Co_STel || ''),
         };
         // x1~x2, y1~y2 칸 안에 글자 (al: l/c/r, wrap: 두 줄까지)
+        // 요청 204: 매장 실제 출력 사진(동방수산)으로 맞춘 보정 — 실제 용지에 찍힌 글자가 PDF 좌표보다
+        //   세로로 약 9% 늘어나고(1.0896배) 가로로 약 3% 줄어(0.966배) 찍혔고, 아래 장은 용지에서 PDF보다 더 아래에 있었음.
+        //   그래서 PDF 좌표(용지 칸 위치) → 찍을 좌표로 바꿔서 찍음. (사진: 위 장 품목 1~4줄·합계줄, 아래 장 품목 1~4줄로 계산)
+        const SX = 0.966, AX = 3.17, SY = 1.0896, AY1 = -5.0, AY2 = -20.9;
+        const offY2 = parseFloat(cfg.stmt_off_y2) || 0;
+        const PX = v => +((v - AX) / SX).toFixed(2);
         const f = (x1, x2, y1, y2, html, al = 'l', st = '', wrap = false) => html === '' ? '' :
-            `<div class="f" style="left:${x1}mm;top:${y1}mm;width:${(x2 - x1).toFixed(2)}mm;height:${(y2 - y1).toFixed(2)}mm;` +
+            `<div class="f" style="left:${PX(x1)}mm;top:${y1}mm;width:${(PX(x2) - PX(x1)).toFixed(2)}mm;height:${(y2 - y1).toFixed(2)}mm;` +
             `justify-content:${al === 'r' ? 'flex-end' : al === 'c' ? 'center' : 'flex-start'};text-align:${al === 'r' ? 'right' : al === 'c' ? 'center' : 'left'};` +
             (wrap ? 'white-space:normal;line-height:1.15;' : '') + st + `">${wrap ? '<span>' + html + '</span>' : html}</div>`;
 
         const copy = (pageRows, pageNo, oy) => {
-            const Y = v => +(v + oy).toFixed(2);
+            const Y = v => +(oy ? (v + oy - AY2) / SY + offY2 : (v - AY1) / SY).toFixed(2);
             const out = [];
             // 공급받는자
             out.push(f(29, 99.5, Y(19.6), Y(24.6), esc(d.date || ''), 'l', 'font-size:13px'));
@@ -22065,7 +22071,7 @@ ${body}
             out.push(f(162.0, 198.0, Y(34.3), Y(39.1), co.tel, 'c'));
             // 품목 (No·품목·수량·단위·단가·공급가액·세액·합계)
             pageRows.forEach((r, i) => {
-                const y1 = Y(ROW_Y + i * ROW_H), y2 = +(y1 + ROW_H).toFixed(2);
+                const y1 = Y(ROW_Y + i * ROW_H), y2 = Y(ROW_Y + (i + 1) * ROW_H);
                 const qty = window._szNum(r.size) ? r.size : r.qty;
                 const sfx = _stmtSuffix(r, _show, true);
                 out.push(f(15.9, 22.7, y1, y2, String(pageNo * ROWS + i + 1), 'c'));
@@ -23033,6 +23039,7 @@ body{font-family:'맑은 고딕','Malgun Gothic','굴림','Gulim',sans-serif;fon
             stmt_layout:    g('env-sf-3')?.checked ? '3' : g('env-sf-2')?.checked ? '2' : '1',   // 거래명세서 출력양식: 1=기본형, 2=보관용 2단, 3=양식지(요청 201)
             stmt_off_x:     String(parseFloat(g('env-sf-offx')?.value) || 0),   // 양식지 위치 보정 mm (+ 오른쪽)
             stmt_off_y:     String(parseFloat(g('env-sf-offy')?.value) || 0),   // 양식지 위치 보정 mm (+ 아래)
+            stmt_off_y2:    String(parseFloat(g('env-sf-offy2')?.value) || 0),  // 양식지 아래 장만 상하 보정 mm (요청 204)
             stmt_memo:      g('env-sf-memo')?.checked  ? '1' : '0',   // 거래명세서에 비고 출력 (요청 101)
             stmt_trace:     g('env-sf-trace')?.checked ? '1' : '0',   // 거래명세서에 이력번호 출력 (요청 101)
             bal_btn:  g('ext-bal-hide')?.checked ? 'hide' : 'show',   // 매출등록 [잔액수정] 버튼 보임/숨김 (요청 65)
@@ -23147,6 +23154,7 @@ body{font-family:'맑은 고딕','Malgun Gothic','굴림','Gulim',sans-serif;fon
             }
             if (g('env-sf-offx')) g('env-sf-offx').value = parseFloat(s.stmt_off_x) || 0;
             if (g('env-sf-offy')) g('env-sf-offy').value = parseFloat(s.stmt_off_y) || 0;
+            if (g('env-sf-offy2')) g('env-sf-offy2').value = parseFloat(s.stmt_off_y2) || 0;
             if (g('env-sf-memo'))  g('env-sf-memo').checked  = window._stmtShow(s).memo;
             if (g('env-sf-trace')) g('env-sf-trace').checked = window._stmtShow(s).trace;
             // A4 프린터 설정 로드
