@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.59 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.60 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2393,7 +2393,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.59 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.60 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2986,7 +2986,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.59</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.60</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -18256,6 +18256,31 @@ function doSaveHtml(){
             place(true);
             [50, 150, 350, 700, 1200].forEach(t => setTimeout(place, t));
         }
+        // 요청 199: 매출등록에서 신규 거래처 저장 — 코드는 서버의 최신 목록으로 정함
+        //   (예전엔 이 창이 가진 목록으로 정해, 거래처등록에서 방금 만든 거래처와 코드가 겹쳐 'UNIQUE constraint failed: Client.Client_ID')
+        //   같은 구분에 같은 이름이 이미 있으면 새로 만들지 않고 그 거래처를 씀
+        async function _addNewClient(name, gubun) {
+            try { const f = await window.api.clients.list({}); if (Array.isArray(f) && f.length) allClients = f; } catch(_) {}
+            const same = allClients.find(c => String(c.Client_Gubun) === String(gubun) && String(c.Client_Name || '').trim() === name);
+            if (same) return same.Client_ID;
+            let nextId = allClients.reduce((m, c) => Math.max(m, parseInt(c.Client_ID) || 0), 0) + 1;
+            for (let t = 0; ; t++) {
+                try {
+                    await window.api.clients.add({ Client_ID: nextId, Client_Name: name,
+                        Client_Gubun: gubun, Client_sDate: _todayLocal(), Client_PriceType: '이전단가',
+                        Client_Conr:0, Client_DC:0, Client_DCGubun:0, Client_AmtGubun:'', Client_Bir:'', Client_Dis:0, Client_Str1:0 });
+                    break;
+                } catch (e) {   // 그 사이 다른 PC에서 같은 코드를 썼으면 다음 번호로
+                    if (t >= 4 || !/UNIQUE/i.test(String(e?.message || e))) throw e;
+                    nextId++;
+                }
+            }
+            try { allClients = await window.api.clients.list({}); } catch(_) {}
+            if (window._bizCache) window._bizCache.clients = allClients;
+            if (window._bizRefreshClients) await window._bizRefreshClients();
+            return nextId;
+        }
+
         let _clientsReloadAt = 0;
         async function showClientSearch(kwOverride) {
             // 이전 팝업의 외부클릭 감지 리스너가 안 지워진 채 남아있으면(행 선택으로 닫힌 경우 등),
@@ -18322,15 +18347,7 @@ function doSaveHtml(){
                     const ok = await window._bizConfirm(`신규 거래처 "${name}"을(를) ${_newGubunLabel}로 저장할까요?`, { defaultCancel: true });
                     if (!ok) { const _cn = $id('ivn-client-name'); if (_cn) _cn.value = ''; _focusClientName(); return; }   // 신규 등록 취소: 잘못 친 이름 지움
                     try {
-                        const nextId = allClients.reduce((m,c) => Math.max(m, parseInt(c.Client_ID)||0), 0) + 1;
-                        const today = _todayLocal();
-                        await window.api.clients.add({ Client_ID: nextId, Client_Name: name,
-                            Client_Gubun: _newGubun, Client_sDate: today, Client_PriceType: '이전단가',
-                            Client_Conr:0, Client_DC:0, Client_DCGubun:0, Client_AmtGubun:'', Client_Bir:'', Client_Dis:0, Client_Str1:0 });
-                        const fresh = await window.api.clients.list({});
-                        allClients = fresh;
-                        if (window._bizCache) window._bizCache.clients = fresh;
-                        if (window._bizRefreshClients) await window._bizRefreshClients();
+                        const nextId = await _addNewClient(name, _newGubun);
                         await selectClient(nextId);
                         // 기존 거래처 선택과 같이 제품입력(첫 행 제품코드)으로 이동
                         setTimeout(() => _focusAfterClient(), 50);
@@ -20529,24 +20546,12 @@ function doSaveHtml(){
                     return;
                 }
                 // 신규 거래처 → 확인 팝업
-                const _btnGubun = clientGubunByIvn() || '2';
-                const _btnLabel = _btnGubun === '1' ? '매입처' : '매출처';
+                const _btnGubun = clientGubunByIvn() || '1';
+                const _btnLabel = _btnGubun === '0' ? '매입처' : _btnGubun === '1' ? '매출처' : '기타처';
                 const ok = await window._bizConfirm(`신규 거래처 "${name}"을(를) ${_btnLabel}로 저장할까요?`, { defaultCancel: true });
                 if (!ok) { const _cn = $id('ivn-client-name'); if (_cn) _cn.value = ''; _focusClientName(); return; }   // 신규 등록 취소: 잘못 친 이름 지움
                 try {
-                    const nextId = allClients.reduce((m, c) => Math.max(m, parseInt(c.Client_ID)||0), 0) + 1;
-                    const today = _todayLocal();
-                    await window.api.clients.add({
-                        Client_ID: nextId, Client_Name: name,
-                        Client_Gubun: _btnGubun, Client_sDate: today,
-                        Client_PriceType: '이전단가',
-                        Client_Conr: 0, Client_DC: 0, Client_DCGubun: 0,
-                        Client_AmtGubun: '', Client_Bir: '', Client_Dis: 0, Client_Str1: 0,
-                    });
-                    const fresh = await window.api.clients.list({});
-                    allClients = fresh;
-                    if (window._bizCache) window._bizCache.clients = fresh;
-                    if (window._bizRefreshClients) await window._bizRefreshClients();
+                    const nextId = await _addNewClient(name, _btnGubun);
                     await selectClient(nextId);
                     setTimeout(() => _focusAfterClient(), 50);
                 } catch(e) {
@@ -24937,6 +24942,22 @@ ${_taxStdForm('#0000e0', '공급받는자 보관용', isTax)}
         });
     };
     if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+</script>
+<script>
+// 요청 199: 입력기가 전자(전각) 모드면 숫자 4가 '４'로 들어가 제품코드·금액을 못 찾음 → 칸에 들어오는 즉시 보통 글자로
+(function () {
+    const FW = /[\uFF01-\uFF5E\u3000]/;
+    const half = v => v.replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)).replace(/\u3000/g, ' ');
+    const fix = el => {
+        if (!el || !/^(INPUT|TEXTAREA)$/.test(el.tagName) || el.type === 'password' || !FW.test(el.value || '')) return;
+        const a = el.selectionStart, b = el.selectionEnd;
+        el.value = half(el.value);
+        try { el.setSelectionRange(a, b); } catch (_) {}
+        el.dispatchEvent(new Event('input', { bubbles: true }));   // 바뀐 글자로 다시 찾기
+    };
+    document.addEventListener('compositionend', e => setTimeout(() => fix(e.target), 0), true);
+    document.addEventListener('input', e => { if (!e.isComposing && e.isTrusted) fix(e.target); }, true);
 })();
 </script>
 </body>
