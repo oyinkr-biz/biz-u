@@ -122,6 +122,56 @@
 
             panels.forEach((p, i) => { p.style.width = widths[i] + 'px'; });
 
+            // ── 요청 213: 매장 공용 메모 — 서버(자료 DB side_note)에 저장. 이 PC localStorage는 임시 사본 ──
+            const _today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+            const _nid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+            items = items.map(a => (Array.isArray(a) ? a : []).map(x => ({ id: x.id || _nid(), text: String(x.text || ''), done: !!x.done, created: x.created || '', done_at: x.done_at || '' })));
+            const revs = [-1, -1, -1], queues = [[], [], []], busy = [false, false, false];
+            const MIG_KEY = 'biz_side_note_srv_v1_';   // + 번호: 이 PC의 예전 메모를 서버로 옮겼는지
+            function sendOp(i, body) { queues[i].push(body); flushOps(i); }
+            async function flushOps(i) {
+                if (busy[i]) return;
+                busy[i] = true;
+                try {
+                    while (queues[i].length) {
+                        const body = queues[i][0];
+                        const r = await fetch('/api/side-notes/' + i + '/op', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(x => x.json());
+                        if (!r || !r.ok) throw new Error((r && r.error) || '저장 실패');
+                        queues[i].shift();
+                        if (body.op === 'merge') { try { localStorage.setItem(MIG_KEY + i, '1'); } catch(e) {} }
+                        if (!queues[i].length && applyServer(i, r.data.items)) revs[i] = r.data.rev;
+                        markSaved(i);
+                    }
+                } catch(e) {
+                    saveds[i].textContent = '저장 대기 중 (서버 연결 확인)';
+                }
+                busy[i] = false;
+            }
+            // 서버 내용으로 바꿈. 글을 고치는 중이면 나중에(다음 확인 때) — 빈 새 줄 칸에 커서만 있으면 바꾸고 커서 그대로
+            function applyServer(i, srv) {
+                if (!Array.isArray(srv)) return false;
+                if (JSON.stringify(srv) === JSON.stringify(items[i])) return true;
+                const doc = lists[i].ownerDocument, ae = doc && doc.activeElement;
+                const inList = !!ae && lists[i].contains(ae);
+                const onNew = inList && ae.dataset && ae.dataset.newinp === '1' && !ae.value;
+                if (inList && !onNew) return false;
+                items[i] = srv; persistItems(); renderList(i);
+                if (onNew) lists[i].querySelector('[data-newinp="1"]')?.focus();
+                return true;
+            }
+            async function pullNotes() {
+                try {
+                    const r = await fetch('/api/side-notes').then(x => x.json());
+                    if (!r || !r.ok || !Array.isArray(r.data)) return;
+                    for (let i = 0; i < N; i++) {
+                        if (queues[i].length || busy[i]) { flushOps(i); continue; }
+                        const sv = r.data[i] || {};
+                        if (sv.rev !== revs[i] && applyServer(i, sv.items)) revs[i] = sv.rev;
+                    }
+                } catch(e) {}
+            }
+            window._bizPullNotes = pullNotes;
+
             function persistOpen()  { try { localStorage.setItem(OPEN_KEY, JSON.stringify(openState)); } catch(e) {} }
             function persistItems() { try { localStorage.setItem(ITEMS_KEY, JSON.stringify(items)); } catch(e) {} }
             function persistWidth() { try { localStorage.setItem(WIDTH_KEY, JSON.stringify(widths)); } catch(e) {} }
@@ -144,7 +194,8 @@
                     cb.style.cssText = 'margin-top:3px;cursor:pointer;flex-shrink:0';
                     cb.addEventListener('change', () => {
                         item.done = cb.checked;
-                        persistItems(); markSaved(i);
+                        item.done_at = cb.checked ? _today() : '';   // 요청 213: 체크한 날짜
+                        persistItems(); sendOp(i, { op: 'upd', item });
                         renderList(i);
                     });
 
@@ -154,9 +205,14 @@
                     txt.style.cssText = 'flex:1;font-size:12.5px;line-height:1.4;outline:none;word-break:break-word;white-space:pre-wrap;'
                         + (item.done ? 'text-decoration:line-through;color:#999' : 'color:#4a3800');
                     txt.addEventListener('blur', () => {
-                        item.text = txt.textContent.trim();
-                        if (!item.text) { items[i].splice(idx, 1); renderList(i); }
-                        persistItems(); markSaved(i);
+                        const nt = txt.textContent.trim();
+                        if (!nt) {
+                            const k = items[i].indexOf(item); if (k >= 0) items[i].splice(k, 1);
+                            persistItems(); sendOp(i, { op: 'del', item }); renderList(i); return;
+                        }
+                        if (nt === item.text) return;
+                        item.text = nt;
+                        persistItems(); sendOp(i, { op: 'upd', item });
                     });
                     txt.addEventListener('keydown', e => {
                         if (e.key === 'Enter') { e.preventDefault(); txt.blur(); }
@@ -167,11 +223,18 @@
                     del.title = '삭제';
                     del.style.cssText = 'background:none;border:none;color:#a88300;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;flex-shrink:0';
                     del.addEventListener('click', () => {
-                        items[i].splice(idx, 1);
-                        renderList(i); persistItems(); markSaved(i);
+                        const k = items[i].indexOf(item); if (k >= 0) items[i].splice(k, 1);
+                        renderList(i); persistItems(); sendOp(i, { op: 'del', item });
                     });
 
-                    row.appendChild(cb); row.appendChild(txt); row.appendChild(del);
+                    // 요청 213: 쓴 날짜(월/일), 체크했으면 '→ 완료 날짜'
+                    const md = v => v ? String(v).slice(5).replace('-', '/') : '';
+                    const dt = document.createElement('span');
+                    dt.textContent = md(item.created) + (item.done && item.done_at ? (item.created ? ' → ' : '') + md(item.done_at) + ' 완료' : '');
+                    dt.title = (item.created ? '쓴 날짜 ' + item.created : '') + (item.done_at ? '  완료 ' + item.done_at : '');
+                    dt.style.cssText = 'font-size:10px;color:#a8975a;white-space:nowrap;flex-shrink:0;margin-top:3px';
+
+                    row.appendChild(cb); row.appendChild(txt); row.appendChild(dt); row.appendChild(del);
                     box.appendChild(row);
                 });
 
@@ -183,14 +246,16 @@
                 const newInp = document.createElement('input');
                 newInp.type = 'text';
                 newInp.placeholder = '여기에 입력...';
+                newInp.dataset.newinp = '1';
                 newInp.style.cssText = 'flex:1;border:none;background:transparent;outline:none;font-size:12.5px;color:#4a3800;padding:2px 0';
                 newInp.addEventListener('keydown', e => {
                     if (e.key === 'Enter' && newInp.value.trim()) {
                         e.preventDefault();
                         const val = newInp.value.trim();
                         newInp.value = ''; // 먼저 비워둬야 재렌더링으로 사라질 때 blur가 중복 추가 안 함
-                        items[i].push({ text: val, done: false });
-                        persistItems(); markSaved(i);
+                        const it = { id: _nid(), text: val, done: false, created: _today(), done_at: '' };
+                        items[i].push(it);
+                        persistItems(); sendOp(i, { op: 'add', item: it });
                         renderList(i);
                         const inputs = lists[i].querySelectorAll('input[type="text"]');
                         inputs[inputs.length - 1]?.focus();
@@ -198,8 +263,10 @@
                 });
                 newInp.addEventListener('blur', () => {
                     if (newInp.value.trim()) {
-                        items[i].push({ text: newInp.value.trim(), done: false });
-                        persistItems(); markSaved(i);
+                        const it = { id: _nid(), text: newInp.value.trim(), done: false, created: _today(), done_at: '' };
+                        newInp.value = '';
+                        items[i].push(it);
+                        persistItems(); sendOp(i, { op: 'add', item: it });
                         renderList(i);
                     }
                 });
@@ -207,6 +274,13 @@
                 box.appendChild(newRow);
             }
             for (let i = 0; i < N; i++) renderList(i);
+            // 요청 213: 이 PC에 있던 메모는 처음 한 번 서버로 합침(같은 글은 빼고), 그 뒤 5초마다 다른 PC 변경 확인
+            for (let i = 0; i < N; i++) {
+                let done = false; try { done = !!localStorage.getItem(MIG_KEY + i); } catch(e) {}
+                if (!done) { if (items[i].length) sendOp(i, { op: 'merge', items: items[i] }); else { try { localStorage.setItem(MIG_KEY + i, '1'); } catch(e) {} } }
+            }
+            setTimeout(pullNotes, 300);
+            setInterval(pullNotes, 5000);
 
             // 열린 패널들을 번호 순서대로(1이 오른쪽 끝, 큰 번호일수록 안쪽) 빈틈없이 붙여서 배치
             function layout() {
@@ -320,7 +394,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.73 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.74 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2464,7 +2538,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.73 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.74 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -3057,7 +3131,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.73</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.74</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
