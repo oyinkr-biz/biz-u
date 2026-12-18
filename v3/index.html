@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.68 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.69 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -1370,7 +1370,8 @@
                                         <legend style="font-size:10px;padding:0 3px">[ 거래명세서 출력양식 ]</legend>
                                         <label style="margin-right:10px"><input type="radio" name="env-sf" id="env-sf-1" value="1" checked> 기본형</label>
                                         <label style="margin-right:10px"><input type="radio" name="env-sf" id="env-sf-2" value="2"> 보관용 2단</label>
-                                        <label title="미리 인쇄된 거래명세표 용지(공급자/공급받는자 보관용)에 글자만 찍습니다"><input type="radio" name="env-sf" id="env-sf-3" value="3"> 양식지</label>
+                                        <label title="미리 인쇄된 거래명세표 용지(공급자/공급받는자 보관용)에 글자만 찍습니다" style="margin-right:10px"><input type="radio" name="env-sf" id="env-sf-3" value="3"> 양식지</label>
+                                        <label title="빈 A4 종이에 양식지와 같은 모양(선·칸 이름)까지 함께 찍습니다"><input type="radio" name="env-sf" id="env-sf-4" value="4"> 공백지</label>
                                         <div style="margin-top:2px;font-size:10px;white-space:nowrap">양식지 위치 보정(mm) 좌우 <input type="number" id="env-sf-offx" step="0.5" value="0" style="width:42px;font-size:10px"> 상하 <input type="number" id="env-sf-offy" step="0.5" value="0" style="width:42px;font-size:10px"></div>
                                         <div style="margin-top:2px;font-size:10px;white-space:nowrap">아래 장(공급받는자 보관용)만 상하 <input type="number" id="env-sf-offy2" step="0.5" value="0" style="width:42px;font-size:10px" title="아래 장(공급받는자 보관용)만 더 내리기(+)·올리기(-)"></div>
                                         <div style="margin-top:2px"><label style="margin-right:10px"><input type="checkbox" id="env-sf-memo" checked> 비고 출력</label><label><input type="checkbox" id="env-sf-trace"> 이력번호 출력</label></div>
@@ -2396,7 +2397,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.68 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.69 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2989,7 +2990,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.68</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.69</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -22022,7 +22023,7 @@ ${body}
 
     // ── 거래명세표 "양식지" (요청 201): 미리 인쇄된 용지(biz199 양식 「명세서최종안 - 복사본2.pdf」, A4 위·아래 2장, 품목에 합계 칸 있음)에 글자만 찍음 ──
     //    좌표는 그 PDF에서 잰 mm 값. 아래 장은 위 장보다 143.0mm 아래. 품목은 한 장에 17줄(4.994mm 간격). 요청 203에서 이 용지로 바꿈
-    function _buildStatementHtml3(d, comp, cfg = {}) {
+    function _buildStatementHtml3(d, comp, cfg = {}, blank = false) {
         const _show = window._stmtShow(cfg);
         const esc  = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
         const num  = v => parseFloat(String(v||0).replace(/,/g,'')) || 0;
@@ -22030,7 +22031,8 @@ ${body}
         const fmtZ = v => Math.round(num(v)).toLocaleString('ko-KR');
         const ROWS = 17, ROW_H = 4.994, ROW_Y = 44.3, DY = 143.0;
         // 요청 206: 동방수산이 맞춘 보정(좌우 -1, 상하 4, 아래 장 4)을 아래 상수에 넣음 → 그 전에 저장된 보정값(stmt_cal 없음)은 0으로 봄
-        const _calOk = String(cfg.stmt_cal || '') === '2';
+        // 요청 208: blank(공백지) = 빈 종이에 양식 선까지 같이 찍으므로 프린터 보정 없이 PDF 좌표 그대로
+        const _calOk = !blank && String(cfg.stmt_cal || '') === '2';
         const offX = _calOk ? (parseFloat(cfg.stmt_off_x) || 0) : 0, offY = _calOk ? (parseFloat(cfg.stmt_off_y) || 0) : 0;
 
         const rows = (d.rows || []).filter(r => r && r.name);
@@ -22051,7 +22053,7 @@ ${body}
         //   그래서 PDF 좌표(용지 칸 위치) → 찍을 좌표로 바꿔서 찍음. (사진: 위 장 품목 1~4줄·합계줄, 아래 장 품목 1~4줄로 계산)
         //   요청 205: 아래 장 AY2 -20.9 → -16.4. 요청 206: 매장 보정(좌우 -1, 상하 +4, 아래 장 +4)을 넣음
         //   AX 3.17 → 3.17 + 0.966×1 = 4.136,  AY1 -5.0 → -5.0 − 1.0896×4 = -9.358,  AY2 -16.4 → -16.4 − 1.0896×8 = -25.117
-        const SX = 0.966, AX = 4.136, SY = 1.0896, AY1 = -9.358, AY2 = -25.117;
+        const [SX, AX, SY, AY1, AY2] = blank ? [1, 0, 1, 0, 0] : [0.966, 4.136, 1.0896, -9.358, -25.117];
         const offY2 = _calOk ? (parseFloat(cfg.stmt_off_y2) || 0) : 0;
         const PX = v => +((v - AX) / SX).toFixed(2);
         const f = (x1, x2, y1, y2, html, al = 'l', st = '', wrap = false) => html === '' ? '' :
@@ -22100,7 +22102,47 @@ ${body}
             return out.join('');
         };
 
-        const body = pages.map((pr, pi) => `<div class="pg"><div class="in">
+
+        // 요청 208: 공백지 — 양식지(biz199 양식 PDF)와 같은 선·칸 이름을 SVG(mm 단위)로 그림. 위 장 빨강, 아래 장 파랑
+        const formSvg = () => {
+            const one = (oy, clr, band, small1, small2, keep, keepX) => {
+                const L = (x1, y1, x2, y2, w = 0.3) => `<line x1="${x1}" y1="${(y1 + oy).toFixed(2)}" x2="${x2}" y2="${(y2 + oy).toFixed(2)}" stroke="${clr}" stroke-width="${w}"/>`;
+                const T = (x, y, t, sz = 3.2, anc = 'middle', extra = '') => `<text x="${x}" y="${(y + oy).toFixed(2)}" font-size="${sz}" text-anchor="${anc}" fill="${clr}" ${extra}>${t}</text>`;
+                const o = [];
+                [54.4, 74.4, 94.4, 114.4].forEach(y => o.push(`<rect x="15.6" y="${(y + oy).toFixed(2)}" width="182.8" height="10.05" fill="${band}"/>`));
+                o.push(`<rect x="15.55" y="${(9.5 + oy).toFixed(2)}" width="182.8" height="129.85" fill="none" stroke="${clr}" stroke-width="0.7"/>`);
+                o.push(L(100.05, 9.8, 100.05, 39.8, 0.7), L(15.9, 39.45, 198, 39.45, 0.7));
+                o.push(L(15.9, 19.45, 99.7, 19.45));
+                [108.15, 123.35].forEach(x => o.push(L(x, 9.8, x, 39.1)));
+                [153.8, 162.15].forEach(x => o.push(L(x, 9.8, x, 14.5), L(x, 29.5, x, 39.1)));
+                [14.5, 19.45, 29.45, 34.45].forEach(y => o.push(L(108.4, y, 198, y)));
+                o.push(L(15.9, 44.45, 198, 44.45));
+                [22.85, 92.45, 108.15, 127.05, 150.85].forEach(x => o.push(L(x, 39.8, x, 129.4)));
+                [100.05, 174.85].forEach(x => o.push(L(x, 39.8, x, 139.0)));
+                o.push(L(15.9, 129.4, 198, 129.4), L(15.9, 134.4, 162.15, 134.4));
+                [42.55, 68.7, 129.75, 162.15].forEach(x => o.push(L(x, 129.6, x, 139.0)));
+                // 제목
+                [[19.1, '거'], [28.5, '래'], [37.8, '명'], [47.2, '세'], [56.5, '표']].forEach(([x, c]) => o.push(T(x, 17.4, c, 7.4, 'start')));
+                o.push(T(69.6, 17.2, '(', 6.4, 'start'), T(96.1, 17.2, ')', 6.4, 'start'));
+                o.push(T(84.0, 13.3, small1, 3.2, 'middle', 'letter-spacing="0.9"'), T(84.0, 18.3, small2, 3.2, 'middle', 'letter-spacing="1.6"'));
+                o.push(T(16.3, 23.3, '거래일:', 3.2, 'start'), T(16.3, 28.3, '거래처:', 3.2, 'start'), T(16.3, 33.3, '주&#160;&#160;소 :', 3.2, 'start'));
+                o.push(T(104.1, 21.4, '공', 3.4), T(104.1, 25.8, '급', 3.4), T(104.1, 30.1, '자', 3.4));
+                o.push(T(115.8, 13.3, '등록번호'), T(115.8, 18.3, '상&#160;&#160;&#160;&#160;&#160;&#160;호'), T(115.8, 23.3, '사&#160;업&#160;장'), T(115.8, 28.3, '주&#160;&#160;&#160;&#160;&#160;&#160;소'),
+                       T(115.8, 33.3, '업&#160;&#160;&#160;&#160;&#160;&#160;태'), T(115.8, 38.3, '담&#160;&#160;&#160;&#160;&#160;&#160;당'), T(158.0, 13.3, '성명'), T(158.0, 33.3, '종목'), T(158.0, 38.3, '전화'));
+                o.push(T(keepX, 8.4, keep, 3.2));
+                // 품목 머리줄·합계줄
+                [[19.3, 'No.'], [57.6, '품&#160;&#160;&#160;&#160;목'], [96.2, '수량'], [104.1, '단위'], [117.5, '단&#160;&#160;가'], [138.8, '공급가액'], [162.8, '세&#160;&#160;액'], [186.4, '합&#160;&#160;계']]
+                    .forEach(([x, t]) => o.push(T(x, 43.1, t)));
+                [[29.2, '합&#160;&#160;계'], [55.6, '전잔액'], [84.3, '전잔액+합계'], [114.9, '입&#160;&#160;금'], [145.9, '현잔액']].forEach(([x, t]) => o.push(T(x, 133.0, t)));
+                o.push(T(168.5, 135.4, '인수자'));
+                return o.join('');
+            };
+            return `<svg class="frm" viewBox="0 0 210 296" width="210mm" height="296mm" xmlns="http://www.w3.org/2000/svg" font-family="'맑은 고딕','Malgun Gothic',sans-serif" font-weight="normal">` +
+                one(0, '#ff0000', '#fde9d9', '공&#160;급&#160;자', '보&#160;관&#160;용', '(공급자보관용)', 159.7) +
+                `<line x1="15.7" y1="145.9" x2="198" y2="145.9" stroke="#000" stroke-width="0.3" stroke-dasharray="1,0.4"/>` +
+                one(DY, '#4f81bd', '#dbe5f1', '공급받는자', '보&#160;관&#160;용', '(공급받는자보관용)', 157.3) + `</svg>`;
+        };
+        const body = pages.map((pr, pi) => `<div class="pg">${blank ? formSvg() : ''}<div class="in">
 ${copy(pr, pi, 0)}
 ${copy(pr, pi, DY)}
 </div></div>`).join('');
@@ -22117,8 +22159,10 @@ ${copy(pr, pi, DY)}
   .pg:last-child{page-break-after:auto}
   .in{position:absolute;left:${offX}mm;top:${offY}mm;width:210mm;height:296mm}
   .f{position:absolute;display:flex;align-items:center;white-space:nowrap;overflow:hidden;padding:0 1mm}
+  .frm{position:absolute;left:0;top:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   @page{size:A4 portrait;margin:0}
-  @media screen{body{background:#888}.pg{background:#fff;margin:0 auto 8px}.f{outline:1px dotted #c8c8c8}}
+  @media screen{body{background:#888}.pg{background:#fff;margin:0 auto 8px}${blank ? '' : '.f{outline:1px dotted #c8c8c8}'}}
   @media print{button{display:none}}
 </style>
 </head>
@@ -22132,6 +22176,7 @@ ${body}
         // 환경설정 [거래명세서 출력양식] = 보관용 2단 이면 예전 양식으로
         if (String(cfg.stmt_layout || '') === '2') return _buildStatementHtml2(d, comp, cfg);
         if (String(cfg.stmt_layout || '') === '3') return _buildStatementHtml3(d, comp, cfg);
+        if (String(cfg.stmt_layout || '') === '4') return _buildStatementHtml3(d, comp, cfg, true);   // 요청 208: 공백지
         const _show = window._stmtShow(cfg);
         const fmtN = v => { const n = parseInt((v||'').toString().replace(/,/g,'')); return (isNaN(n)||n===0) ? '' : n.toLocaleString('ko-KR'); };
         const esc  = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -23041,7 +23086,7 @@ body{font-family:'맑은 고딕','Malgun Gothic','굴림','Gulim',sans-serif;fon
             trunc_mode:     g('env-trunc-mode')?.value || 'none',
             trunc_unit:     parseInt(g('env-trunc-unit')?.value || 0) || 0,
             dec_places: parseInt(g('env-decimal')?.value ?? 1) || 0,   // 요청 175: 새 이름 (예전 decimal_places는 숨은 칸이라 매장이 고른 값 아님)
-            stmt_layout:    g('env-sf-3')?.checked ? '3' : g('env-sf-2')?.checked ? '2' : '1',   // 거래명세서 출력양식: 1=기본형, 2=보관용 2단, 3=양식지(요청 201)
+            stmt_layout:    g('env-sf-4')?.checked ? '4' : g('env-sf-3')?.checked ? '3' : g('env-sf-2')?.checked ? '2' : '1',   // 거래명세서 출력양식: 1=기본형, 2=보관용 2단, 3=양식지(요청 201)
             stmt_off_x:     String(parseFloat(g('env-sf-offx')?.value) || 0),   // 양식지 위치 보정 mm (+ 오른쪽)
             stmt_off_y:     String(parseFloat(g('env-sf-offy')?.value) || 0),   // 양식지 위치 보정 mm (+ 아래)
             stmt_off_y2:    String(parseFloat(g('env-sf-offy2')?.value) || 0),  // 양식지 아래 장만 상하 보정 mm (요청 204)
@@ -23154,9 +23199,10 @@ body{font-family:'맑은 고딕','Malgun Gothic','굴림','Gulim',sans-serif;fon
             if (g('env-taxdef-1')) g('env-taxdef-1').checked = window._bizTaxDefault === '1';
             if (g('env-taxdef-2')) g('env-taxdef-2').checked = window._bizTaxDefault !== '1';
             if (s.stmt_layout !== undefined) {
-                if (g('env-sf-1')) g('env-sf-1').checked = !['2', '3'].includes(String(s.stmt_layout));
+                if (g('env-sf-1')) g('env-sf-1').checked = !['2', '3', '4'].includes(String(s.stmt_layout));
                 if (g('env-sf-2')) g('env-sf-2').checked = String(s.stmt_layout) === '2';
                 if (g('env-sf-3')) g('env-sf-3').checked = String(s.stmt_layout) === '3';
+                if (g('env-sf-4')) g('env-sf-4').checked = String(s.stmt_layout) === '4';
             }
             const _cal2 = String(s.stmt_cal || '') === '2';   // 요청 206: 예전 기준 보정값은 0으로 보여 줌
             if (g('env-sf-offx')) g('env-sf-offx').value = _cal2 ? (parseFloat(s.stmt_off_x) || 0) : 0;
