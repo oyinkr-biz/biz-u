@@ -260,7 +260,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.60 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.61 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2393,7 +2393,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.60 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.61 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -2986,7 +2986,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.60</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.61</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -20453,11 +20453,46 @@ function doSaveHtml(){
             // 거래처 입력칸: 포커스·클릭 때는 커서만 두고, 글자를 입력하면 맞는 목록 표시
             // (빈칸에서 Enter → 제품 입력으로 / 변경 버튼 → 전체 목록). 이름이 있으면 전체 선택 → 바로 덮어쓰기
             $id('ivn-client-name')?.addEventListener('focus', e => { try { e.target.select(); } catch(_) {} });
+            // 요청 200: 거래처를 고르고 제품을 넣은 뒤 저장 안 한 전표 (1번 프로그램처럼 다른 거래처로 가거나 창을 닫을 때 물어봄)
+            const _unsavedEntry = () => !isExistingEntry && !!currentClientId &&
+                [...($id('excel-grid-body')?.querySelectorAll('.g-code') || [])].some(x => x.value.trim());
+            const _askUnsaved = () => window._bizConfirm('저장되지 않은 내역이 존재합니다.\n저장 후 진행하시겠습니까?');
+            let _askingUnsaved = false;
+            // 창 닫기(X·F10): 예 → 저장하고 닫기 / 아니오 → 저장하지 않고 닫기
+            {
+                const _sw = $id('sales-entry-window'), _cb = _sw?.querySelector('.close-btn');
+                let _closeOk = false;
+                _sw?.addEventListener('click', async e => {
+                    if (!_cb || !_cb.contains(e.target) || _closeOk || !_unsavedEntry()) return;
+                    e.stopImmediatePropagation(); e.preventDefault();
+                    if (_askingUnsaved) return;
+                    _askingUnsaved = true;
+                    let save;
+                    try { save = await _askUnsaved(); } finally { _askingUnsaved = false; }
+                    if (save) {
+                        await saveEntry();
+                        if (_unsavedEntry()) return;   // 저장이 안 됐으면(오류·취소) 창을 닫지 않음
+                    } else {
+                        clearClientInfo(); renderGrid(); clearPayFields(); calcTotals();   // 저장하지 않은 내용은 버림
+                    }
+                    _closeOk = true;
+                    try { _cb.click(); } finally { _closeOk = false; }
+                }, true);
+            }
             // 클릭 → 항상 폼 기본 상태로 초기화 후 팝업
             $id('ivn-client-name')?.addEventListener('click', async (e) => {
                 e.stopPropagation(); // stale document 리스너가 팝업을 즉시 닫는 버그 방지
                 removePopup('write-client-popup');
                 removePopup('seq-popup');
+                // 요청 200: 저장 안 한 전표 → 예: 저장(저장하면 새 전표로 비워지고 거래처 칸) / 아니오: 지금처럼 거래처만 비움
+                if (_unsavedEntry()) {
+                    if (_askingUnsaved) return;
+                    _askingUnsaved = true;
+                    let save;
+                    try { save = await _askUnsaved(); } finally { _askingUnsaved = false; }
+                    if (save) { await saveEntry(); _focusClientName(); return; }
+                    setTimeout(() => _focusClientName(), 0);
+                }
                 if (isExistingEntry) {
                     const _sg = $id('ivn-gubun')?.value;
                     await newEntry(true);
