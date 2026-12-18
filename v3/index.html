@@ -320,7 +320,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.72 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.73 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -424,12 +424,6 @@
                     </ul>
                 </li>
             </ul>
-            <!-- 요청 210: 메모를 따로 뜨는 창으로 (프로그램 화면 밖으로 옮길 수 있음). 오른쪽 노란 탭 대신 여기 버튼 -->
-            <div id="memo-btns" style="margin-left:auto;display:flex;gap:3px;padding-right:8px">
-                <button class="side-note-openwin" data-idx="0" title="메모1 창 열기 (프로그램 밖으로 옮길 수 있음)" style="background:#f0c419;border:1px solid #a88300;border-radius:3px;padding:1px 7px;font-size:12px;font-weight:bold;color:#4a3800;cursor:pointer">📝1</button>
-                <button class="side-note-openwin" data-idx="1" title="메모2 창 열기 (프로그램 밖으로 옮길 수 있음)" style="background:#f0c419;border:1px solid #a88300;border-radius:3px;padding:1px 7px;font-size:12px;font-weight:bold;color:#4a3800;cursor:pointer">📝2</button>
-                <button class="side-note-openwin" data-idx="2" title="메모3 창 열기 (프로그램 밖으로 옮길 수 있음)" style="background:#f0c419;border:1px solid #a88300;border-radius:3px;padding:1px 7px;font-size:12px;font-weight:bold;color:#4a3800;cursor:pointer">📝3</button>
-            </div>
         </nav>
 
         <!-- MDI Desktop Area (Independent from Top Menu) -->
@@ -2452,7 +2446,14 @@
                     </section>
                 </div>
 
-            <div id="mdi-taskbar" class="mdi-taskbar"></div>
+            <div id="mdi-taskbar" class="mdi-taskbar">
+                <!-- 요청 210: 메모를 따로 뜨는 창으로 (프로그램 화면 밖으로 옮길 수 있음). 요청 212: 메뉴줄 → 아래 작업표시줄 오른쪽 끝 (order로 항상 맨 끝) -->
+                <div id="memo-btns" style="margin-left:auto;order:999;display:flex;gap:3px;padding-right:4px">
+                    <button class="side-note-openwin" data-idx="0" title="메모1 창 열기 (프로그램 밖으로 옮길 수 있음)" style="background:#f0c419;border:1px solid #a88300;border-radius:3px;padding:1px 7px;font-size:12px;font-weight:bold;color:#4a3800;cursor:pointer">📝1</button>
+                    <button class="side-note-openwin" data-idx="1" title="메모2 창 열기 (프로그램 밖으로 옮길 수 있음)" style="background:#f0c419;border:1px solid #a88300;border-radius:3px;padding:1px 7px;font-size:12px;font-weight:bold;color:#4a3800;cursor:pointer">📝2</button>
+                    <button class="side-note-openwin" data-idx="2" title="메모3 창 열기 (프로그램 밖으로 옮길 수 있음)" style="background:#f0c419;border:1px solid #a88300;border-radius:3px;padding:1px 7px;font-size:12px;font-weight:bold;color:#4a3800;cursor:pointer">📝3</button>
+                </div>
+            </div>
 
         </main>
     </div>
@@ -2463,7 +2464,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.72 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.73 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -3056,7 +3057,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.72</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.73</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -3358,7 +3359,9 @@
                 const activeContainer = document.getElementById(isSuperAdmin ? 'superadmin-app' : 'main-app');
                 
                 if (!activeTaskbar || !activeContainer) return;
+                const _memoBtns = document.getElementById('memo-btns');   // 요청 212: 메모 버튼은 비우지 않고 다시 붙임
                 activeTaskbar.innerHTML = '';
+                if (_memoBtns && activeTaskbar.id === 'mdi-taskbar') activeTaskbar.appendChild(_memoBtns);
                 
                 const allWindows = activeContainer.querySelectorAll('.child-window');
                 allWindows.forEach(win => {
