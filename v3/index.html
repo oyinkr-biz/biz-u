@@ -398,7 +398,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.79 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.80 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2542,7 +2542,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.79 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.80 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -3135,7 +3135,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.79</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.80</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -6934,6 +6934,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                 const $id = id => document.getElementById(id);
                 let _expenses = [];
                 let _expClients = [];   // 기타처 목록 (이름 → 거래처코드)
+                let _expAccNames = [];  // 지출계정 이름 (요청 203)
                 const _expEsc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
                 let _selIdx   = -1;
                 let _selNo    = null;
@@ -6950,6 +6951,7 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                         if (!expGroup) return;
                         const items = (await window.api.get(`/categories?gubun_code=${expGroup.Gubun_Code}`)) || [];
                         const dl = $id('exp-account-list');
+                        _expAccNames = items.map(r => String(r.Gubun_Name || '').trim()).filter(Boolean);
                         if (!dl) return;
                         dl.innerHTML = items.filter(r => r.Gubun_Name).map(r =>
                             `<option value="${r.Gubun_Name}">`
@@ -7001,6 +7003,71 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
                     const n = parseInt($id('exp-seq').value, 10);
                     if (n >= 1 && n <= _expenses.length) _expGo(n - 1); else _expClearForm();
                 });
+
+                // 요청 203: 거래처·계정과목 — 브라우저 기본 목록(datalist)은 ↑↓가 끝에서 반대쪽으로 넘어가고 Enter로 다음 칸에 안 갔음
+                //   → 직접 만든 목록: 친 글자로 시작하는 것만, 첫 줄이 골라진 채로 뜸, ↑↓는 끝에서 멈춤,
+                //     Enter = 고르고 다음 칸 (거래처 → 계정과목 → 현금금액), 목록이 없으면 그냥 다음 칸, Esc = 닫기
+                function _expAuto(inp, getNames, nextId) {
+                    if (!inp) return;
+                    inp.removeAttribute('list');
+                    let box = null, items = [], k = 0, enterWait = false;
+                    const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+                    const close = () => { box?.remove(); box = null; };
+                    const mark = () => {
+                        if (!box) return;
+                        [...box.children].forEach((d, i) => { d.style.background = i === k ? '#000080' : ''; d.style.color = i === k ? '#fff' : ''; });
+                        box.children[k]?.scrollIntoView({ block: 'nearest' });
+                    };
+                    const draw = () => {
+                        const q = inp.value.trim().toLowerCase();
+                        items = [...new Set(getNames())].filter(n => n.toLowerCase().startsWith(q));
+                        if (!items.length || (items.length === 1 && items[0] === inp.value.trim())) { close(); return; }
+                        if (!box) {
+                            box = document.createElement('div');
+                            box.className = 'exp-auto-list';
+                            document.body.appendChild(box);
+                            box.addEventListener('mousedown', e => {   // 눌러서 고르기 (칸에서 포커스가 빠지지 않게)
+                                e.preventDefault();
+                                const d = e.target.closest('[data-i]'); if (d) pick(+d.dataset.i);
+                            });
+                        }
+                        const r = inp.getBoundingClientRect();
+                        box.style.cssText = `position:fixed;left:${r.left}px;top:${r.bottom + 1}px;min-width:${r.width}px;max-height:240px;overflow-y:auto;`
+                            + 'background:#fff;border:1px solid #000080;z-index:100000;font-size:12px;box-shadow:2px 2px 6px rgba(0,0,0,.35)';
+                        box.innerHTML = items.map((n, i) => `<div data-i="${i}" style="padding:2px 6px;white-space:nowrap;cursor:pointer">${esc(n)}</div>`).join('');
+                        k = 0; mark();
+                    };
+                    const next = () => { const n = $id(nextId); if (n) { n.focus(); n.select?.(); } };
+                    const pick = i => { if (items[i] != null) inp.value = items[i]; close(); next(); };
+                    const enter = () => { if (box && items.length) pick(k); else { close(); next(); } };
+                    inp.addEventListener('input', draw);
+                    inp.addEventListener('click', draw);
+                    inp.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== inp) close(); }, 150));
+                    inp.addEventListener('keydown', e => {
+                        if (e.key === 'Enter' || e.code === 'NumpadEnter') {
+                            e.preventDefault();
+                            e.stopPropagation();   // 창의 'Enter → 바로 아래 칸'(전표번호)이 또 옮기지 않게
+                            if (e.isComposing || e.keyCode === 229) {   // 한글 마지막 글자 조합 중 Enter → 조합이 끝난 뒤 목록을 맞춰 고름
+                                if (enterWait) return;
+                                enterWait = true;
+                                const go = () => { if (!enterWait) return; enterWait = false; if (document.activeElement !== inp) return; draw(); enter(); };
+                                inp.addEventListener('compositionend', () => setTimeout(go, 0), { once: true });
+                                setTimeout(go, 400);
+                                return;
+                            }
+                            enter(); return;
+                        }
+                        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                            e.preventDefault();
+                            if (!box) { draw(); return; }
+                            k = Math.max(0, Math.min(items.length - 1, k + (e.key === 'ArrowDown' ? 1 : -1)));   // 끝에서 멈춤
+                            mark(); return;
+                        }
+                        if (e.key === 'Escape' && box) { e.preventDefault(); e.stopPropagation(); close(); }
+                    });
+                }
+                _expAuto($id('exp-client'), () => _expClients.map(c => (c.Client_Name || '').trim()).filter(Boolean), 'exp-account');
+                _expAuto($id('exp-account'), () => _expAccNames, 'exp-cash');
 
                 $id('exp-new-btn') ?.addEventListener('click', _expClearForm);
                 $id('exp-save-btn')?.addEventListener('click', _expSave);
