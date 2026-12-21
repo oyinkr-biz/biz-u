@@ -90,6 +90,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun 
 .pay-lbl{width:52px;font-size:13px;color:#546e7a;font-weight:600;flex-shrink:0}
 .pay-inp{flex:1;padding:9px 11px;border:1.5px solid #e0e0e0;border-radius:9px;font-size:14px;text-align:right;outline:none;background:#fafafa}
 .pay-inp:focus{border-color:#1565c0;background:#fff}
+.bal-row{display:flex;justify-content:space-between;align-items:center;margin:-2px 0 12px;padding:8px 11px;background:#fff3e0;border:1px solid #ffcc80;border-radius:8px;font-size:13px;color:#5d4037}
+.bal-row b{font-size:15px;color:#e65100}
 .pay-um{flex:1;padding:9px 11px;font-size:14px;text-align:right;color:#e65100;font-weight:700}
 
 /* ── 합계/저장 ── */
@@ -458,6 +460,7 @@ function renderDrafts(pre) {
         </button>
       </div>
     </div>
+    ${d.clientId?`<div class="bal-row"><span>최종 ${pre==='s'?'미수금액':'미지급금액'}</span><b id="db-${d.id}">${d.bal==null?'불러오는 중…':fmt(d.bal)+'원'}</b></div>`:''}
 
     <div class="card-title" style="margin-bottom:8px">품목 내역</div>
     ${d.lines.map((ln,i)=>`
@@ -708,8 +711,15 @@ function selectModal(idx) {
     d.clientId=item.Client_ID;
     d.clientName=item.Client_Name||'';
     d.lastPrices={};
+    d.bal=null;
     const pre=_mPre;
     renderDrafts(pre);
+    // 요청 205: 거래처를 고르면 최종 미수금액(앞으로 날짜 전표까지 모두 반영한 지금 잔액) — PC 전일잔액과 같은 계산
+    const cid=String(item.Client_ID);
+    api('/api/amt/prev-bal?client='+encodeURIComponent(cid)+'&before=2999-12-31')
+      .then(j=>{ if(String(d.clientId)!==cid) return; d.bal=j.ok?(j.data?.balance??0):null;
+        const el=$('db-'+d.id); if(el) el.textContent=d.bal==null?'(불러오지 못함)':fmt(d.bal)+'원'; })
+      .catch(()=>{ const el=$('db-'+d.id); if(el&&String(d.clientId)===cid) el.textContent='(불러오지 못함)'; });
     api('/api/clients/'+encodeURIComponent(item.Client_ID)+'/last-prices?gubun='+(pre==='s'?'1':'2'))
       .then(j=>{ if(String(d.clientId)===String(item.Client_ID)) d.lastPrices=j.data||{}; }).catch(()=>{});
     return;
