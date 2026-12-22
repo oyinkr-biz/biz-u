@@ -483,7 +483,7 @@ function renderDrafts(pre) {
         </div>
         <div>
           <div class="ic-lbl">단가</div>
-          <input type="number" class="ic-inp" value="${ln.price||''}" min="0"
+          <input type="text" inputmode="numeric" data-comma="1" class="ic-inp" value="${ln.price?fmt(ln.price):''}"
             oninput="draftLineVal('${pre}','${d.id}',${i},'price',this.value)">
         </div>
         <div style="grid-column:span 3">
@@ -496,13 +496,13 @@ function renderDrafts(pre) {
 
     <div class="card-title" style="margin-bottom:8px">결제</div>
     <div class="pay-row"><span class="pay-lbl">현금</span>
-      <input type="number" class="pay-inp" value="${d.cash||''}" placeholder="0"
+      <input type="text" inputmode="numeric" data-comma="1" class="pay-inp" value="${parseN(d.cash)?fmt(parseN(d.cash)):''}" placeholder="0"
         oninput="draftSet('${pre}','${d.id}','cash',this.value);draftPayCalc('${pre}','${d.id}')"></div>
     <div class="pay-row"><span class="pay-lbl">통장</span>
-      <input type="number" class="pay-inp" value="${d.bank||''}" placeholder="0"
+      <input type="text" inputmode="numeric" data-comma="1" class="pay-inp" value="${parseN(d.bank)?fmt(parseN(d.bank)):''}" placeholder="0"
         oninput="draftSet('${pre}','${d.id}','bank',this.value);draftPayCalc('${pre}','${d.id}')"></div>
     <div class="pay-row"><span class="pay-lbl">카드</span>
-      <input type="number" class="pay-inp" value="${d.card||''}" placeholder="0"
+      <input type="text" inputmode="numeric" data-comma="1" class="pay-inp" value="${parseN(d.card)?fmt(parseN(d.card)):''}" placeholder="0"
         oninput="draftSet('${pre}','${d.id}','card',this.value);draftPayCalc('${pre}','${d.id}')"></div>
     <div class="pay-row"><span class="pay-lbl">${pre==='s'?'미수':'미지급'}</span>
       <div class="pay-um" id="du-${d.id}">${fmt(um)}</div></div>
@@ -734,6 +734,31 @@ function selectModal(idx) {
     renderDrafts(_mPre);
   }
 }
+
+// 요청 207: 단가·현금·통장·카드는 치는 동안 쉼표(18,000) — 숫자 칸(type=number)은 쉼표를 못 넣어 글자 칸+숫자 자판으로.
+//   캡처 단계에서 먼저 쉼표를 맞추고 커서는 친 숫자 뒤 그대로 → 그다음 칸의 oninput이 값을 읽음(parseN이 쉼표 뺌)
+document.addEventListener('input', e=>{
+  const t=e.target;
+  if(!t.dataset || t.dataset.comma!=='1') return;
+  const v=t.value, pos=t.selectionStart ?? v.length;
+  const neg=/^\s*-/.test(v);
+  const before=v.slice(0,pos).replace(/\D/g,'').length;   // 커서 앞 숫자 개수
+  const dg=v.replace(/\D/g,'').replace(/^0+(?=\d)/,'');
+  const out=(neg?'-':'')+(dg?Number(dg).toLocaleString('ko-KR'):'');
+  if(out===v) return;
+  t.value=out;
+  let p=neg?1:0, n=0;
+  while(p<out.length && n<before){ if(/\d/.test(out[p])) n++; p++; }
+  try{ t.setSelectionRange(p,p); }catch(_){}
+}, true);
+// 쉼표 바로 뒤에서 Backspace(12,|500) / 바로 앞에서 Delete → 쉼표만 지워졌다 다시 붙어 안 지워지던 것: 쉼표를 건너뛰어 숫자를 지움
+document.addEventListener('keydown', e=>{
+  const t=e.target;
+  if(!t.dataset || t.dataset.comma!=='1' || t.selectionStart!==t.selectionEnd) return;
+  const p=t.selectionStart;
+  if(e.key==='Backspace' && t.value[p-1]===',') t.setSelectionRange(p-1,p-1);
+  if(e.key==='Delete' && t.value[p]===',') t.setSelectionRange(p+1,p+1);
+}, true);
 
 // 요청 206: 수량·단가·결제 칸을 누르면 숫자 전체 선택 → 바로 새 숫자를 치면 예전 숫자(18000)가 지워지고 바뀜
 document.addEventListener('focusin', e=>{
