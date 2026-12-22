@@ -735,6 +735,15 @@ function selectModal(idx) {
   }
 }
 
+// 요청 206: 수량·단가·결제 칸을 누르면 숫자 전체 선택 → 바로 새 숫자를 치면 예전 숫자(18000)가 지워지고 바뀜
+document.addEventListener('focusin', e=>{
+  const t=e.target;
+  if(!t.matches || !t.matches('input.ic-inp, input.pay-inp')) return;
+  setTimeout(()=>{ try{ if(document.activeElement===t) t.select(); }catch(_){} }, 0);
+  // 손가락·마우스를 뗄 때 선택이 풀리지 않게 (그 한 번만)
+  t.addEventListener('mouseup', ev=>ev.preventDefault(), {once:true});
+});
+
 // ── 자동 로그인 ──
 (async function(){
   if(TOKEN){
