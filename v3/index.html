@@ -398,7 +398,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.94 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.95 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2543,7 +2543,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.94 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.95 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -3136,7 +3136,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.94</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.95</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -9545,65 +9545,95 @@ ${bodies.join('<div style="page-break-before:always"></div>')}
             }
         };
 
-        // 요청 216: 조회 출력 미리보기를 예전 프로그램처럼 A4 한 쪽씩 보여 주고 화살표로 넘김
-        //   화면에서만 쪽으로 나눠 보여 줌 — 실제 인쇄는 원래 표 그대로(인쇄 쪽 나눔은 프린터가 함)
+        // 요청 216·218·219: 조회 출력 미리보기를 예전 프로그램처럼 A4 한 쪽씩 보여 주고 화살표로 넘김
+        //   한 쪽 최대 35줄(가로 24줄) — 화면 미리보기와 실제 종이 출력이 똑같은 쪽으로 나옴 (요청 219)
+        //   쪽 안쪽 크기 = 종이 인쇄 영역(여백 위 10mm·아래 12mm·좌우 8mm) → 화면에서 본 그대로 찍힘
         window._bizPagerInject = function(html, orient) {
             const land = orient === 'landscape' ? 1 : 0;
             const js = `<script>(function(){
-var LAND=${land};
-function go(){
-  var pg=document.querySelector('.pg'); if(!pg) return;
-  var tb=pg.querySelector('table:not(.head)'), tbs=pg.querySelectorAll('table');
+var BASE=${land}, LAND=BASE, MT=38, MB=46, ML=30;
+var pg, tb, before=[], rowsAll=[];
+function setup(){
+  pg=document.querySelector('.pg'); if(!pg) return false;
+  var tbs=pg.querySelectorAll('table'); tb=null;
   for(var k=0;k<tbs.length;k++){ if(tbs[k].tBodies.length && tbs[k].tBodies[0].rows.length){ tb=tbs[k]; break; } }
-  if(!tb||!tb.tBodies.length) return;
-  var W=LAND?1123:794, H=LAND?794:1123;
-  pg.style.width=W+'px';
-  var cs=getComputedStyle(pg), padT=parseFloat(cs.paddingTop)||0, padB=parseFloat(cs.paddingBottom)||0;
-  var FOOT=26, room=H-padT-padB-FOOT;
-  var before=[]; for(var n=pg.firstChild;n&&n!==tb&&!(n.contains&&n.contains(tb));n=n.nextSibling) before.push(n);
+  if(!tb) tb=pg.querySelector('table');
+  if(!tb||!tb.tBodies.length) return false;
+  for(var n=pg.firstChild;n&&n!==tb&&!(n.contains&&n.contains(tb));n=n.nextSibling) before.push(n);
+  rowsAll=[].slice.call(tb.tBodies[0].rows);
+  var st=document.createElement('style'); st.textContent='@media screen{._vorig{display:none!important}html,body{overflow:hidden!important}} @media print{._vorig,._vnav{display:none!important} ._vpg{display:block!important;zoom:1!important;margin:0!important;padding:0!important;box-shadow:none!important;break-after:page;page-break-after:always} ._vpg:last-child{break-after:auto;page-break-after:auto}}';
+  document.head.appendChild(st);
+  return true;
+}
+var box=null, all=[], N=0, idx=0, lb=null, tot=null, pst=null;
+function build(land){
+  LAND=land?1:0;
+  var W=LAND?1123:794, H=LAND?794:1123, CW=W-2*ML, CH=H-MT-MB, MAXR=LAND?24:35, FOOT=22;
+  if(!pst){ pst=document.createElement('style'); document.head.appendChild(pst); }
+  pst.textContent='@page{size:A4 '+(LAND?'landscape':'portrait')+';margin:10mm 8mm 12mm 8mm} @media print{._vpg{width:'+CW+'px!important;height:'+CH+'px!important}}';
+  // 재기: 인쇄 영역 폭에서 줄 높이
+  pg.classList.remove('_vorig'); var ow=pg.style.width, op=pg.style.padding;
+  pg.style.width=CW+'px'; pg.style.padding='0';
+  // 표가 종이 폭보다 넓으면 그 폭에 맞게 표만 줄임 (글씨 꺾임 없이)
+  tb.style.zoom=''; tb.style.width='auto';
+  var tw=tb.getBoundingClientRect().width; tb.style.width='';
+  if(tw>CW+1) tb.style.zoom=(CW/tw).toFixed(4);
   var preH=0; before.forEach(function(n){ if(n.nodeType===1){ var r=n.getBoundingClientRect(), m=getComputedStyle(n); preH+=r.height+(parseFloat(m.marginTop)||0)+(parseFloat(m.marginBottom)||0); } });
   var thH=tb.tHead?tb.tHead.getBoundingClientRect().height:0;
-  var rows=[].slice.call(tb.tBodies[0].rows), hs=rows.map(function(r){return r.getBoundingClientRect().height;});
-  var pages=[], cur=[], used=preH+thH;
-  for(var i=0;i<rows.length;i++){ if(cur.length && used+hs[i]>room){ pages.push(cur); cur=[]; used=preH+thH; } cur.push(rows[i]); used+=hs[i]; }
+  var hs=rowsAll.map(function(r){return r.getBoundingClientRect().height;});
+  pg.style.width=ow; pg.style.padding=op; pg.classList.add('_vorig');
+  var room=CH-FOOT, pages=[], cur=[], used=preH+thH;
+  for(var i=0;i<rowsAll.length;i++){ if(cur.length && (cur.length>=MAXR || used+hs[i]>room)){ pages.push(cur); cur=[]; used=preH+thH; } cur.push(rowsAll[i]); used+=hs[i]; }
   pages.push(cur);
-  var box=document.createElement('div'); box.id='_vpgs';
+  if(box) box.remove();
+  box=document.createElement('div'); box.id='_vpgs';
   pages.forEach(function(rs,pi){
-    var p=document.createElement('div'); p.className='_vpg'; p.style.cssText='background:#fff;width:'+W+'px;height:'+H+'px;margin:8px auto;padding:'+cs.padding+';box-shadow:0 2px 8px rgba(0,0,0,.25);position:relative;overflow:hidden;box-sizing:border-box;display:none';
+    var p=document.createElement('div'); p.className='_vpg'; p.style.cssText='background:#fff;width:'+W+'px;height:'+H+'px;margin:6px auto;padding:'+MT+'px '+ML+'px '+MB+'px;box-shadow:0 2px 8px rgba(0,0,0,.25);position:relative;overflow:hidden;box-sizing:border-box;display:none';
     before.forEach(function(n){ p.appendChild(n.cloneNode(true)); });
     var t=tb.cloneNode(false); if(tb.tHead) t.appendChild(tb.tHead.cloneNode(true));
     var b=document.createElement('tbody'); rs.forEach(function(r){ b.appendChild(r.cloneNode(true)); }); t.appendChild(b);
     p.appendChild(t);
-    var f=document.createElement('div'); f.style.cssText='position:absolute;right:18px;bottom:8px;font-size:11px;font-weight:bold'; f.textContent=(pi+1)+'  Page'; p.appendChild(f);
+    var f=document.createElement('div'); f.style.cssText='position:absolute;right:0;bottom:0;left:0;text-align:right;font-size:11px;font-weight:bold;padding:0 '+ML+'px 14px'; f.className='_vft'; f.textContent=(pi+1)+'  Page';
+    p.appendChild(f);
     box.appendChild(p);
   });
-  pg.parentNode.insertBefore(box,pg); pg.classList.add('_vorig');
-  var st=document.createElement('style'); st.textContent='@media screen{._vorig{display:none!important}} @media print{#_vpgs,._vnav{display:none!important}}'; document.head.appendChild(st);
-  var all=box.children, N=all.length, idx=0;
+  pg.parentNode.insertBefore(box,pg);
+  all=box.children; N=all.length; idx=Math.min(idx,N-1); if(idx<0) idx=0;
+  for(var q=0;q<N;q++) all[q].style.display='none';
+  all[idx].style.display='block';
+  if(tot) tot.textContent='전체 '+rowsAll.length+'줄 / '+N+'쪽';
+  fit(); show(idx);
+}
+function fit(){
+  if(!N) return;
+  var W=LAND?1123:794, H=LAND?794:1123;
+  var tbar=document.querySelector('.tb'), th=tbar?tbar.getBoundingClientRect().height:0;
+  var z=Math.min((window.innerHeight-th-14)/H,(document.documentElement.clientWidth-16)/W); if(!(z>0)) z=1;
+  for(var q=0;q<N;q++){ all[q].style.zoom=z; }
+}
+function show(i){ if(!N) return; i=Math.max(0,Math.min(N-1,i)); all[idx].style.display='none'; idx=i; all[idx].style.display='block'; if(lb) lb.textContent=(idx+1)+' / '+N; window.scrollTo(0,0); }
+function nav(){
   var bar=document.querySelector('.tb')||document.body;
-  var nav=document.createElement('span'); nav.className='_vnav'; nav.style.cssText='display:inline-flex;gap:3px;align-items:center;margin-left:10px;font-size:12px';
-  function bt(txt,ttl,fn){ var x=document.createElement('button'); x.textContent=txt; x.title=ttl; x.style.cssText='padding:3px 9px;font-size:12px;cursor:pointer;border:2px outset #aaa;background:#f4f4f4;font-family:inherit'; x.onclick=fn; nav.appendChild(x); return x; }
+  var nv=document.createElement('span'); nv.className='_vnav'; nv.style.cssText='display:inline-flex;gap:3px;align-items:center;margin-left:10px;font-size:12px';
+  function bt(txt,ttl,fn){ var x=document.createElement('button'); x.textContent=txt; x.title=ttl; x.style.cssText='padding:3px 9px;font-size:12px;cursor:pointer;border:2px outset #aaa;background:#f4f4f4;font-family:inherit'; x.onclick=fn; nv.appendChild(x); return x; }
   bt('|◀','첫 쪽 (Home)',function(){show(0);}); bt('◀','앞 쪽 (PageUp, ←)',function(){show(idx-1);});
-  var lb=document.createElement('span'); lb.style.cssText='min-width:72px;text-align:center;font-weight:bold'; nav.appendChild(lb);
+  lb=document.createElement('span'); lb.style.cssText='min-width:72px;text-align:center;font-weight:bold'; nv.appendChild(lb);
   bt('▶','다음 쪽 (PageDown, →)',function(){show(idx+1);}); bt('▶|','끝 쪽 (End)',function(){show(N-1);});
-  var tot=document.createElement('span'); tot.style.cssText='margin-left:8px;color:#444'; tot.textContent='전체 '+rows.length+'줄 / '+N+'쪽'; nav.appendChild(tot);
-  bar.appendChild(nav);
-  function show(i){ i=Math.max(0,Math.min(N-1,i)); all[idx].style.display='none'; idx=i; all[idx].style.display='block'; lb.textContent=(idx+1)+' / '+N; window.scrollTo(0,0); }
-  all[0].style.display='block'; show(0);
-  // 요청 218: 한 쪽 전체가 스크롤 없이 창 안에 다 보이게 창 크기에 맞춰 줄임
-  function fit(){
-    var tbar=document.querySelector('.tb'), th=tbar?tbar.getBoundingClientRect().height:0;
-    var z=Math.min((window.innerHeight-th-14)/H,(document.documentElement.clientWidth-16)/W); if(!(z>0)) z=1;
-    for(var q=0;q<N;q++){ all[q].style.zoom=z; all[q].style.margin='6px auto'; }
-  }
-  var st2=document.createElement('style'); st2.textContent='@media screen{html,body{overflow:hidden!important}}'; document.head.appendChild(st2);
-  fit(); window.addEventListener('resize',fit); window._vpgFit=fit;
-  window._vpgShow=show; window._vpgInfo=function(){return {idx:idx,N:N};};
+  tot=document.createElement('span'); tot.style.cssText='margin-left:8px;color:#444'; nv.appendChild(tot);
+  bar.appendChild(nv);
   document.addEventListener('keydown',function(e){
     if(e.key==='PageDown'||e.key==='ArrowRight'){e.preventDefault();show(idx+1);}
     else if(e.key==='PageUp'||e.key==='ArrowLeft'){e.preventDefault();show(idx-1);}
     else if(e.key==='Home'){e.preventDefault();show(0);} else if(e.key==='End'){e.preventDefault();show(N-1);}
   });
+}
+function go(){
+  if(!setup()) return;
+  nav(); build(BASE);
+  window.addEventListener('resize',fit);
+  window._vpgShow=show; window._vpgInfo=function(){return {idx:idx,N:N,land:LAND};}; window._vpgFit=fit;
+  // 가로 인쇄: 가로 쪽으로 다시 나눠 찍고, 끝나면 원래대로
+  window._vpgPrintLand=function(){ idx=0; build(1); setTimeout(function(){ window.print(); if(BASE!==1){ idx=0; build(BASE); } },60); };
 }
 function start(){ try{ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){ requestAnimationFrame(go); }); }catch(e){ go(); } }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
@@ -9659,13 +9689,15 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
   .pg{background:#fff;width:${pgW(eff)};margin:8px auto;padding:14px 16px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
   h2{font-size:14px;text-align:center;margin:0 0 8px;font-weight:bold}
   table{border-collapse:collapse;width:100%;table-layout:auto}
-  th{background:#d4d0c8;font-size:9px;border:1px solid #999;padding:2px 4px;text-align:center;white-space:nowrap}
-  td{border:1px solid #e8e8e8;padding:1px 4px;font-size:9px}
-  @media print{body{background:#fff}.tb{display:none}.pg{width:auto;margin:0;padding:0;box-shadow:none}}
+  th{background:#d4d0c8;font-size:12px;border:1px solid #999;padding:4px 4px;text-align:center;white-space:nowrap}
+  td{border:1px solid #ddd;padding:5px 4px;font-size:12.5px;line-height:1.25;white-space:nowrap}   /* 요청 219: 글씨 크게, 한 쪽 35줄, 줄 꺾임 없이 */
+  h2{font-size:17px}
+  @media print{body{background:#fff}.tb{display:none}.pg{width:auto;margin:0;padding:0;box-shadow:none}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <div class="tb">
   <button onclick="window.print()" style="background:#e0e8f0;font-weight:bold">🖨 인쇄 / PDF 저장 (세로)</button>
-  <button onclick="document.querySelector('.pg').style.width='1123px';window.print()" style="background:#f0ece0">🖨 가로 인쇄</button>
+  <button onclick="if(window._vpgPrintLand){window._vpgPrintLand();}else{document.querySelector('.pg').style.width='1123px';window.print();}" style="background:#f0ece0">🖨 가로 인쇄</button>
   <button onclick="window.close()" style="background:#e8e8e8">✕ 닫기</button>
   <span class="hint">※ 인쇄 대화상자 → PDF로 저장 가능</span>
 </div>
