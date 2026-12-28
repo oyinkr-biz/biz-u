@@ -398,7 +398,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.98 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.5.99 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -1474,8 +1474,9 @@
                                         </div>
                                         <div style="display:flex;align-items:center;gap:4px;margin-bottom:2px"><span style="width:42px;color:#444">포트번호</span><select id="env-thermal-port" class="l-input" style="flex:1"><option>COM 1</option><option>COM 2</option><option>COM 3</option><option>COM 4</option><option>COM 5</option><option>COM 6</option></select></div>
                                         <div style="display:flex;align-items:center;gap:4px;margin-bottom:2px"><span style="width:42px;color:#444">출력장수</span><input id="env-thermal-copies" type="text" class="l-input" style="width:48px" value="1"></div>
-                                        <div style="display:flex;align-items:center;gap:4px;margin-bottom:2px"><span style="width:42px;color:#444">기기설정</span><select id="env-thermal-model" class="l-input" style="flex:1"><option>SRP-350</option><option>SAM4S ELLIX30</option><option>SLK-TS400</option><option>CPP-3100</option><option>LK-T200</option><option>SRP-350(두줄)</option><option>SAM4S ELLIX30(두줄)</option><option>SLK-TS400(두줄)</option><option>CPP-3100(두줄)</option><option>LK-T200(두줄)</option></select></div>
+                                        <div style="display:flex;align-items:center;gap:4px;margin-bottom:2px"><span style="width:42px;color:#444">기기설정</span><select id="env-thermal-model" class="l-input" style="flex:1"><option>SRP-350</option><option>SAM4S ELLIX30</option><option>SLK-TS400</option><option>CPP-3100</option><option>LK-T200</option><option>SRP-350(두줄)</option><option>SAM4S ELLIX30(두줄)</option><option>SLK-TS400(두줄)</option><option>CPP-3100(두줄)</option><option>LK-T200(두줄)</option><option>ZIENT-100</option><option>ZIENT-100(두줄)</option></select></div>
                                         <div style="display:flex;align-items:center;gap:4px;margin-bottom:4px"><span style="width:42px;color:#444">방식설정</span><select id="env-thermal-method" class="l-input" style="flex:1"><option>드라이버 방식</option><option>시리얼 방식</option><option>Sewoo SDK 방식</option></select></div>
+                                        <div style="display:flex;align-items:center;gap:4px;margin-bottom:4px" title="요청 222: 영수증 위·아래가 잘려 나오면 바꿔 보세요. 자동 = 프린터가 자를 위치를 정함(자이언트-100은 6줄). 숫자 = 마지막 글씨 뒤 그만큼 줄을 올리고 그 자리에서 자름 (잘린 글씨가 다음 영수증 위에 붙으면 숫자를 크게)"><span style="width:42px;color:#444">컷 여백</span><select id="env-thermal-cutfeed" class="l-input" style="flex:1"><option value="">자동</option><option value="0">0줄</option><option value="1">1줄</option><option value="2">2줄</option><option value="3">3줄</option><option value="4">4줄</option><option value="5">5줄</option><option value="6">6줄</option><option value="7">7줄</option><option value="8">8줄</option><option value="9">9줄</option><option value="10">10줄</option><option value="12">12줄</option></select></div>
                                         <div style="color:#444;margin-bottom:2px">하단 프린트</div>
                                         <textarea id="env-thermal-footer" class="l-input" style="width:calc(100% - 4px);height:40px;font-size:10px;resize:none;box-sizing:border-box">### 감사합니다. ###</textarea>
                                         <div style="margin-top:4px;display:grid;grid-template-columns:1fr 1fr;row-gap:2px">
@@ -2543,7 +2544,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.98 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.5.99 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -3136,7 +3137,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.98</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.5.99</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -23485,6 +23486,7 @@ body{font-family:'맑은 고딕','Malgun Gothic','굴림','Gulim',sans-serif;fon
             thermal_model:  g('env-thermal-model')?.value  || 'SRP-350(두줄)',
             thermal_lines:  String(g('env-thermal-model')?.value || '(두줄)').includes('두줄') ? 'two' : 'one',   // 영수증 품목 한줄/두줄
             thermal_method: g('env-thermal-method')?.value || '드라이버 방식',
+            thermal_cut_feed: g('env-thermal-cutfeed')?.value ?? '',   // 요청 222: 자르기 전 줄 띄움 ('' = 자동)
             thermal_footer: g('env-thermal-footer') != null ? g('env-thermal-footer').value : '',
             thermal_wt:     chk('env-thermal-wt-on'),
             thermal_seq:    chk('env-thermal-seq-on'),
@@ -23567,6 +23569,7 @@ body{font-family:'맑은 고딕','Malgun Gothic','굴림','Gulim',sans-serif;fon
                 g('env-thermal-model').value = m;
             }
             if (s.thermal_method && g('env-thermal-method')) g('env-thermal-method').value = s.thermal_method;
+            if (g('env-thermal-cutfeed')) g('env-thermal-cutfeed').value = String(s.thermal_cut_feed ?? '');
             if (s.bal_btn) window._applySalesBalSetting?.(s.bal_btn);
             if (s.thermal_footer !== undefined && g('env-thermal-footer')) g('env-thermal-footer').value = s.thermal_footer;
             if (s.thermal_wt !== undefined) {
