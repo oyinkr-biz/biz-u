@@ -398,7 +398,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.6.01 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.6.02 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -1501,6 +1501,15 @@
                                         </div>
                                         <button id="env-a4-save-btn" class="win-btn-classic" style="width:100%;font-weight:bold;font-size:11px">A4 프린터 저장</button>
                                         <div id="env-a4-save-msg" style="font-size:10px;color:#0060a0;text-align:center;height:14px;margin-top:2px"></div>
+                                        <!-- 요청 224: 거래명세서 도장 -->
+                                        <div style="display:flex;align-items:center;gap:4px;margin-top:2px" title="거래명세서 공급자 상호 옆에 찍힐 도장 사진 (흰 바탕은 투명하게 바뀜)">
+                                            <span style="font-size:10px;color:#444;white-space:nowrap">도장</span>
+                                            <span style="width:40px;height:40px;border:1px dashed #aaa;background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto"><img id="env-stamp-prev" alt="" style="max-width:38px;max-height:38px;display:none"><span id="env-stamp-none" style="font-size:9px;color:#aaa">없음</span></span>
+                                            <button id="env-stamp-btn" class="win-btn-classic" style="font-size:10px;padding:1px 6px;white-space:nowrap">도장 등록</button>
+                                            <button id="env-stamp-del" class="win-btn-classic" style="font-size:10px;padding:1px 6px;white-space:nowrap">지우기</button>
+                                            <input type="file" id="env-stamp-file" accept="image/*" style="display:none">
+                                        </div>
+                                        <div id="env-stamp-msg" style="font-size:10px;color:#0060a0;text-align:center;height:13px"></div>
                                     </fieldset>
                                 </div>
                                 <!-- 우측 -->
@@ -2544,7 +2553,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.6.01 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.6.02 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -3137,7 +3146,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.6.01</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.6.02</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -16467,6 +16476,51 @@ function doSaveHtml(){
                 window._saveThermalSettings?.();
             });
 
+            // 요청 224: 거래명세서 도장 등록 — 사진을 줄이고(긴 쪽 260px) 흰 바탕을 투명하게 해서 설정(stmt_stamp)에 저장
+            (function () {
+                const g = id => document.getElementById(id);
+                const msg = (t, bad) => { const m = g('env-stamp-msg'); if (!m) return; m.textContent = t; m.style.color = bad ? '#c00000' : '#0060a0'; setTimeout(() => { m.textContent = ''; }, 2500); };
+                const save = async v => {
+                    try {
+                        const j = await fetch('/api/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ stmt_stamp: v }) }).then(r => r.json());
+                        if (j.ok === false) throw new Error(j.error || '');
+                        window._showStampPrev(v); return true;
+                    } catch (e) { msg('✗ 저장 실패', true); return false; }
+                };
+                g('env-stamp-btn')?.addEventListener('click', () => { const f = g('env-stamp-file'); if (f) { f.value = ''; f.click(); } });
+                g('env-stamp-file')?.addEventListener('change', e => {
+                    const file = e.target.files && e.target.files[0]; if (!file) return;
+                    const rd = new FileReader();
+                    rd.onload = () => {
+                        const im = new Image();
+                        im.onload = async () => {
+                            const k = Math.min(1, 260 / Math.max(im.width, im.height));
+                            const w = Math.max(1, Math.round(im.width * k)), h = Math.max(1, Math.round(im.height * k));
+                            const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+                            const cx = cv.getContext('2d'); cx.drawImage(im, 0, 0, w, h);
+                            try {
+                                const px = cx.getImageData(0, 0, w, h), a = px.data;
+                                for (let i = 0; i < a.length; i += 4) {
+                                    const mn = Math.min(a[i], a[i + 1], a[i + 2]);
+                                    if (mn > 235) a[i + 3] = 0;                                    // 흰 바탕 → 투명
+                                    else if (mn > 200) a[i + 3] = Math.round(a[i + 3] * (235 - mn) / 35);   // 가장자리 부드럽게
+                                }
+                                cx.putImageData(px, 0, 0);
+                            } catch (_) {}
+                            if (await save(cv.toDataURL('image/png'))) msg('✓ 도장이 등록되었습니다.');
+                        };
+                        im.onerror = () => msg('✗ 사진을 열 수 없습니다', true);
+                        im.src = rd.result;
+                    };
+                    rd.readAsDataURL(file);
+                });
+                g('env-stamp-del')?.addEventListener('click', async () => {
+                    if (!g('env-stamp-prev')?.getAttribute('src')) return;
+                    if (window._bizConfirm && !(await window._bizConfirm('등록한 도장을 지울까요?'))) return;
+                    if (await save('')) msg('✓ 도장을 지웠습니다.');
+                });
+            })();
+
             // A4 프린터 새로고침 버튼
             document.getElementById('env-a4-refresh-btn')?.addEventListener('click', () => window._refreshA4Printers?.());
 
@@ -22366,7 +22420,7 @@ function doSaveHtml(){
       <td rowspan="5" style="${L};writing-mode:vertical-lr;letter-spacing:6px;font-weight:bold">공급자</td>
       <td style="${L}">등록번호</td><td style="${V};text-align:center"><b>${co.sno}</b></td><td style="${L}">성명</td><td style="${V};text-align:center"><b>${co.rep}</b></td>
     </tr>
-    <tr><td style="${L}">상 호</td><td style="${V}" colspan="3"><b>${co.name}</b></td></tr>
+    <tr><td style="${L}">상 호</td><td style="${V};position:relative" colspan="3"><b>${co.name}</b>${window._stampImgHtml(cfg, 'right:4px;top:50%;transform:translateY(-50%);width:50px;height:50px')}</td></tr>
     <tr><td style="${L}">사업장주소</td><td style="${V};font-size:11px" colspan="3">${co.addr}</td></tr>
     <tr><td style="${L}">업 태</td><td style="${V};text-align:center">${co.biz}</td><td style="${L}">종목</td><td style="${V};text-align:center">${co.item}</td></tr>
     <tr><td style="${L}">담 당</td><td style="${V}"></td><td style="${L}">전화</td><td style="${V};text-align:center">${co.tel}</td></tr>
@@ -22664,7 +22718,8 @@ ${body}
 
 <!-- 공급자 / 공급받는자: 얇은 테두리, 배경색 없음 -->
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
-  <div style="border:1px solid #bbb;padding:5px 9px">
+  <div style="border:1px solid #bbb;padding:5px 9px;position:relative">
+    ${window._stampImgHtml(cfg, 'right:8px;top:4px;width:58px;height:58px')}
     <div style="font-size:8.5px;color:#888;font-weight:700;letter-spacing:1px;margin-bottom:2px">공급자</div>
     <div style="font-size:12px;font-weight:700;margin-bottom:2px">${compName}</div>
     <div style="font-size:9.5px;color:#444;line-height:1.65">사업자번호: ${compSno}<br>대표: ${compRep}${compTel ? ' &nbsp;|&nbsp; TEL: '+compTel : ''}${addrLine ? '<br>'+addrLine : ''}${bizLine ? '<br>'+bizLine : ''}</div>
@@ -22861,7 +22916,8 @@ ${footer ? `<div style="margin-top:8px;border:1px solid #ccc;padding:5px 10px;fo
           </tr>
         </table>
       </td>
-      <td style="width:45%;vertical-align:top;padding:0">
+      <td style="width:45%;vertical-align:top;padding:0;position:relative">
+        ${window._stampImgHtml(cfg, 'right:4px;top:-4px;width:64px;height:64px')}
         <table style="width:100%;border-collapse:collapse;font-size:10px">
           <tr><td style="border-bottom:1px solid #d0d0e0;border-right:1px solid #d0d0e0;text-align:center;color:${ac};font-weight:bold;padding:1px 3px;width:52px">등록번호</td>
               <td style="border-bottom:1px solid #d0d0e0;border-right:1px solid #d0d0e0;padding:1px 4px">${compSno}</td>
@@ -23548,11 +23604,24 @@ body{font-family:'맑은 고딕','Malgun Gothic','굴림','Gulim',sans-serif;fon
         }
     };
 
+    // 요청 224: 거래명세서 도장 — 환경설정 미리보기 / 명세서에 넣을 <img>
+    window._showStampPrev = function (v) {
+        const im = document.getElementById('env-stamp-prev'), no = document.getElementById('env-stamp-none');
+        if (!im) return;
+        if (v) { im.src = v; im.style.display = ''; if (no) no.style.display = 'none'; }
+        else { im.removeAttribute('src'); im.style.display = 'none'; if (no) no.style.display = ''; }
+    };
+    window._stampImgHtml = function (cfg, css) {
+        const v = String((cfg || {}).stmt_stamp || '');
+        if (!/^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) return '';
+        return `<img src="${v}" alt="" style="position:absolute;object-fit:contain;pointer-events:none;mix-blend-mode:multiply;${css || ''}">`;
+    };
     window._loadThermalSettings = async function() {
         try {
             const j = await fetch('/api/settings').then(r => r.json());
             const s = j.data || {};
             const g = id => document.getElementById(id);
+            window._showStampPrev(s.stmt_stamp || '');
             if (s.thermal_auto !== undefined) {
                 const autoEl = g('env-thermal-auto');
                 const manEl  = g('env-thermal-manual');
