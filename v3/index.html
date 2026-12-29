@@ -398,7 +398,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.6.06 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.6.07 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2553,7 +2553,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.6.06 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.6.07 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -3146,7 +3146,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.6.06</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.6.07</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -22414,6 +22414,25 @@ function doSaveHtml(){
             return;
         }
 
+        // 요청 228: 공백지 → 'PDF 저장 (숫자 수정 가능)' 버튼 (수량·단가·금액 칸이 PDF 입력 칸)
+        const _spec = String(stmtSettings.stmt_layout || '') === '4' ? window._stmtLastSpec : null;
+        const _pdfBtn = _spec ? `<button id="_pdfsave" onclick="__savePdf(this)" title="수량·단가·공급가액·세액·합계 칸을 PDF에서 바로 고칠 수 있는 PDF로 저장" style="padding:5px 16px;font-size:13px;cursor:pointer;background:#006400;color:#fff;border:2px solid;border-color:#66cc66 #003300 #003300 #66cc66;font-family:inherit;margin-right:8px">📄 PDF 저장 (숫자 수정 가능)</button>` : '';
+        const _pdfScript = _spec ? `<script>
+window.__stmtSpec = ${JSON.stringify(_spec).replace(/</g, '\\u003c')};
+window.__build = ${window._stmtPdfBuild.toString()};
+async function __savePdf(btn) {
+  const t = btn.textContent; btn.disabled = true; btn.textContent = 'PDF 만드는 중...';
+  try {
+    const bytes = await window.__build(window.__stmtSpec);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+    a.download = window.__stmtSpec.name || '거래명세서.pdf';
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 60000);
+    btn.textContent = '✓ 저장 창이 열립니다';
+  } catch (e) { alert('PDF 만들기 실패: ' + (e && e.message || e)); btn.textContent = t; }
+  setTimeout(() => { btn.textContent = t; btn.disabled = false; }, 3000);
+}
+<\/script>` : '';
         // 미리보기 팝업에 최종 HTML 출력
         const previewHtml = html
             .replace('@media print{button{display:none}}',
@@ -22421,8 +22440,8 @@ function doSaveHtml(){
             .replace('<body>', `<body>
 <div id="_pbar" style="text-align:center;padding:7px;background:#d4d0c8;border-bottom:2px solid #808080;margin-bottom:6px;font-family:'맑은 고딕',sans-serif">
   <button onclick="this.textContent='인쇄중...';this.disabled=true;window.print();window.close()" style="padding:5px 22px;font-size:13px;cursor:pointer;background:#000080;color:#fff;border:2px solid;border-color:#6666ff #000044 #000044 #6666ff;font-family:inherit;margin-right:8px">🖨️ 인쇄</button>
-  <button onclick="window.close()" style="padding:5px 16px;font-size:13px;cursor:pointer;background:#d4d0c8;border:2px solid;border-color:#fff #808080 #808080 #fff;font-family:inherit">닫기</button>
-</div>`);
+  ${_pdfBtn}<button onclick="window.close()" style="padding:5px 16px;font-size:13px;cursor:pointer;background:#d4d0c8;border:2px solid;border-color:#fff #808080 #808080 #fff;font-family:inherit">닫기</button>
+</div>${_pdfScript}`);
         if (pw) {
             pw.document.open();
             pw.document.write(previewHtml);
@@ -22605,11 +22624,14 @@ ${body}
         const [SX, AX, SY, AY1, AY2] = blank ? [1, 0, 1, 0, 0] : [0.966, 4.936, 1.0896, -8.358, -25.117];
         const offY2 = _calOk ? (parseFloat(cfg.stmt_off_y2) || 0) : 0;
         const PX = v => +((v - AX) / SX).toFixed(2);
-        const f = (x1, x2, y1, y2, html, al = 'l', st = '', wrap = false) => html === '' ? '' :
+        // 요청 228: 공백지 'PDF 저장(숫자 수정)'용으로 찍는 칸을 모두 기록 (ox=PDF 좌표 x1 → 숫자 칸 구분)
+        let _rec = null;
+        const _recF = (x1, x2, y1, y2, html, al, st, wrap) => { if (_rec) _rec.push({ ox: x1, x: PX(x1), w: +(PX(x2) - PX(x1)).toFixed(2), y: y1, h: +(y2 - y1).toFixed(2), html: String(html ?? ''), al, st, wrap }); };
+        const f = (x1, x2, y1, y2, html, al = 'l', st = '', wrap = false) => (_recF(x1, x2, y1, y2, html, al, st, wrap), html === '' ? '' :
             `<div class="f" style="left:${PX(x1)}mm;top:${y1}mm;width:${(PX(x2) - PX(x1)).toFixed(2)}mm;height:${(y2 - y1).toFixed(2)}mm;` +
             `justify-content:${al === 'r' ? 'flex-end' : al === 'c' ? 'center' : 'flex-start'};text-align:${al === 'r' ? 'right' : al === 'c' ? 'center' : 'left'};` +
             (al === 'r' ? 'padding-right:1.6mm;' : '') +   // 요청 209: 오른쪽 맞춤 숫자가 칸 선에 붙지 않게
-            (wrap ? 'white-space:normal;line-height:1.15;' : '') + st + `">${wrap ? '<span>' + html + '</span>' : html}</div>`;
+            (wrap ? 'white-space:normal;line-height:1.15;' : '') + st + `">${wrap ? '<span>' + html + '</span>' : html}</div>`);
 
         const copy = (pageRows, pageNo, oy) => {
             const Y = v => +(oy ? (v + oy - AY2) / SY + offY2 : (v - AY1) / SY).toFixed(2);
@@ -22623,6 +22645,7 @@ ${body}
             out.push(f(162.0, 198.0, Y(9.8), Y(14.3), co.rep, 'c'));
             // 요청 224: 도장 — 성명 칸 오른쪽에 겹쳐 (칸 밖으로 넘쳐도 다 보이게 따로 띄움)
             out.push(window._stampImgHtml(cfg, `left:${PX(182.5)}mm;top:${Y(6.2)}mm;width:15mm;height:15mm;z-index:3`));
+            if (_rec) _rec.push({ stamp: 1, x: PX(182.5), y: Y(6.2), w: 15, h: 15 });
             out.push(f(123.2, 198.0, Y(14.3), Y(19.3), co.name, 'l', 'font-weight:bold'));
             out.push(f(123.2, 198.0, Y(19.3), Y(29.3), co.addr, 'l', 'font-size:11px', true));
             out.push(f(123.2, 153.6, Y(29.3), Y(34.3), co.biz, 'c', 'font-size:11px'));
@@ -22707,10 +22730,19 @@ ${body}
             _frm = window._stmtFormPng && window._stmtFormPngKey === svgStr.length
                 ? bands + '<div class="frm frmbg"></div>' : svgStr;   // 그림은 <style>에 한 번만 (쪽이 많아도 크기 그대로)
         }
-        const body = pages.map((pr, pi) => `<div class="pg">${_frm}<div class="in">
+        const _recPages = [];
+        const body = pages.map((pr, pi) => { _rec = _recPages[pi] = []; return `<div class="pg">${_frm}<div class="in">
 ${copy(pr, pi, 0)}
 ${copy(pr, pi, DY)}
-</div></div>`).join('');
+</div></div>`; }).join('');
+        _rec = null;
+        // 요청 228: 공백지면 'PDF 저장(숫자 수정)'에 쓸 내용을 남겨 둠 (미리보기 창 버튼이 씀)
+        window._stmtLastSpec = blank && window._stmtFormPng ? {
+            name: `거래명세서_${String(d.clientName || '').replace(/[\\/:*?"<>|]/g, '')}_${String(d.date || '').replace(/[^0-9-]/g, '')}.pdf`,
+            form: window._stmtFormPng, stamp: String(cfg.stmt_stamp || ''), DY,
+            bands: [[0, '#fde9d9'], [DY, '#dbe5f1']].flatMap(([oy, c]) => [54.4, 74.4, 94.4, 114.4].map(y => ({ x: 15.6, y: +(y + oy).toFixed(2), w: 182.8, h: 10.05, c }))),
+            pages: _recPages,
+        } : null;
 
         return `<!DOCTYPE html>
 <html lang="ko">
@@ -22738,6 +22770,104 @@ ${body}
 </html>`;
     }
 
+    // 요청 228: 공백지 거래명세서 → 숫자(수량·단가·공급가액·세액·합계·아래 합계/잔액) 칸만 PDF 입력 칸(양식 필드)으로 만든 PDF
+    //   양식·이름 글씨는 그림(250dpi)으로 깔고, 숫자 칸은 알PDF·어도비·휴대폰 PDF 앱에서 눌러 고칠 수 있음.
+    //   ★ 미리보기 창에 이 함수 글자 그대로 넣어 씀 → 바깥 변수·함수 쓰면 안 됨
+    window._stmtPdfBuild = async function (spec) {
+        const MM = 2067 / 210, W = 2067, H = 2914;                 // 그림 250dpi
+        const PT = 72 / 25.4, PW = 595.28, PH = 841.89;            // A4 (pt)
+        const loadImg = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+        const form = await loadImg(spec.form);
+        const stamp = spec.stamp ? await loadImg(spec.stamp).catch(() => null) : null;
+        const plain = h => { const t = document.createElement('div'); t.innerHTML = String(h || '').replace(/<span[^>]*margin-left:auto[^>]*>/g, '\u0001'); return t.textContent.replace(/\u00a0/g, ' '); };
+        const NUMX = [92.3, 108.0, 126.9, 150.7, 174.7];            // 품목 줄: 수량·단가·공급가액·세액·합계
+        const SUMX = [15.9, 42.4, 68.6, 99.9, 129.6];               // 아래 줄: 합계·전잔액·전잔액+합계·입금·현잔액
+        const isNum = (it, rowYs) => !it.stamp && ((NUMX.includes(it.ox) && rowYs.has(it.y)) || (SUMX.includes(it.ox) && it.isSum));
+        // Helvetica-Bold 글자 폭(1/1000) — 입력 칸 겉모양 만들 때 오른쪽 맞춤 계산
+        const HW = c => '0123456789'.includes(c) ? 556 : (c === ',' || c === '.' || c === ' ') ? 278 : c === '-' ? 333 : 556;
+        const esc = t => String(t).replace(/[\\()]/g, m => '\\' + m).replace(/[^\x20-\x7e]/g, '');
+        const enc = new TextEncoder();
+        const chunks = []; let len = 0; const offs = [];
+        const put = x => { const b = typeof x === 'string' ? enc.encode(x) : x; chunks.push(b); len += b.length; };
+        let nObj = 0; const newObj = () => ++nObj;
+        const objs = {};   // id → [header string, binary?, tail]
+        const CAT = newObj(), PAGES = newObj(), FONT = newObj();
+        const pageIds = [], fieldIds = [];
+        let fno = 0;
+        for (let pi = 0; pi < spec.pages.length; pi++) {
+            const items = spec.pages[pi];
+            // 품목 줄 y(번호 칸 15.9가 찍힌 줄)와 합계 줄(번호 칸 아닌 15.9 중 금액 줄) 구분
+            const rowYs = new Set(items.filter(it => it.ox === 15.9 && /^\d+$/.test(plain(it.html).trim()) && it.al === 'c' && /padding:0 0.8mm/.test(it.st || '')).map(it => it.y));
+            items.forEach(it => { if (SUMX.includes(it.ox) && /font-size:13px;font-weight:bold/.test(it.st || '') && it.w < 40) it.isSum = 1; });   // 하단 문구(넓은 칸)는 빼고
+            const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+            const cx = cv.getContext('2d');
+            cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H);
+            spec.bands.forEach(b => { cx.fillStyle = b.c; cx.fillRect(b.x * MM, b.y * MM, b.w * MM, b.h * MM); });
+            cx.drawImage(form, 0, 0, W, H);
+            const fields = [];
+            items.forEach(it => {
+                if (it.stamp) { if (stamp) cx.drawImage(stamp, it.x * MM, it.y * MM, it.w * MM, it.h * MM); return; }
+                const st = it.st || '';
+                const fs = parseFloat((st.match(/font-size:([\d.]+)px/) || [])[1]) || 12.5;
+                const bold = /font-weight:bold/.test(st);
+                if (isNum(it, rowYs)) { fields.push({ ...it, t: plain(it.html).trim(), fs }); return; }
+                const txt = plain(it.html); if (!txt.trim()) return;
+                cx.fillStyle = '#000';
+                cx.font = `${bold ? 700 : 600} ${fs * 0.2646 * MM}px 'Malgun Gothic','맑은 고딕',sans-serif`;
+                cx.textBaseline = 'middle';
+                const pad = 1 * MM, x0 = it.x * MM, w = it.w * MM;
+                const [main, sfx] = txt.split('\u0001');
+                const draw = (t, yy) => {
+                    if (it.al === 'r') { cx.textAlign = 'right'; cx.fillText(t, x0 + w - 1.6 * MM, yy); }
+                    else if (it.al === 'c') { cx.textAlign = 'center'; cx.fillText(t, x0 + w / 2, yy); }
+                    else { cx.textAlign = 'left'; cx.fillText(t, x0 + pad, yy); }
+                };
+                cx.save(); cx.beginPath(); cx.rect(x0, it.y * MM, w, it.h * MM); cx.clip();
+                if (it.wrap) {   // 두 줄까지 (주소)
+                    const lines = []; let cur = '';
+                    for (const ch of main) { if (cx.measureText(cur + ch).width > w - 2 * pad && cur) { lines.push(cur); cur = ch; } else cur += ch; }
+                    if (cur) lines.push(cur);
+                    const lh = fs * 0.2646 * MM * 1.15;
+                    lines.slice(0, 2).forEach((l, i) => draw(l, it.y * MM + 0.6 * MM + lh * (i + 0.5)));
+                } else draw(main, (it.y + it.h / 2) * MM);
+                if (sfx) { cx.textAlign = 'right'; cx.fillText(sfx, x0 + w - pad, (it.y + it.h / 2) * MM); }
+                cx.restore();
+            });
+            const jpg = cv.toDataURL('image/jpeg', 0.92);
+            const bin = Uint8Array.from(atob(jpg.split(',')[1]), c => c.charCodeAt(0));
+            const IMG = newObj(), CON = newObj(), PG = newObj();
+            pageIds.push(PG);
+            objs[IMG] = [`<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${bin.length}>>\nstream\n`, bin, '\nendstream'];
+            const ih = (296 * PT).toFixed(2);
+            const cs = `q ${PW} 0 0 ${ih} 0 ${(PH - 296 * PT).toFixed(2)} cm /Im0 Do Q`;
+            objs[CON] = [`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`];
+            const annots = [];
+            fields.forEach(fd => {
+                const id = newObj(), ap = newObj();
+                const x1 = fd.x * PT, x2 = (fd.x + fd.w) * PT, y2 = PH - fd.y * PT, y1 = PH - (fd.y + fd.h) * PT;
+                const bw = +(x2 - x1).toFixed(2), bh = +(y2 - y1).toFixed(2);
+                const size = +(Math.max(fd.fs, 12.5) * 0.75).toFixed(1);   // 인쇄본과 비슷한 크기 (수량 11.5px도 12.5px로)
+                const tw = [...fd.t].reduce((s, c) => s + HW(c), 0) / 1000 * size;
+                const q = fd.al === 'r' ? 2 : fd.al === 'c' ? 1 : 0;
+                const tx = q === 2 ? bw - tw - 1.6 * PT : q === 1 ? (bw - tw) / 2 : 1 * PT;
+                const apS = `/Tx BMC q BT /HeBo ${size} Tf 0 g ${tx.toFixed(2)} ${((bh - size * 0.72) / 2).toFixed(2)} Td (${esc(fd.t)}) Tj ET Q EMC`;
+                objs[ap] = [`<</Type/XObject/Subtype/Form/BBox[0 0 ${bw} ${bh}]/Resources<</Font<</HeBo ${FONT} 0 R>>>>/Length ${apS.length}>>\nstream\n${apS}\nendstream`];
+                objs[id] = [`<</Type/Annot/Subtype/Widget/FT/Tx/T(n${++fno})/V(${esc(fd.t)})/DA(/HeBo ${size} Tf 0 g)/Q ${q}/F 4/Rect[${x1.toFixed(2)} ${y1.toFixed(2)} ${x2.toFixed(2)} ${y2.toFixed(2)}]/P ${PG} 0 R/MK<<>>/AP<</N ${ap} 0 R>>>>`];
+                annots.push(id); fieldIds.push(id);
+            });
+            objs[PG] = [`<</Type/Page/Parent ${PAGES} 0 R/MediaBox[0 0 ${PW} ${PH}]/Resources<</XObject<</Im0 ${IMG} 0 R>>>>/Contents ${CON} 0 R/Annots[${annots.map(a => a + ' 0 R').join(' ')}]>>`];
+        }
+        objs[CAT] = [`<</Type/Catalog/Pages ${PAGES} 0 R/AcroForm<</Fields[${fieldIds.map(a => a + ' 0 R').join(' ')}]/NeedAppearances true/DR<</Font<</HeBo ${FONT} 0 R>>>>/DA(/HeBo 10 Tf 0 g)>>>>`];
+        objs[PAGES] = [`<</Type/Pages/Kids[${pageIds.map(a => a + ' 0 R').join(' ')}]/Count ${pageIds.length}>>`];
+        objs[FONT] = ['<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'];
+        put('%PDF-1.4\n'); put(new Uint8Array([37, 226, 227, 207, 211, 10]));
+        for (let i = 1; i <= nObj; i++) { offs[i] = len; put(`${i} 0 obj\n`); objs[i].forEach(put); put('\nendobj\n'); }
+        const xref = len;
+        put(`xref\n0 ${nObj + 1}\n0000000000 65535 f \n` + offs.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join(''));
+        put(`trailer\n<</Size ${nObj + 1}/Root ${CAT} 0 R>>\nstartxref\n${xref}\n%%EOF\n`);
+        const out = new Uint8Array(len); let o = 0; chunks.forEach(c => { out.set(c, o); o += c.length; });
+        return out;
+    };
     // 요청 227: 공백지 양식 그림(PNG, 250dpi)을 미리 만들어 둠 — 프로그램 켤 때 한 번
     window._prepStmtFormPng = async function () {
         try {
