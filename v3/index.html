@@ -398,7 +398,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.6.04 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.6.05 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2553,7 +2553,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.6.04 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.6.05 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -3146,7 +3146,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.6.04</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.6.05</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -22694,7 +22694,16 @@ ${body}
                 `<line x1="15.7" y1="145.9" x2="198" y2="145.9" stroke="#000" stroke-width="0.3" stroke-dasharray="1,0.4"/>` +
                 one(DY, '#4f81bd', '#dbe5f1', '공급받는자', '보&#160;관&#160;용', '(공급받는자보관용)', 157.3) + `</svg>`;
         };
-        const body = pages.map((pr, pi) => `<div class="pg">${blank ? formSvg() : ''}<div class="in">
+        // 요청 227: 공백지 양식(선·칸 이름)은 그림 한 장으로 — PDF로 저장하면 1번 프로그램처럼 값만 글자라 PDF 편집기에서 값만 고쳐짐
+        //   (그림은 _prepStmtFormPng가 미리 만들어 둠. 아직 없으면 예전처럼 선·글자 그대로)
+        let _frm = '';
+        if (blank) {
+            const svgStr = formSvg();
+            window._stmtFormSvgStr = svgStr;
+            _frm = window._stmtFormPng && window._stmtFormPngKey === svgStr.length
+                ? '<div class="frm frmbg"></div>' : svgStr;   // 그림은 <style>에 한 번만 (쪽이 많아도 크기 그대로)
+        }
+        const body = pages.map((pr, pi) => `<div class="pg">${_frm}<div class="in">
 ${copy(pr, pi, 0)}
 ${copy(pr, pi, DY)}
 </div></div>`).join('');
@@ -22712,6 +22721,7 @@ ${copy(pr, pi, DY)}
   .in{position:absolute;left:${offX}mm;top:${offY}mm;width:210mm;height:296mm}
   .f{position:absolute;display:flex;align-items:center;white-space:nowrap;overflow:hidden;padding:0 1mm}
   .frm{position:absolute;left:0;top:0}
+  ${blank && _frm.includes('frmbg') ? `.frmbg{width:210mm;height:296mm;background:url(${window._stmtFormPng}) no-repeat 0 0/210mm 296mm}` : ''}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   @page{size:A4 portrait;margin:0}
   @media screen{body{background:#888}.pg{background:#fff;margin:0 auto 8px}${blank ? '' : '.f{outline:1px dotted #c8c8c8}'}}
@@ -22723,6 +22733,22 @@ ${body}
 </body>
 </html>`;
     }
+
+    // 요청 227: 공백지 양식 그림(PNG, 250dpi)을 미리 만들어 둠 — 프로그램 켤 때 한 번
+    window._prepStmtFormPng = async function () {
+        try {
+            if (!window._stmtFormSvgStr) _buildStatementHtml3({ rows: [] }, {}, {}, true);
+            const svg = window._stmtFormSvgStr; if (!svg) return false;
+            const W = 2067, H = 2914;   // 210×296mm @ 250dpi
+            const src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', `<svg width="${W}" height="${H}" `).replace(/ width="210mm" height="296mm"/, ''));
+            const im = new Image(); im.src = src; await im.decode();
+            const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+            const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H); cx.drawImage(im, 0, 0, W, H);
+            window._stmtFormPng = cv.toDataURL('image/png'); window._stmtFormPngKey = svg.length;
+            return true;
+        } catch (e) { console.warn('공백지 양식 그림 실패', e); return false; }
+    };
+    setTimeout(() => { window._prepStmtFormPng?.(); }, 4000);
 
     function _buildStatementHtml(d, comp, cfg = {}) {
         // 환경설정 [거래명세서 출력양식] = 보관용 2단 이면 예전 양식으로
