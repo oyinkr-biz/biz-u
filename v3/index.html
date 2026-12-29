@@ -398,7 +398,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.6.08 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.6.09 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2553,7 +2553,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.6.08 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.6.09 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -3146,7 +3146,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.6.08</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.6.09</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -22582,7 +22582,8 @@ ${body}
         const num  = v => parseFloat(String(v||0).replace(/,/g,'')) || 0;
         const fmtN = v => { const n = Math.round(num(v)); return n ? n.toLocaleString('ko-KR') : ''; };
         const fmtZ = v => Math.round(num(v)).toLocaleString('ko-KR');
-        const ROWS = 17, ROW_H = 4.994, ROW_Y = 44.3, DY = 143.0;
+        // 요청 230: 공백지는 1번 프로그램처럼 품목 16줄 + 맨 아래 줄에 그 쪽 합계 (양식지는 17줄 그대로)
+        const ROWS = blank ? 16 : 17, ROW_H = 4.994, ROW_Y = 44.3, DY = 143.0;
         // 요청 206: 동방수산이 맞춘 보정(좌우 -1, 상하 4, 아래 장 4)을 아래 상수에 넣음 → 그 전에 저장된 보정값(stmt_cal 없음)은 0으로 봄
         // 요청 208: blank(공백지) = 빈 종이에 양식 선까지 같이 찍으므로 프린터 보정 없이 PDF 좌표 그대로
         const _calOk = !blank && String(cfg.stmt_cal || '') === '2';
@@ -22647,6 +22648,17 @@ ${body}
                 out.push(f(150.7, 174.7, y1, y2, fmtN(r.vat), 'r'));
                 out.push(f(174.7, 198.0, y1, y2, fmtN(r.amt), 'r'));
             });
+            // 요청 230: 공백지 — 품목 칸 맨 아래 줄(17번째)에 이 쪽 수량·공급가액·세액·합계 합
+            if (blank) {
+                const y1 = Y(ROW_Y + 16 * ROW_H), y2 = Y(ROW_Y + 17 * ROW_H);
+                const sq = pageRows.reduce((a, r) => a + (num(window._szNum(r.size) ? r.size : r.qty) || 0), 0);
+                const sa = pageRows.reduce((a, r) => a + num(r.amt), 0), sv = pageRows.reduce((a, r) => a + num(r.vat), 0);
+                const q1 = Math.round(sq * 10) / 10;
+                out.push(f(92.3, 99.9, y1, y2, q1 ? q1.toLocaleString('ko-KR', { maximumFractionDigits: 1 }) : '', 'r', 'padding:0 1mm 0 0.3mm;font-size:11.5px'));
+                out.push(f(126.9, 150.7, y1, y2, fmtN(sa - sv), 'r'));
+                out.push(f(150.7, 174.7, y1, y2, fmtN(sv), 'r'));
+                out.push(f(174.7, 198.0, y1, y2, fmtN(sa), 'r'));
+            }
             // 합계 · 잔액
             const B = 'font-size:13px;font-weight:bold';   // 요청 209: 14→13px (합계줄 칸 높이에 맞게)
             out.push(f(15.9, 42.4, Y(134.3), Y(139.0), fmtZ(delivN), 'c', B));
@@ -22666,7 +22678,8 @@ ${body}
                 const L = (x1, y1, x2, y2, w = 0.3) => `<line x1="${x1}" y1="${(y1 + oy).toFixed(2)}" x2="${x2}" y2="${(y2 + oy).toFixed(2)}" stroke="${clr}" stroke-width="${w}"/>`;
                 const T = (x, y, t, sz = 3.2, anc = 'middle', extra = '') => `<text x="${x}" y="${(y + oy).toFixed(2)}" font-size="${sz}" text-anchor="${anc}" fill="${clr}" ${extra}>${t}</text>`;
                 const o = [];
-                [54.4, 74.4, 94.4, 114.4].forEach(y => o.push(`<rect x="15.6" y="${(y + oy).toFixed(2)}" width="182.8" height="10.05" fill="${band}"/>`));
+                // 요청 230: 색 줄무늬 대신 두 줄마다 점선 (잉크·토너 덜 듦 — 1번 프로그램 공백지처럼)
+                [54.4, 64.4, 74.4, 84.4, 94.4, 104.4, 114.4, 124.4].forEach(y => o.push(`<line x1="15.9" y1="${(y + oy).toFixed(2)}" x2="198" y2="${(y + oy).toFixed(2)}" stroke="${clr}" stroke-width="0.2" stroke-dasharray="0.6,0.6"/>`));
                 o.push(`<rect x="15.55" y="${(9.5 + oy).toFixed(2)}" width="182.8" height="129.85" fill="none" stroke="${clr}" stroke-width="0.7"/>`);
                 o.push(L(100.05, 9.8, 100.05, 39.8, 0.7), L(15.9, 39.45, 198, 39.45, 0.7));
                 o.push(L(15.9, 19.45, 99.7, 19.45));
@@ -22705,10 +22718,8 @@ ${body}
         if (blank) {
             const svgStr = formSvg();
             window._stmtFormSvgStr = svgStr;
-            // 요청 227: 줄무늬(분홍·하늘)는 그림에 넣지 않고 따로 칠함 — 윈도우 프린터(Microsoft Print to PDF)는 큰 그림을 조각내서 보내
-            //   줄무늬 위에 조각 경계가 노란 줄로 보였음. 그림은 투명 바탕이라 경계가 생겨도 안 보임
-            const bands = [[0, '#fde9d9'], [DY, '#dbe5f1']].map(([oy, c]) => [54.4, 74.4, 94.4, 114.4].map(y =>
-                `<div style="position:absolute;left:15.6mm;top:${(y + oy).toFixed(2)}mm;width:182.8mm;height:10.05mm;background:${c}"></div>`).join('')).join('');
+            // 요청 227: 양식 그림은 투명 바탕(윈도우 프린터가 큰 그림을 조각내 보내도 경계가 안 보이게). 요청 230: 색 줄무늬는 없앰(점선)
+            const bands = '';
             _frm = window._stmtFormPng && window._stmtFormPngKey === svgStr.length
                 ? bands + '<div class="frm frmbg"></div>' : svgStr;   // 그림은 <style>에 한 번만 (쪽이 많아도 크기 그대로)
         }
