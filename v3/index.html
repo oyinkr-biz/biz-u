@@ -398,7 +398,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.6.10 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.6.11 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2553,7 +2553,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.6.10 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.6.11 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -3146,7 +3146,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.6.10</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.6.11</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -9030,7 +9030,7 @@ ${_pp.script}
                     rows = rows.filter(r => (r.tran || []).some(IT.test)).map(r => {
                         const amt  = L => L.reduce((a, t) => a + (Number(t.Inot_Amt) || 0), 0);
                         const mine = r.tran.filter(IT.test), all = amt(r.tran);
-                        const lineTax = r.tran.some(t => Number(t.Inot_Tax));   // 세액이 전표에만 있으면 금액 비율로
+                        const lineTax = r.tran.some(t => Number(t.Inot_Tax)) || window._lineVatKnown(r.tran);   // 세액이 전표에만 있으면 금액 비율로
                         return { ...r, tran: mine, Ivn_Total: Math.round(amt(mine)), Ivn_DC: 0, Ivn_Cash: 0, Ivn_Bank: 0, Ivn_Card: 0,
                                  Ivn_Tax: lineTax || !all ? 0 : Math.round((Number(r.Ivn_Tax) || 0) * amt(mine) / all) };
                     });
@@ -9099,7 +9099,8 @@ ${_pp.script}
                     // 수량은 전표의 모든 줄로 계산 (화면의 같은 줄 합치기와 상관없이 금액·1·2단계와 맞도록)
                     const qty = r.tran ? r.tran.reduce((a, t) => a + (parseFloat(t.Inot_Quty) || 0), 0) : (parseFloat(r._qty) || 0);
                     // 요청 167: 세액 = 품목 줄 세액 합계 (없으면 전표 세액), 공급가액 = 총금액 - 세액
-                    const tax = (r.tran && r.tran.some(t => Number(t.Inot_Tax))) ? r.tran.reduce((a, t) => a + (Number(t.Inot_Tax) || 0), 0) : num(r.Ivn_Tax);
+                    //   요청 232: 품목 줄에 공급가(Inot_Gong)가 다 있으면 줄 세액이 정답 (0이면 세액 없음) — 줄 자료가 없는 옛 전표만 전표 세액
+                    const tax = (r.tran && (r.tran.some(t => Number(t.Inot_Tax)) || window._lineVatKnown(r.tran))) ? r.tran.reduce((a, t) => a + (Number(t.Inot_Tax) || 0), 0) : num(r.Ivn_Tax);
                     const sup = total - tax;
                     const rn = _proc.length + 1;
                     if (level === 3) {
@@ -20435,8 +20436,10 @@ function doSaveHtml(){
             const totalQty = tran.reduce((s, r) => s + (r.Inot_Quty || 0), 0);
             const taxType  = $qry(`input[name="${TAXNAME}"]:checked`)?.value || '2';
             const isTaxBill = (taxType === '1');
-            const supply   = isTaxBill ? Math.round(totalAmt / 1.1) : totalAmt;
-            const tax      = isTaxBill ? (totalAmt - supply) : 0;
+            // 요청 232(문서 230): 전표 세액 = 품목 줄 세액 합 (화면 부가세액과 같음) — 예전엔 세금계산서면 총액/1.1로 따로 계산해서
+            //   면세 품목(세액 없음)인데도 전표에 세액이 저장돼 거래처 기간별 현황-세액에 세액이 나왔음
+            const tax      = isTaxBill ? tran.reduce((s, r) => s + (Number(r.Inot_Tax) || 0), 0) : 0;
+            const supply   = totalAmt - tax;
             const payType = $qry(`input[name="${PAYNAME}"]:checked`)?.value || '3';
 
             const mast = {
@@ -21832,7 +21835,7 @@ function doSaveHtml(){
 
                     // 품목 행
                     const rows = [];
-                    const _hasLineTax = tran.some(t => Number(t.Inot_Tax));   // 요청 159
+                    const _hasLineTax = tran.some(t => Number(t.Inot_Tax)) || window._lineVatKnown(tran);   // 요청 159 (요청 232: 줄 공급가가 있으면 줄 기준)
                     tran.forEach((t, i) => {
                         const item  = allItems.find(it => String(it.Item_Code) === String(t.Inot_Item));
                         const name  = item ? item.Item_Name : (t._itemName || '');
@@ -21859,8 +21862,8 @@ function doSaveHtml(){
                     // 금액 합계
                     const totalAmt  = tran.reduce((s, t) => s + parseFloat(t.Inot_Amt || 0), 0);
                     const isTaxBill = m.Ivn_VAT === '1';
-                    const supply    = isTaxBill ? Math.round(totalAmt / 1.1) : totalAmt;
-                    const tax       = isTaxBill ? (totalAmt - supply) : 0;
+                    const tax       = !isTaxBill ? 0 : _hasLineTax ? tran.reduce((s, t) => s + (Number(t.Inot_Tax) || 0), 0) : (totalAmt - Math.round(totalAmt / 1.1));
+                    const supply    = totalAmt - tax;
                     const cashN = parseNum(m.Ivn_Cash); const bankN = parseNum(m.Ivn_Bank);
                     const cardN = parseNum(m.Ivn_Card); const dcN   = parseNum(m.Ivn_DC);
 
@@ -23445,6 +23448,12 @@ ${show_tkt&&d.ticket?`<div class="r" style="font-size:9pt">일련번호:${esc(d.
 
     // 영수증 일련번호: 전표번호(계속 증가) 대신 "그날 같은 구분(매출/매입) 전표 중 몇 번째"로 표시 → 날 바뀌면 1부터
     // (전표번호 자체는 그대로 — 재발행 표시 등은 원래 번호 _origTicket 으로 판단)
+    // 요청 232: 품목 줄마다 공급가(Inot_Gong)가 저장돼 있고 공급가+세액=금액이면 줄 세액을 믿음 (세액 0 = 면세)
+    window._lineVatKnown = function(tran) {
+        const L = (tran || []).filter(t => Number(t.Inot_Amt));
+        return L.length > 0 && L.every(t => t.Inot_Gong != null && t.Inot_Gong !== ''
+            && Math.abs((Number(t.Inot_Gong) || 0) + (Number(t.Inot_Tax) || 0) - Number(t.Inot_Amt)) <= 1);
+    };
     window._receiptSerialData = async function(d) {
         if (!d || d._serialDone) return d;
         const t = String(d.ticket || ''), date = String(d.date || '').substring(0, 10);
