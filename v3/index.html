@@ -398,7 +398,7 @@
         <header class="app-title-bar-legacy draggable-header" id="main-app-header">
             <div class="app-title-legacy">
                 <i data-lucide="square" style="width:14px; height:14px; color:#fff; fill:#fff;" id="main-app-icon"></i>
-                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.6.15 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
+                (<span id="header-company-name">비즈테크</span>) For BizTech Edition &nbsp;&nbsp;&nbsp; Ver 3.6.16 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 :<span id="app-username">관리자</span> &nbsp;&nbsp; <span id="server-status-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;cursor:pointer;" title="서버 미연결 — 클릭하여 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()"></span><span id="server-status-text" style="font-size:9px;color:#ffcccc;cursor:pointer;" title="클릭하여 서버 재시작" onclick="window._bizShowRestartBanner && window._bizShowRestartBanner()">서버 미연결</span><span id="header-phone" style="margin-left:18px;font-size:13px;color:#ffe082;font-weight:bold;letter-spacing:1px"></span><span id="mobile-url-display" style="display:none;margin-left:16px;font-size:13px;color:#b0d8ff;cursor:pointer;user-select:none;" title="클릭하면 주소 복사"></span><span id="upnp-status-display" style="display:none;margin-left:12px;font-size:13px;cursor:pointer;user-select:none;"></span><button id="order-notif-btn" onclick="window._openOrderInbox && window._openOrderInbox()" style="display:none;margin-left:14px;font-size:9px;background:#e65100;color:#fff;border:1px outset #ff8a50;border-radius:2px;padding:2px 8px;cursor:pointer;font-weight:bold;vertical-align:middle;font-family:inherit">📦 주문 <span id="order-notif-count">0</span>건</button><span id="header-expiry" style="display:none;margin-left:18px;font-size:13px;vertical-align:middle;"></span>
             </div>
         </header>
 
@@ -2553,7 +2553,7 @@
         <header class="app-title-bar-legacy draggable-header" style="background: #8b0000;">
             <div class="app-title-legacy">
                 <i data-lucide="shield" style="width:14px; height:14px; color:#fff; fill:#fff;"></i>
-                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.6.15 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
+                BizTech 총괄 관리자 센터 &nbsp;&nbsp;&nbsp; Ver 3.6.16 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 사용자 : 총괄 배포자
                 &nbsp;&nbsp;&nbsp;
                 <span id="sa-server-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f44336;margin-right:3px;vertical-align:middle;"></span>
                 <span id="sa-server-text" style="font-size:11px;color:#ffcccc;">서버 미연결</span>
@@ -3146,7 +3146,7 @@
             </div>
             <div style="padding: 20px; background: #d4d0c8; border: 1px solid #888;">
                 <div style="margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold; color: #333;">
-                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.6.15</span>
+                    <span id="login-company-name">비즈테크</span><br><span id="login-page-ver" style="font-size: 14px; color: #666; font-weight: normal;">버전 3.6.16</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 10px;">
                     <div style="display: flex; align-items: center;">
@@ -17523,6 +17523,67 @@ function doSaveHtml(){
             a.click();
         }
 
+        // ── 요청 237(문서 235): 구분업로드 — 액셀변환(F12)으로 받은 파일(csv)이나 엑셀(xlsx)을 지금 분류에 올림 ──
+        //   열: 코드명(기본코드명)·약어명·미사용(Y)·비고1~4 (첫 줄 제목으로 찾고, 제목이 없으면 이 순서)
+        //   같은 이름이 있으면 약어·미사용·비고만 고치고, 없는 이름은 새로 추가 → 확인 후 저장
+        async function uploadGubunFile(file) {
+            let aoa;
+            try {
+                const buf = await file.arrayBuffer();
+                let wb;
+                if (/\.csv$/i.test(file.name)) {
+                    let text;
+                    try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+                    catch(_) { text = new TextDecoder('euc-kr').decode(buf); }   // 엑셀에서 CSV로 저장한 파일
+                    wb = XLSX.read(text.replace(/^\uFEFF/, ''), { type: 'string', raw: true });
+                } else {
+                    wb = XLSX.read(buf, { type: 'array' });
+                }
+                aoa = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '', raw: false });
+            } catch(e) { showMsg('파일을 읽지 못했습니다: ' + e.message, true); return; }
+            aoa = (aoa || []).map(r => r.map(v => String(v ?? '').trim())).filter(r => r.some(v => v));
+            if (!aoa.length) { showMsg('업로드할 내용이 없습니다.', true); return; }
+            // 제목 줄 찾기
+            const H = aoa[0].map(v => v.replace(/\s/g, ''));
+            const find = (...names) => H.findIndex(h => names.includes(h));
+            let col = { name: find('코드명', '기본코드명', '분류명', '이름', '명칭'), min: find('약어명', '약어'),
+                        dis: find('미사용', '미사용여부'), b1: find('비고1'), b2: find('비고2'), b3: find('비고3'), b4: find('비고4') };
+            let body = aoa;
+            if (col.name >= 0) body = aoa.slice(1);
+            else col = { name: 0, min: 1, dis: 2, b1: 3, b2: 4, b3: 5, b4: 6 };
+            const g = (r, i) => i >= 0 ? String(r[i] ?? '').trim() : '';
+            const disV = v => /^(y|yes|1|o|v|true|미사용|사용안함|✓|☑)$/i.test(v) ? '1' : '0';
+            const byName = {};
+            rightRows.forEach(r => { byName[String(r.Gubun_Name || '').trim()] = r; });
+            newRows.forEach(r => { if (String(r.Gubun_Name || '').trim()) byName[String(r.Gubun_Name).trim()] = r; });
+            let add = 0, upd = 0, same = 0;
+            const seen = new Set();
+            body.forEach(r => {
+                const name = g(r, col.name);
+                if (!name || seen.has(name)) return;
+                seen.add(name);
+                const v = { Gubun_MinName: g(r, col.min), Gubun_Gubun: col.dis >= 0 ? disV(g(r, col.dis)) : null,
+                            Gubun_Bigo1: g(r, col.b1), Gubun_Bigo2: g(r, col.b2), Gubun_Bigo3: g(r, col.b3), Gubun_Bigo4: g(r, col.b4) };
+                if (v.Gubun_Gubun === null) delete v.Gubun_Gubun;
+                const ex = byName[name];
+                if (!ex) {
+                    newRows.push({ _isNew: true, Gubun_Code: null, Gubun_GubunCode: currentGroupCode, Gubun_Name: name,
+                        Gubun_MinName: '', Gubun_Gubun: '0', Gubun_Order: 0, Gubun_Bigo1: '', Gubun_Bigo2: '', Gubun_Bigo3: '', Gubun_Bigo4: '', Gubun_link: '', ...v });
+                    add++; return;
+                }
+                const ch = {};
+                Object.entries(v).forEach(([k, val]) => { if (String(ex[k] ?? '') !== val && !(k !== 'Gubun_Gubun' && !val)) ch[k] = val; });   // 빈 칸은 기존 값 그대로
+                if (!Object.keys(ch).length) { same++; return; }
+                Object.assign(ex, ch);
+                if (!ex._isNew) { editedMap[ex.Gubun_Code] = { ...(editedMap[ex.Gubun_Code] || {}), ...ch }; }
+                upd++;
+            });
+            renderRight();
+            if (!add && !upd) { showMsg(`새로 올릴 내용이 없습니다 (이미 있는 ${same}건)`); return; }
+            if (await window._bizConfirm(`${currentGroupName}에 ${add}건 추가${upd ? `, ${upd}건 수정` : ''}${same ? ` (같은 ${same}건 그대로)` : ''}\n지금 저장할까요?\n(아니오: 화면에만 올려 두고 [저장(F8)]으로 저장)`)) await saveAll();
+            else showMsg(`${add + upd}건 올림 — [저장(F8)]을 누르면 저장됩니다.`);
+        }
+
         // ── 그룹 삭제 ────────────────────────────────────────
         async function deleteGroup() {
             if (!currentGroupCode || !currentGroupName) { showMsg('왼쪽에서 삭제할 그룹을 선택하세요.', true); return; }
@@ -17548,7 +17609,17 @@ function doSaveHtml(){
             $id('basic-save-btn')?.addEventListener('click', saveAll);
             $id('basic-excel-btn')?.addEventListener('click', exportCSV);
             $id('basic-close-btn')?.addEventListener('click', () => $id('close-basic-info')?.click());
-            $id('basic-upload-btn')?.addEventListener('click', () => showMsg('업로드 기능 준비 중입니다.'));
+            $id('basic-upload-btn')?.addEventListener('click', () => {
+                if (!currentGroupCode) { showMsg('왼쪽에서 분류를 먼저 선택하세요.', true); return; }
+                let inp = $id('basic-upload-file');
+                if (!inp) {
+                    inp = document.createElement('input');
+                    inp.type = 'file'; inp.id = 'basic-upload-file'; inp.accept = '.csv,.xlsx,.xls'; inp.style.display = 'none';
+                    inp.addEventListener('change', () => { const f = inp.files?.[0]; inp.value = ''; if (f) uploadGubunFile(f); });
+                    document.body.appendChild(inp);
+                }
+                inp.click();
+            });
             $id('basic-checkdel-btn')?.addEventListener('click', deleteChecked);
             $id('basic-groupdel-btn')?.addEventListener('click', deleteGroup);
 
