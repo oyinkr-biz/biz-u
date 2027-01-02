@@ -10,12 +10,13 @@
 body { font-family: '맑은 고딕', Tahoma, sans-serif; font-size: 12px;
   background: #d4d0c8; display: flex;
   height: 100vh; overflow: hidden; }
+html { overflow: hidden; }
 
 /* ── Window ── */
 .win { background: #d4d0c8;
   width: 100%;
   display: flex; flex-direction: column;
-  height: 100vh; min-height: 0; }
+  height: 100%; min-height: 0; }
 
 /* ── Title Bar ── */
 .tb { background: linear-gradient(to right, #000080, #1084d0);
@@ -87,7 +88,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 <!-- ══ Title Bar ══════════════════════════════════════════════ -->
 <div class="tb">
   <span class="tb-icon">📋</span>
-  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.36</span>
+  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.37</span>
   <span class="tb-conn" id="conn">● 연결 중...</span>
 </div>
 
@@ -874,7 +875,10 @@ const setStatus = msg => document.getElementById('sb').textContent = msg;
 
 const BASE_WIDTH = 1220;
 function autoZoom() {
-  document.body.style.zoom = (window.innerWidth / BASE_WIDTH).toFixed(3);
+  const z = (window.innerWidth / BASE_WIDTH).toFixed(3);
+  document.body.style.zoom = z;
+  // v1.37: 축소(zoom)하면 100vh도 같이 작아져 아래가 비던 것 → 창 높이를 축소 비율로 나눠 꽉 채움
+  document.body.style.height = Math.floor(window.innerHeight / parseFloat(z)) + 'px';
 }
 window.addEventListener('resize', autoZoom);
 
