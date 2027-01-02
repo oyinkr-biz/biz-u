@@ -9,13 +9,13 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: '맑은 고딕', Tahoma, sans-serif; font-size: 12px;
   background: #d4d0c8; display: flex;
-  min-height: 100vh; }
+  height: 100vh; overflow: hidden; }
 
 /* ── Window ── */
 .win { background: #d4d0c8;
   width: 100%;
   display: flex; flex-direction: column;
-  min-height: 100vh; }
+  height: 100vh; min-height: 0; }
 
 /* ── Title Bar ── */
 .tb { background: linear-gradient(to right, #000080, #1084d0);
@@ -27,7 +27,8 @@ body { font-family: '맑은 고딕', Tahoma, sans-serif; font-size: 12px;
 
 /* ── Body ── */
 .wb { flex: 1; padding: 5px; display: flex; flex-direction: column;
-  gap: 4px; overflow: auto; }
+  gap: 4px; overflow: auto; min-height: 0; }
+.wb > *:not(.grid-wrap) { flex-shrink: 0; }
 
 /* ── Panel ── */
 .panel { border: 1px solid #808080; padding: 6px 8px 8px;
@@ -86,7 +87,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 <!-- ══ Title Bar ══════════════════════════════════════════════ -->
 <div class="tb">
   <span class="tb-icon">📋</span>
-  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.33</span>
+  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.36</span>
   <span class="tb-conn" id="conn">● 연결 중...</span>
 </div>
 
@@ -97,7 +98,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
   <div class="panel">
     <span class="ptitle">[ 자료입력 ]</span>
     <!-- CSS grid -->
-    <div style="display:grid;grid-template-columns:340px 148px 250px 125px 200px;gap:14px;margin-top:8px;align-items:start;width:100%">
+    <div style="display:grid;grid-template-columns:340px 236px 250px 125px 200px;gap:8px;margin-top:8px;align-items:start;width:100%">
 
       <!-- ① 입력 폼 (340px) -->
       <table style="border-collapse:separate;border-spacing:2px 2px;table-layout:fixed;width:340px">
@@ -146,12 +147,24 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
         </tr>
       </table>
 
-      <!-- ② 색상 라디오 2열 + 저장/취소 (120px) -->
+      <div>
+      <!-- ② 색상 라디오 3열(줄 사이 점선, v1.34) + 저장/취소 -->
       <div style="border:1px solid #808080;padding:5px 6px;flex-shrink:0;white-space:nowrap">
-        <div id="clr-radios" style="display:grid;grid-template-columns:auto auto;gap:2px 6px"></div>
+        <div id="clr-radios" style="display:grid;grid-template-columns:auto auto auto;column-gap:6px"></div>
         <div style="display:flex;gap:4px;margin-top:6px;justify-content:center">
           <button class="btn" onclick="saveRec()" style="padding:0 6px;min-width:44px">저 장</button>
           <button class="btn" onclick="clearForm()" style="padding:0 6px;min-width:44px">취 소</button>
+        </div>
+      </div>
+        <!-- 구독 금액 (v1.35: 색상 상자 아래로 옮김): 이 업체만 (공급가, 비우면 업체 PC 설정·기본 금액) — 매장 BizTech 결제 때 받아 씀 (v1.18) -->
+        <div style="border:1px solid #808080;padding:2px 7px 4px;position:relative;font-size:11px;margin-top:12px">
+          <span style="position:absolute;top:-8px;left:5px;background:#d4d0c8;padding:0 3px;font-size:11px">[ 구독 금액 (부가세 포함) ]</span>
+          <div style="display:grid;grid-template-columns:auto 1fr auto 1fr;gap:3px 4px;align-items:center;margin-top:7px;white-space:nowrap" title="비우면 기본 금액 · 넣은 금액 그대로 결제">
+            <span>1개월</span><input type="text" id="f-pp1" class="f-pp" inputmode="numeric" style="width:62px;text-align:right" placeholder="기본" oninput="ppAuto(this.value)" title="넣으면 3·6·12개월이 ×3·×6·×12로 자동 (그 뒤 따로 고칠 수 있음)">
+            <span>3개월</span><input type="text" id="f-pp3" class="f-pp" inputmode="numeric" style="width:62px;text-align:right" placeholder="기본">
+            <span>6개월</span><input type="text" id="f-pp6" class="f-pp" inputmode="numeric" style="width:62px;text-align:right" placeholder="기본">
+            <span>12개월</span><input type="text" id="f-pp12" class="f-pp" inputmode="numeric" style="width:62px;text-align:right" placeholder="기본">
+          </div>
         </div>
       </div>
 
@@ -217,16 +230,6 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
             <label><input type="checkbox" class="f-veh" value="1" onchange="featTouched=true" style="margin:0 1px 0 0;vertical-align:middle">1호</label>
             <label><input type="checkbox" class="f-veh" value="2" onchange="featTouched=true" style="margin:0 1px 0 6px;vertical-align:middle">2호</label>
             <label><input type="checkbox" class="f-veh" value="3" onchange="featTouched=true" style="margin:0 1px 0 6px;vertical-align:middle">3호</label>
-          </div>
-        </div>
-        <!-- 구독 금액: 이 업체만 (공급가, 비우면 업체 PC 설정·기본 금액) — 매장 BizTech 결제 때 받아 씀 (v1.18) -->
-        <div style="border:1px solid #808080;padding:2px 7px 4px;position:relative;font-size:11px;margin-top:10px">
-          <span style="position:absolute;top:-8px;left:5px;background:#d4d0c8;padding:0 3px;font-size:11px">[ 구독 금액 (부가세 포함) ]</span>
-          <div style="display:grid;grid-template-columns:auto 1fr auto 1fr;gap:3px 4px;align-items:center;margin-top:7px;white-space:nowrap" title="비우면 기본 금액 · 넣은 금액 그대로 결제">
-            <span>1개월</span><input type="text" id="f-pp1" class="f-pp" inputmode="numeric" style="width:62px;text-align:right" placeholder="기본" oninput="ppAuto(this.value)" title="넣으면 3·6·12개월이 ×3·×6·×12로 자동 (그 뒤 따로 고칠 수 있음)">
-            <span>3개월</span><input type="text" id="f-pp3" class="f-pp" inputmode="numeric" style="width:62px;text-align:right" placeholder="기본">
-            <span>6개월</span><input type="text" id="f-pp6" class="f-pp" inputmode="numeric" style="width:62px;text-align:right" placeholder="기본">
-            <span>12개월</span><input type="text" id="f-pp12" class="f-pp" inputmode="numeric" style="width:62px;text-align:right" placeholder="기본">
           </div>
         </div>
       </div>
@@ -355,9 +358,14 @@ const SWATCH = {
   const radios = document.getElementById('clr-radios');
   const sel    = document.getElementById('clr-filter');
   sel.innerHTML = '<option value="">전체</option>';
-  COLORS.forEach((c, i) => {
+  // v1.34: 화면에는 한 줄에 3개씩, 줄 사이 점선. 놓는 순서만 바꿈(회색을 첫 줄 3번째로) — 색 번호·정렬은 COLORS 그대로
+  const SHOW = ['검정','파랑','회색','녹색','빨강','분홍','보라','감색','노랑'];
+  const rowsN = Math.ceil(SHOW.length / 3);
+  SHOW.forEach((c, k) => {
+    const i = COLORS.indexOf(c);
+    const line = Math.floor(k / 3) < rowsN - 1 ? 'border-bottom:1px dotted #808080;' : '';
     // 순서 번호 칸 (v1.26): 목록을 색상별로 이 번호 순서대로 — 검정(신규)은 항상 1번
-    radios.innerHTML += `<div style="display:flex;align-items:center;gap:2px"><label style="cursor:pointer;display:flex;align-items:center;gap:3px;white-space:nowrap">
+    radios.innerHTML += `<div style="display:flex;align-items:center;gap:2px;padding:2px 0;${line}"><label style="cursor:pointer;display:flex;align-items:center;gap:3px;white-space:nowrap">
       <input type="radio" name="clr" value="${c}" ${i===0?'checked':''}>
       <span style="display:inline-block;width:13px;height:13px;background:${SWATCH[c]};border:1px solid #666;vertical-align:middle;flex-shrink:0"></span>
       <span>${c}</span></label><input class="clr-ord" data-c="${c}" value="${i+1}" maxlength="2" ${i===0?'disabled title="검정(신규)은 항상 맨 위"':'title="목록 순서 번호 (작은 번호가 위)"'} oninput="ordChange()" onfocus="this.select()" style="width:18px;height:15px;padding:0;font-size:11px;text-align:center;border:1px solid #888"></div>`;
