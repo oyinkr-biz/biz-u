@@ -30,6 +30,8 @@ html { overflow: hidden; }
 .wb { flex: 1; padding: 5px; display: flex; flex-direction: column;
   gap: 4px; overflow: auto; min-height: 0; }
 .wb > *:not(.grid-wrap) { flex-shrink: 0; }
+/* v1.38: 업체명 칸 너비 고정 — 긴 이름은 …로 자르고 마우스 올리면 전체 */
+.nm-cell { width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ── Panel ── */
 .panel { border: 1px solid #808080; padding: 6px 8px 8px;
@@ -88,7 +90,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 <!-- ══ Title Bar ══════════════════════════════════════════════ -->
 <div class="tb">
   <span class="tb-icon">📋</span>
-  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.37</span>
+  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.38</span>
   <span class="tb-conn" id="conn">● 연결 중...</span>
 </div>
 
@@ -524,7 +526,7 @@ function render(list) {
     return `<tr data-id="${r.id}" onclick="selRow(this,${r.id})" style="${cs}">
       <td class="td-num">${i + 1}</td>
       <td style="text-align:center;padding:1px 0"><input type="checkbox" class="rc" data-id="${r.id}" onclick="event.stopPropagation()" style="margin:0"></td>
-      <td>${r.company_name||''}</td>
+      <td><div class="nm-cell" title="${String(r.company_name||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${r.company_name||''}</div></td>
       <td style="text-align:center" ${r.update_request ? 'title="업데이트 요청됨 — 다음 로그인 때 자동 업데이트"' : ''}>${r.version||''}${r.update_request ? ' <span style="color:#c60">⟳</span>' : ''}</td>
       <td>${r.business_number||''}</td>
       <td>${r.representative||''}</td>
