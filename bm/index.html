@@ -30,8 +30,8 @@ html { overflow: hidden; }
 .wb { flex: 1; padding: 5px; display: flex; flex-direction: column;
   gap: 4px; overflow: auto; min-height: 0; }
 .wb > *:not(.grid-wrap) { flex-shrink: 0; }
-/* v1.38~39: 업체명 칸 너비 고정(160px) — 긴 이름은 …로 자르고 마우스 올리면 전체 */
-.nm-cell { width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* v1.38~40: 업체명 칸 너비 고정(175px) — 긴 이름은 …로 자르고 마우스 올리면 전체 */
+.nm-cell { width: 175px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ── Panel ── */
 .panel { border: 1px solid #808080; padding: 6px 8px 8px;
@@ -90,7 +90,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 <!-- ══ Title Bar ══════════════════════════════════════════════ -->
 <div class="tb">
   <span class="tb-icon">📋</span>
-  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.39</span>
+  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.40</span>
   <span class="tb-conn" id="conn">● 연결 중...</span>
 </div>
 
