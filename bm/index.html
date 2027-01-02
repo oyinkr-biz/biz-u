@@ -30,10 +30,10 @@ html { overflow: hidden; }
 .wb { flex: 1; padding: 5px; display: flex; flex-direction: column;
   gap: 4px; overflow: auto; min-height: 0; }
 .wb > *:not(.grid-wrap) { flex-shrink: 0; }
-/* v1.38~40: 업체명 칸 너비 고정(175px) — 긴 이름은 …로 자르고 마우스 올리면 전체 */
-.nm-cell { width: 175px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* v1.38~42: 업체명 칸 너비 고정(148px = 주식회사 송이종합식품) — 긴 이름은 …로 자르고 마우스 올리면 전체 */
+.nm-cell { width: 148px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* v1.41: 줄을 클릭(선택)하면 그 업체명은 전체가 보이게 (칸이 잠시 넓어짐) */
-tbody tr.sel .nm-cell { width: auto; min-width: 175px; overflow: visible; }
+tbody tr.sel .nm-cell { width: auto; min-width: 148px; overflow: visible; }
 
 /* ── Panel ── */
 .panel { border: 1px solid #808080; padding: 6px 8px 8px;
@@ -92,7 +92,7 @@ tbody tr.sel td { background: #000080 !important; color: #fff !important; }
 <!-- ══ Title Bar ══════════════════════════════════════════════ -->
 <div class="tb">
   <span class="tb-icon">📋</span>
-  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.41</span>
+  <span class="tb-title">BizManager &mdash; 업체관리 시스템 &nbsp; v1.42</span>
   <span class="tb-conn" id="conn">● 연결 중...</span>
 </div>
 
